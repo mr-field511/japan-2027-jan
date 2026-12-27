@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v14 (2027年1月11日 – 1月20日)
-   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 6晚酒店：淺草駒形 KOKO / 札幌大通 KOKO / 函館東急STAY燈之湯 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
+   十天日本 為你準備 — 預設驗證資料集 v15 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 8/9晚酒店 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
    所有航班、JR、雪場、Outlet、餐廳、景點及酒店資料與官方連結均已核實。
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 14,
+  version: 15,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -21,7 +21,7 @@ window.DEFAULT_TRIP_DATA = {
   budgetBreakdown: [
     { item: "✈️ 國際機票（CX450 / CX509 連稅）", rangeHKD: "HK$4,500 – $5,600", tip: "國泰經台北去、成田直航返（如已出票可先記落『出發前預訂』追蹤總額）" },
     { item: "🛫 兩程內陸機（✓ 已訂 AIR DO HD11 & HD44 連2件寄艙）", rangeHKD: "HK$973 (¥18,720)", tip: "已出票確認（59SIHQ）！13/1 羽田➔新千歲 (06:50) 及 18/1 新千歲➔羽田 (21:45)，比原預算更慳！" },
-    { item: "🏨 9 晚住宿（2人夾房：✓已訂淺草駒形2晚＋✓札幌大通3晚＋✓函館朝市1晚＋登別溫泉1晚＋羽田1晚＋成田機場1晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚高 CP 車站／機場酒店（平均 $420–$620/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
+    { item: "🏨 9 晚住宿（2人夾房：✓淺草駒形2晚＋✓札幌大通3晚＋✓函館朝市1晚＋登別溫泉1晚＋✓羽田1晚＋✓成田1晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚已確認高 CP 車站／機場酒店（平均 $420–$620/人/晚）＋ 只剩 1 晚登別雪見溫泉一泊二食待訂！" },
     { item: "🏂 手稻 1日 Snowboarding（雪票＋全套租板靴雪衣＋巴士）", rangeHKD: "HK$1,150 – $1,450", tip: "官網提前買雪票 (5小時券 ¥6,300 / 全日 ¥8,800) 平現場 ¥1,000；全套租借約 ¥13,500–¥16,500" },
     { item: "🚄 當地交通＋門票（JR 特急北斗、小樽快速、Skyliner、函館夜景、白色戀人公園）", rangeHKD: "HK$1,450 – $1,850", tip: "自由搭 JR 唔使報一日團更彈性！於 Ekinet 提早買 JR 特急早鳥票『トクだ値』最多平 25%–35%" },
     { item: "🍜 10日餐飲美食（含已訂 11/1 淺草ちんや ¥8,800 ＋ 12/1 澀谷 Omakase ¥9,900）＋旅保手信", rangeHKD: "HK$2,600 – $4,400", tip: "首兩晚重點大餐已訂妥（合計每人 ¥18,700 ≈ HK$972）；記得留 Quota 喺三井 Outlet 同東京血拼！" }
@@ -76,7 +76,7 @@ window.DEFAULT_TRIP_DATA = {
       toCity: "東京羽田 T2",
       arrTime: "23:30",
       bookingRef: "59SIHQ",
-      note: "✓ 已確認出票｜座位：Oldfield 11E、Lexie 11F（各包 2PC 寄艙）。⚠️ 23:30 抵羽田 T2，可於 T2 1F 9 號站牌搭免費航廈接駁巴（尾班 01:28）直達 T3 羽田機場酒店免趕尾班車或深夜搭的士！（如住市區則建議直接搭的士）",
+      note: "✓ 已確認出票｜座位：Oldfield 11E、Lexie 11F（各包 2PC 寄艙）。23:30 抵羽田 T2 後，可搭京急空港線急行／普通（切勿搭快特！）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂嘅 MYSTAYS 羽田酒店（1815705362）！",
       officialUrl: "https://www.airdo.jp/en/"
     },
     {
@@ -93,7 +93,7 @@ window.DEFAULT_TRIP_DATA = {
       toCity: "香港 T1",
       arrTime: "13:25",
       bookingRef: "",
-      note: "⚠️ 早機注意：建議 06:45 前抵達成田 T2 辦理寄艙及出境。如 19/1 入住成田機場附近酒店（如成田日航酒店），朝早搭 05:50 / 06:20 / 06:40 免費接駁巴約 10 分鐘即達 T2，瞓多一個鐘零壓力！（如住上野則搭 05:40/06:00 Skyliner）",
+      note: "⚠️ 早機注意：建議 06:45 前抵達成田 T2 辦理寄艙及出境。19/1 已訂成田里士滿酒店（1815707215），Check-in 時記得即向前台預約聽朝 06:10 免費接駁巴（約 15–20 分鐘，先到先得約 22 位）；亦可後備行 5 分鐘去京成成田站搭京成線 7–10 分鐘直達 T2！",
       officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html"
     }
   ],
@@ -161,33 +161,33 @@ window.DEFAULT_TRIP_DATA = {
     },
     {
       id: "ht-tokyo-hnd",
-      status: "recommended",
+      status: "confirmed",
       checkIn: "2027-01-18",
       checkOut: "2027-01-19",
       nightsLabel: "1月18日 – 1月19日（1 晚 · Day 8 深夜落機首選）",
-      city: "東京・羽田機場 T3",
-      name: "羽田機場泉天空之湯維拉芳泉大酒店 (Hotel Villa Fontaine Grand Haneda Airport)",
-      address: "〒144-0041 東京都大田區羽田空港 2-7-1 (2-7-1 Hanedakuko, Ota-ku, Tokyo)",
-      phone: "+81-3-6459-9770",
-      bookingRef: "",
-      note: "推薦（約 HK$600–$850/人/晚）｜18/1 23:30 HD44 抵羽田 T2 後，可於 T2 1F 9 號巴士站搭免費航廈接駁巴（尾班 01:28）直達 T3 Haneda Airport Garden 酒店！零深夜的士壓力，兼可嘆頂樓 24 小時泉天空之湯溫泉！",
-      officialUrl: "https://www.hvf.jp/eng/hanedaairport-grand/",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Villa+Fontaine+Grand+Haneda+Airport"
+      city: "東京・羽田（穴守稻荷）",
+      name: "MYSTAYS 羽田酒店 (HOTEL MYSTAYS Haneda)",
+      address: "〒144-0043 東京都大田區羽田 5-1-13 (5-1-13 Haneda, Ota-ku, Tokyo)",
+      phone: "+81-3-6863-5539",
+      bookingRef: "1815705362",
+      note: "✓ 已預訂確認（編號 1815705362）｜23:30 HD44 抵羽田 T2 後，搭京急空港線急行／普通（⚠️ 快特唔停穴守稻荷！）約 5 分鐘到「穴守稻荷站」行 4 分鐘即達；拖多喼可直接由 T2 搭的士約 10 分鐘（約 ¥2,000）最舒服！（酒店免費藍色接駁巴唔經 T2，深夜落機唔使等接駁巴）",
+      officialUrl: "https://iconia.co.jp/en-us/hotel-mystays-haneda-tokyo",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=HOTEL+MYSTAYS+Haneda"
     },
     {
       id: "ht-tokyo-nrt",
-      status: "recommended",
+      status: "confirmed",
       checkIn: "2027-01-19",
       checkOut: "2027-01-20",
-      nightsLabel: "1月19日 – 1月20日（1 晚 · Day 9 成田機場附近）",
-      city: "東京・成田機場附近",
-      name: "成田日航酒店 (Hotel Nikko Narita)",
-      address: "〒286-0106 千葉縣成田市取香 500 (500 Tokko, Narita-shi, Chiba)",
-      phone: "+81-476-32-0032",
-      bookingRef: "",
-      note: "推薦（約 HK$380–$520/人/晚）｜19/1 東京全日血拼後傍晚搭京成 Skyliner 到成田 T2，於 T2 1F 33 號站牌搭免費接駁巴約 10–15 分鐘直達！20/1 朝早於酒店大堂 A 號站搭 05:50 / 06:20 / 06:40 免費巴約 10 分鐘直返 T2 趕 08:50 CX509，瞓多成個鐘免趕頭班車！",
-      officialUrl: "https://www.nikko-narita.com/english/",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nikko+Narita"
+      nightsLabel: "1月19日 – 1月20日（1 晚 · Day 9 京成成田站旁）",
+      city: "東京・京成成田",
+      name: "成田里士滿酒店 (Richmond Hotel Narita)",
+      address: "〒286-0033 千葉縣成田市花崎町 970 (970 Hanazakicho, Narita-shi, Chiba)",
+      phone: "+81-476-24-6660",
+      bookingRef: "1815707215",
+      note: "✓ 已預訂確認（編號 1815707215）｜京成成田站東口行 5 分鐘即達！⚠️ Skyliner 唔停京成成田，19/1 傍晚由京成上野站搭「京成本線特急／Eveningliner」直達（約 60–65 分鐘）！20/1 朝早有免費接駁巴去 T2（建議 06:10，⚠️ 必須 19/1 Check-in 時於前台即場預約，先到先得約 22 位）；後備行 5 分鐘搭京成線 7–10 分鐘直達 T2！",
+      officialUrl: "https://richmondhotel.jp/narita/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita"
     }
   ],
 
@@ -791,12 +791,12 @@ window.DEFAULT_TRIP_DATA = {
       weekday: "星期一",
       region: "登別 🚆 札幌白色戀人公園 ✈️ 新千歲 ➔ 羽田",
       headline: "早班 JR 返札幌・白色戀人公園冬日童話雪堡・預留 4 小時深度逛新千歲機場・HD44 返東京",
-      tip: "✅ 取消旭山動物園改行白色戀人公園超輕鬆！08:37 由登別出發 09:47 到札幌站（寄存行李），玩完歐式童話雪堡後提早約 16:15 抵達新千歲機場，預留足足 4 小時掃齊北海道限定手信、食拉麵道場晚餐甚至浸空港溫泉！⚠️ 23:30 抵羽田 T2 後，可於 1F 9 號站牌搭免費接駁巴（尾班 01:28）直達 T3 羽田機場酒店休息。",
+      tip: "✅ 取消旭山動物園改行白色戀人公園超輕鬆！08:37 由登別出發 09:47 到札幌站（寄存行李），玩完歐式童話雪堡後提早約 16:15 抵達新千歲機場，預留足足 4 小時掃齊北海道限定手信、食拉麵道場晚餐甚至浸空港溫泉！⚠️ 23:30 抵羽田 T2 後，搭京急急行／普通（唔好搭快特）5 分鐘至穴守稻荷站行 4 分鐘，或直接搭的士約 10 分鐘即達 MYSTAYS 羽田酒店。",
       photos: [
         { id: "p-d8-o1", src: "./photos/shiroi-koibito.jpg", title: "白色戀人公園歐式童話園區", caption: "冬季庭園與都鐸式建築，配 X-M5 拍攝滿滿歐洲小鎮氣氛", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park+Sapporo" },
         { id: "p-d8-o2", src: "./photos/new-chitose.jpg", title: "新千歲機場：北海道最強機場購物街", caption: "預留 4 小時掃勻六花亭、北菓樓、LeTAO、SNOWS 同 Royce' 朱古力工廠", mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport" },
         { id: "p-d8-o3", src: "./photos/d9-2.jpg", title: "新千歲機場：北海道拉麵道場晚餐", caption: "登機 HD44 前嘆埋濃郁札幌牛油粟米味噌拉麵／一幻鮮蝦湯拉麵", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport" },
-        { id: "p-d8-o4", src: "./photos/d10-1.jpg", title: "晚機 HD44 飛返東京羽田 T2", caption: "23:30 降落後搭免費航廈接駁巴直達 T3 羽田機場酒店", mapUrl: "https://www.google.com/maps/search/?api=1&query=Haneda+Airport+Terminal+2" }
+        { id: "p-d8-o4", src: "./photos/d10-1.jpg", title: "晚機 HD44 飛返東京羽田 T2", caption: "23:30 降落後搭京急／的士 5–10 分鐘直達 MYSTAYS 羽田酒店", mapUrl: "https://www.google.com/maps/search/?api=1&query=HOTEL+MYSTAYS+Haneda" }
       ],
       items: [
         {
@@ -854,7 +854,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "航班",
           status: "confirmed",
           title: "✓ 已出票：AIR DO HD44 札幌新千歲 (21:45) ➔ 東京羽田 T2 (23:30)",
-          desc: "訂位編號：59SIHQ｜座位：Oldfield 11E、Lexie 11F｜各包 2 件寄艙行李 (2PC)。⚠️ 23:30 抵羽田 T2，攞完行李可於 T2 1F 9 號巴士站搭免費航廈接駁巴（尾班 01:28）直達 T3 羽田機場維拉芳泉大酒店，免趕尾班電車零壓力！（如選擇住市區則建議直接搭的士）",
+          desc: "訂位編號：59SIHQ｜座位：Oldfield 11E、Lexie 11F｜各包 2 件寄艙行李 (2PC)。⚠️ 23:30 抵羽田 T2，攞完行李可搭京急空港線急行／普通（⚠️ 切勿搭快特，快特唔停穴守稻荷；尾班過 00:00）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂嘅 MYSTAYS 羽田酒店（1815705362）！",
           officialUrl: "https://www.airdo.jp/en/",
           officialLabel: "AIR DO 官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Haneda+Airport+Terminal+2"
@@ -865,14 +865,14 @@ window.DEFAULT_TRIP_DATA = {
       dayNum: 9,
       date: "2027-01-19",
       weekday: "星期二",
-      region: "東京全日血拼 🚆 入住成田機場附近酒店",
-      headline: "淺草寺雷門仲見世通・銀座與東京站一番街最後掃貨・傍晚搭 Skyliner 入住成田機場旁酒店",
-      tip: "朝早由羽田退房後，先把大喼鎖喺「京成上野站」或「東京站」Coin Locker 輕鬆玩足一日東京！傍晚 19:30 左右攞返行李搭京成 Skyliner（41 分鐘）直達成田 T2，再搭免費接駁巴入住成田日航酒店——聽朝瞓多成個鐘唔使 05:00 起身！",
+      region: "東京全日血拼 🚆 入住京成成田酒店",
+      headline: "淺草寺雷門仲見世通・銀座與東京站一番街最後掃貨・傍晚搭京成線入住成田里士滿酒店",
+      tip: "朝早由 MYSTAYS 羽田退房後，先把大喼鎖喺「京成上野站」Coin Locker 輕鬆玩足一日東京！傍晚搭 **京成本線特急／Eveningliner**（⚠️ **Skyliner 唔停京成成田！**）約 60–65 分鐘直達京成成田站行 5 分鐘入住成田里士滿酒店；**Check-in 時記得即場預約聽朝 06:10 免費機場接駁巴！**",
       photos: [
         { id: "p-d9-t1", src: "./photos/sensoji.jpg", title: "淺草寺雷門與冬日晴空", caption: "由上野搭銀座線 5 分鐘直達，感受江戶下町新春氣息", mapUrl: "https://www.google.com/maps/search/?api=1&query=Senso-ji+Temple+Asakusa" },
         { id: "p-d9-t2", src: "./photos/ginza-dusk.jpg", title: "銀座黃昏都會街景", caption: "東京最後全日自由行！銀座旗艦店、Loft、Uniqlo 總店掃貨", mapUrl: "https://www.google.com/maps/search/?api=1&query=Ginza+Tokyo" },
         { id: "p-d9-t3", src: "./photos/d1-4.jpg", title: "東京站丸之內與東京一番街", caption: "一次買齊紐約起司奶油脆餅 (NY Perfect Cheese) 等東京限定手信", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station+Ichibangai" },
-        { id: "p-d9-t4", src: "./photos/skyliner.jpg", title: "傍晚搭京成 Skyliner 往成田機場旁酒店", caption: "41 分鐘直達成田 T2，轉免費接駁巴入住成田日航酒店準備早機", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nikko+Narita" }
+        { id: "p-d9-t4", src: "./photos/skyliner.jpg", title: "傍晚搭京成線往成田里士滿酒店", caption: "由京成上野搭特急／Eveningliner 直達京成成田站（Skyliner 唔停！）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita" }
       ],
       items: [
         {
@@ -880,8 +880,8 @@ window.DEFAULT_TRIP_DATA = {
           time: "09:30",
           category: "景點",
           status: "recommended",
-          title: "寄存行李於京成上野／東京站 ➔ 淺草寺雷門 ＆ 仲見世通商店街",
-          desc: "朝早由羽田搭京急／單軌出市區，將大喼鎖喺「京成上野站」Coin Locker（傍晚直接攞喼上 Skyliner 超順路！）。搭東京 Metro 銀座線 5 分鐘即達淺草影雷門大燈籠、求籤祈福、食即炸炸肉餅同抹茶雪糕。",
+          title: "寄存行李於京成上野站 ➔ 淺草寺雷門 ＆ 仲見世通商店街",
+          desc: "朝早由 MYSTAYS 羽田行 4 分鐘去穴守稻荷站搭京急線出市區，將大喼鎖喺「京成上野站」Coin Locker（傍晚直接攞喼上京成線去京成成田超順路！）。搭東京 Metro 銀座線 5 分鐘即達淺草影雷門大燈籠、求籤祈福、食即炸炸肉餅同抹茶雪糕。",
           photoSpot: {
             spot: "雷門正前方低角度仰拍 ＋ 淺草文化觀光中心 8F 免費展望台俯瞰仲見世通與晴空塔",
             filmSim: "Classic Neg.",
@@ -906,12 +906,12 @@ window.DEFAULT_TRIP_DATA = {
           id: "d9-3",
           time: "19:30",
           category: "住宿",
-          status: "recommended",
-          title: "搭京成 Skyliner 往成田 T2 ➔ 免費接駁巴入住成田機場附近酒店（推薦：成田日航酒店）",
-          desc: "於京成上野站取回行李，搭 Skyliner（僅 41 分鐘）直達成田 T2，出 1F 33 號巴士站搭免費酒店接駁巴約 10–15 分鐘直達成田日航酒店（Hotel Nikko Narita）！返房慢慢執好寄艙喼，聽朝瞓到 05:45 先起身！",
-          officialUrl: "https://www.nikko-narita.com/english/access/",
-          officialLabel: "成田日航接駁巴指南",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nikko+Narita"
+          status: "confirmed",
+          title: "✓ 已預訂 Check-in：成田里士滿酒店 (Richmond Hotel Narita)",
+          desc: "預訂編號：1815707215｜於京成上野站取回行李，搭「京成本線特急／Eveningliner（指定席）」約 60–65 分鐘直達「京成成田站」（⚠️ 切記 Skyliner 唔停京成成田！）。東口行 5 分鐘即到酒店（〒286-0033 千葉縣成田市花崎町 970，+81-476-24-6660）。⚠️ Check-in 時立即向前台預約聽朝 06:10 免費機場接駁巴（先到先得約 22 位，無得網上預訂）！",
+          officialUrl: "https://richmondhotel.jp/narita/",
+          officialLabel: "成田里士滿酒店官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita"
         }
       ]
     },
@@ -919,11 +919,11 @@ window.DEFAULT_TRIP_DATA = {
       dayNum: 10,
       date: "2027-01-20",
       weekday: "星期三",
-      region: "成田機場旁酒店 🚌 成田 T2 ✈️ 香港",
-      headline: "免費接駁巴 10 分鐘直達成田 T2・輕鬆搭早機 CX509 返港・一鍵夾錢清數",
-      tip: "✅ 住成田機場旁酒店真係爽好多！成田日航酒店大堂 A 號站牌早班免費接駁巴：04:30 / 05:10 / 05:50 / 06:20 / 06:40（約 10 分鐘抵 T2；⚠️ 04:30/05:10/05:50 會先停 T3 再去 T2）。建議搭 05:50 或 06:20 班次，06:45 前輕鬆到達 T2 寄艙！",
+      region: "京成成田 🚌/🚆 成田 T2 ✈️ 香港",
+      headline: "免費接駁巴／京成線直達成田 T2・輕鬆搭早機 CX509 返港・一鍵夾錢清數",
+      tip: "✅ 住成田里士滿酒店輕鬆好多！首選搭已於 Check-in 預約嘅 **06:10 免費接駁巴**（約 15–20 分鐘直達 T2；06:40 後備）；萬一滿座仲有最強後備：行 5 分鐘去「京成成田站」搭 **京成線 7–10 分鐘**直達成田 T2！",
       photos: [
-        { id: "p-d10-1", src: "./photos/skyliner.jpg", title: "成田機場附近輕鬆出發", caption: "免費接駁巴 10 分鐘直達成田 T2，唔使凌晨 5 點趕電車", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nikko+Narita" },
+        { id: "p-d10-1", src: "./photos/skyliner.jpg", title: "由京成成田站／酒店輕鬆出發", caption: "免費接駁巴或京成線 7–10 分鐘直達成田 T2", mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita" },
         { id: "p-d10-2", src: "./photos/d10-1.jpg", title: "東京成田國際機場早機啟程", caption: "國泰 App 預辦登機，輕鬆於 T2 Bag Drop 寄艙出境", mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" },
         { id: "p-d10-3", src: "./photos/d10-2.jpg", title: "萬呎高空飛越雲海歸途", caption: "CX509 直航約 5.5 小時，喺機上回味 X-M5 滿滿靚相", mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" },
         { id: "p-d10-4", src: "./photos/d10-4.jpg", title: "熟悉嘅香港維多利亞港・完美收官", caption: "返屋企打開【夾錢記帳】一鍵複製對帳單，十日旅程圓滿完成！", mapUrl: "https://www.google.com/maps/search/?api=1&query=Victoria+Harbour+Hong+Kong" }
@@ -931,13 +931,13 @@ window.DEFAULT_TRIP_DATA = {
       items: [
         {
           id: "d10-1",
-          time: "06:20",
+          time: "06:10",
           category: "交通",
           status: "recommended",
-          title: "成田機場酒店免費接駁巴士直達成田機場第 2 客運大樓 (T2)（約 10 分鐘）",
-          desc: "於成田日航酒店大堂外 A 號站牌免費上車（建議 05:50 / 06:20 班次，無需預約，出發前一晚記得睇大堂電子時刻表確認）。約 10 分鐘直達 T2 國泰 CX509 寄艙櫃位！",
-          officialUrl: "https://www.nikko-narita.com/english/access/",
-          officialLabel: "成田日航接駁巴士時刻",
+          title: "成田里士滿酒店免費接駁巴士（或京成成田站電車）直達成田 T2",
+          desc: "首選 06:10 酒店免費接駁巴（約 15–20 分鐘直達 T2，⚠️ 19/1 Check-in 時必須先於前台預約座位，06:40 後備）。後備方案：行 5 分鐘至京成成田站搭京成線，僅 7–10 分鐘直達 T2 國泰 CX509 寄艙櫃位！",
+          officialUrl: "https://richmondhotel.jp/narita/",
+          officialLabel: "成田里士滿酒店官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2"
         },
         {
@@ -966,9 +966,9 @@ window.DEFAULT_TRIP_DATA = {
     { id: "ck-1", group: "證件與出發前必辦", text: "特區護照／BNO（確認有效期超過 6 個月）", done: false },
     { id: "ck-2", group: "證件與出發前必辦", text: "填妥 Visit Japan Web 入境及海關申報（截圖儲存 QR Code）", done: false },
     { id: "ck-3", group: "證件與出發前必辦", text: "購買包含「業餘滑雪 Snowboarding」保障嘅旅遊保險（填落【報平安】專區）", done: false },
-    { id: "ck-4", group: "證件與出發前必辦", text: "預訂其餘 3 晚住宿酒店（登別溫泉1晚、羽田機場1晚、成田機場附近1晚）— 已訂妥 6 晚：淺草駒形 KOKO (1815659646)、札幌大通 KOKO (1815693845)、函館東急STAY燈之湯 (1815696864) 及兩程 AIR DO 內陸機 ✓", done: false },
+    { id: "ck-4", group: "證件與出發前必辦", text: "預訂最後 1 晚住宿酒店（17–18/1 登別溫泉旅館）— 已訂妥 8/9 晚：淺草駒形 KOKO (1815659646)、札幌大通 KOKO (1815693845)、函館東急STAY燈之湯 (1815696864)、MYSTAYS羽田 (1815705362)、成田里士滿 (1815707215) 及兩程 AIR DO 內陸機 ✓", done: false },
     { id: "ck-4b", group: "證件與出發前必辦", text: "💳 留意 2027年1月8日 KOKO 酒店淺草駒形自動扣款（1月10日前免費取消，預訂編號 1815659646）", done: false },
-    { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌➔函館➔登別➔札幌 特急北斗號）及 19/1 往成田京成 Skyliner 車票", done: false },
+    { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌➔函館➔登別➔札幌 特急北斗號）；19/1 京成上野➔京成成田可現場買 Eveningliner／特急（Skyliner 唔停京成成田！）", done: false },
     { id: "ck-6", group: "證件與出發前必辦", text: "日圓現金（手稻巴士／朝市小店備用）＋ 海外簽賬信用卡（12/1 澀谷 Omakase 全無現金！）＋ iPhone Apple Pay Suica", done: false },
 
     { id: "ck-xm5-1", group: "Fujifilm X-M5 攝影裝備 📷", text: "Fujifilm X-M5 機身＋鏡頭＋頸帶／手腕帶（東京 City Walk 街拍及雪地防滑手必備！）", done: false },
