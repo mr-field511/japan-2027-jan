@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v13 (2027年1月11日 – 1月20日)
+   十天日本 為你準備 — 預設驗證資料集 v14 (2027年1月11日 – 1月20日)
    Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 6晚酒店：淺草駒形 KOKO / 札幌大通 KOKO / 函館東急STAY燈之湯 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
    所有航班、JR、雪場、Outlet、餐廳、景點及酒店資料與官方連結均已核實。
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 13,
+  version: 14,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -639,13 +639,13 @@ window.DEFAULT_TRIP_DATA = {
       date: "2027-01-16",
       weekday: "星期六",
       region: "札幌 🚄 道南函館",
-      headline: "南下港都函館・幸運小丑漢堡・金森紅磚倉庫・函館山百萬夜景",
-      tip: "⚠️ 函館山山頂冬季夜晚海風極強（體感 -10°C），必戴冷帽、頸巾同手套！函館山纜車 1 月營業 10:00–21:00，上山前可一撳下面官網睇即時風速運行狀態。",
+      headline: "南下港都函館・熱帶植物園睇馬騮浸溫泉・函館山百萬夜景・夜遊金森倉庫點燈＆幸運小丑晚餐",
+      tip: "⚠️ 函館山山頂冬季夜晚海風極強（體感 -10°C），必戴冷帽、頸巾同手套！函館山纜車 1 月營業 10:00–21:00。另外留意：**金森紅磚倉庫室內店舖 19:00 關門**（室外點燈亮至 22:00），睇完夜景建議 **18:15 前落山**先買手信，再去開到 **22:00**（L.O. 21:30）嘅幸運小丑碼頭末廣店嘆晚餐！",
       photos: [
-        { id: "p-d6-h1", src: "./photos/d3-3.jpg", title: "函館山世界三大百萬夜景", caption: "雙海灣夾住璀璨雪夜燈火，16:20 上山睇齊藍調時刻", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mt.+Hakodate+Ropeway" },
-        { id: "p-d6-h2", src: "./photos/d3-1.jpg", title: "金森紅磚倉庫冬日白雪", caption: "海灣紅磚倉庫披上厚雪，必食 Snaffle's 芝士蛋糕", mapUrl: "https://www.google.com/maps/search/?api=1&query=Kanemori+Red+Brick+Warehouse" },
-        { id: "p-d6-h3", src: "./photos/d3-2.jpg", title: "函館港海灣與元町雪坡", caption: "由元町八幡坂一帶俯瞰津輕海峽冬日港灣", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hachiman-zaka+Slope+Hakodate" },
-        { id: "p-d6-h4", src: "./photos/d3-4.jpg", title: "函館限定：幸運小丑漢堡 Lucky Pierrot", caption: "全北海道只有函館食到嘅超人氣中華雞腿漢堡", mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro" }
+        { id: "p-d6-h1", src: "./photos/d3-3.jpg", title: "函館山世界三大百萬夜景", caption: "雙海灣夾住璀璨雪夜燈火，16:15 上山睇齊藍調時刻", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mt.+Hakodate+Ropeway" },
+        { id: "p-d6-h2", src: "./photos/hakodate-botanical.jpg", title: "函館市熱帶植物園・冬季限定馬騮浸溫泉", caption: "12月至5月限定「サル山温泉」，冬雪中睇成群日本獼猴歎露天溫泉", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Tropical+Botanical+Garden" },
+        { id: "p-d6-h3", src: "./photos/d3-1.jpg", title: "金森紅磚倉庫冬夜點燈", caption: "夜景後漫步紅磚倉庫與海灣運河點燈（亮燈至 22:00，室內店舖營業至 19:00）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Kanemori+Red+Brick+Warehouse" },
+        { id: "p-d6-h4", src: "./photos/d3-4.jpg", title: "晚餐：幸運小丑漢堡 Lucky Pierrot", caption: "碼頭末廣店開到 22:00（L.O. 21:30），睇完夜景慢慢嘆中華雞腿漢堡", mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro" }
       ],
       items: [
         {
@@ -662,37 +662,37 @@ window.DEFAULT_TRIP_DATA = {
         {
           id: "d6-2",
           time: "12:45",
-          category: "美食",
+          category: "住宿",
           status: "confirmed",
-          title: "✓ 已預訂寄放行李：東急STAY函館早市酒店 燈之湯 ＋ 幸運小丑漢堡午餐",
-          desc: "預訂編號：1815696864｜JR 函館站行約 4 分鐘、落樓即到函館朝市（電話 +81-138-27-7109）。放低行李後行去金森倉庫旁海灣本店食函館名物 Lucky Pierrot 中華雞腿漢堡＋芝士肉醬薯條！",
-          officialUrl: "https://luckypierrot.jp/ch/",
-          officialLabel: "幸運小丑官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro"
+          title: "✓ 已預訂寄放行李：東急STAY函館早市酒店 燈之湯 ＋ 函館站前輕便午餐",
+          desc: "預訂編號：1815696864｜JR 函館站行約 4 分鐘放低行李（電話 +81-138-27-7109），喺站前快食函館鹽味拉麵（如味彩 あじさい）或輕食即出發去熱帶植物園！",
+          officialUrl: "https://www.tokyustay.co.jp/en/hotel/hakodate-asaichi-hokkaido/",
+          officialLabel: "東急STAY函館官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyu+Stay+Hakodate+Asaichi+Akarinoyu"
         },
         {
           id: "d6-3",
-          time: "14:15",
+          time: "13:45",
           category: "景點",
           status: "recommended",
-          title: "金森紅磚倉庫 ＋ 元町八幡坂雪景海灣斜坡",
-          desc: "紅磚倉庫食 Snaffle's 半熟芝士蛋糕，再行上八幡坂影筆直雪坡連大海（斜路結冰記得著防滑靴／冰爪）。",
+          title: "函館市熱帶植物園：冬季限定「馬騮浸溫泉 (サル山温泉)」",
+          desc: "於函館站前搭函館巴士 96 系統約 20 分鐘於「熱帯植物園前」落車行 1 分鐘（或直接搭的士約 15 分鐘）。冬期營業 09:30–16:30，門票 ¥300，可即場買飼料餵浸緊露天溫泉嘅日本獼猴，園內亦有熱帶溫室同免費足湯！",
           photoSpot: {
-            spot: "八幡坂最頂端（函館西高校前行人路）＋ 金森 BAY 運河木橋",
-            filmSim: "Classic Chrome / ASTIA",
-            tip: "用中長焦段（35–50mm）壓縮「筆直雪坡＋盡頭摩周丸輪船＋蔚藍海灣」同框！雪地記得加 +0.7 EV 曝光補償令白雪更潔白。"
+            spot: "サル山温泉池邊平視角（開啟動物偵測眼控對焦）",
+            filmSim: "REALA ACE / Classic Chrome",
+            tip: "開啟 X-M5「動物偵測＋AF-C」抓拍熱氣蒸騰中成群馬騮浸溫泉嘅趣怪表情，快門 1/500s 以上避免蒸氣同動作模糊。"
           },
-          officialUrl: "https://hakodate-kanemori.com/tw",
-          officialLabel: "金森紅磚倉庫官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hachiman-zaka+Slope+Hakodate"
+          officialUrl: "https://hako-eco.com/",
+          officialLabel: "函館市熱帶植物園官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Tropical+Botanical+Garden"
         },
         {
           id: "d6-4",
-          time: "16:20",
+          time: "15:45",
           category: "景點",
           status: "recommended",
-          title: "函館山纜車・世界三大百萬夜景",
-          desc: "日落前搭纜車上山睇齊黃昏、藍調時刻 (Blue Hour) 同雙海灣百萬夜景！落山後食函館鹽味拉麵，再返東急STAY函館早市酒店 18F「燈之湯」浸天然露天溫泉望函館灣夜景（房內多數仲有洗烘衣機，啱晒中途洗返滑雪衫褲！）。",
+          title: "元町八幡坂打卡 ➔ 16:15 函館山纜車・世界三大百萬夜景",
+          desc: "由熱帶植物園搭的士約 20 分鐘（或市電／巴士）直達元町八幡坂影筆直雪坡連大海（斜路結冰小心滑倒），隨即於 16:15 日落前搭函館山纜車上山睇齊黃昏、藍調時刻 (Blue Hour) 同雙海灣百萬夜景！",
           photoSpot: {
             spot: "山頂展望台頂樓露天欄杆正中央（16:25–16:55 藍調黃金半小時）",
             filmSim: "Nostalgic Neg. / PROVIA",
@@ -701,6 +701,22 @@ window.DEFAULT_TRIP_DATA = {
           officialUrl: "https://334.co.jp/",
           officialLabel: "函館山纜車官網 (即時運行狀態)",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Mt.+Hakodate+Ropeway"
+        },
+        {
+          id: "d6-5",
+          time: "18:15",
+          category: "美食",
+          status: "recommended",
+          title: "夜景後：金森紅磚倉庫冬夜點燈 ＆ 幸運小丑漢堡晚餐 (碼頭末廣店)",
+          desc: "落纜車步行約 10 分鐘即達金森紅磚倉庫！⚠️ 室內商店營業至 19:00（想買 Snaffle's 半熟芝士蛋糕記得 18:30 前先入去掃貨），室外紅磚倉庫同運河點燈亮至 22:00 打卡超靚！之後行隔離食函館限定「幸運小丑漢堡 碼頭末廣店」（營業至 22:00，L.O. 21:30；海灣本店只開至 21:00），食飽中華雞腿漢堡同芝士肉醬薯條再返東急STAY 18F「燈之湯」浸天然露天溫泉望函館灣夜景（房內多數有洗烘衣機，啱晒中途洗衫！）。",
+          photoSpot: {
+            spot: "金森 BAY 運河木橋夜景倒影（亮燈至 22:00）",
+            filmSim: "Nostalgic Neg.",
+            tip: "暖黃燈光映照紅磚牆同運河白雪，Nostalgic Neg. 一拍即出復古冬夜港都味道！"
+          },
+          officialUrl: "https://luckypierrot.jp/ch/",
+          officialLabel: "幸運小丑官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro"
         }
       ]
     },
