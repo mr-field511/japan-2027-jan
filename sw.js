@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ten-days-japan-2027-v9';
+const CACHE_NAME = 'ten-days-japan-2027-v10';
 const PHOTO_ASSETS = [
   './photos/sapporo-clock.jpg',
   './photos/sapporo-redbrick.jpg',
@@ -8,7 +8,9 @@ const PHOTO_ASSETS = [
   './photos/mitsui-outlet.jpg',
   './photos/sensoji.jpg',
   './photos/ginza-dusk.jpg',
-  './photos/skyliner.jpg'
+  './photos/skyliner.jpg',
+  './photos/sukiyaki.jpg',
+  './photos/miyashita-park.jpg'
 ];
 for (let d = 1; d <= 10; d++) {
   for (let p = 1; p <= 4; p++) {

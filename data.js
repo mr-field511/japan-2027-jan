@@ -5,7 +5,7 @@
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 8,
+  version: 9,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -203,13 +203,13 @@ window.DEFAULT_TRIP_DATA = {
       date: "2027-01-11",
       weekday: "星期一",
       region: "香港 ➔ 台北轉機 ➔ 東京",
-      headline: "啟程抵東京・品川安頓與東京鐵塔夜色",
+      headline: "啟程抵東京・品川安頓・HK$300內壽喜燒晚餐與東京鐵塔夜色",
       tip: "東京 1 月氣溫約 2°C–10°C，室內同車廂暖氣好勁，建議著易除嘅大褸。出境前記得截圖定 Visit Japan Web QR Code！",
       photos: [
         { id: "p-d1-1", src: "./photos/d1-1.jpg", title: "國泰 CX450 啟程飛往日本", caption: "香港 T1 出發經台北轉機飛往東京成田", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" },
         { id: "p-d1-2", src: "./photos/d1-2.jpg", title: "JR 成田特快 Narita Express", caption: "成田 T2 B1 直達品川站免轉車（全車指定席）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Station" },
-        { id: "p-d1-3", src: "./photos/d1-3.jpg", title: "東京鐵塔冬日夜色", caption: "冬季乾爽清澈夜空下嘅經典橙紅鐵塔", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" },
-        { id: "p-d1-4", src: "./photos/d1-4.jpg", title: "東京丸之內璀璨夜景", caption: "首晚抵步輕鬆散步感受東京冬夜燈飾", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station+Marunouchi" }
+        { id: "p-d1-4", src: "./photos/sukiyaki.jpg", title: "東京首晚推介：HK$300內高質壽喜燒", caption: "Shabu-Shabu Let Us 一人一鍋或 Mo-Mo-Paradise 100分鐘壽喜燒放題（約 ¥3,400–¥4,950）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shabu-Shabu+Let+Us+Shibuya" },
+        { id: "p-d1-3", src: "./photos/d1-3.jpg", title: "東京鐵塔冬日夜色", caption: "冬季乾爽清澈夜空下嘅經典橙紅鐵塔", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" }
       ],
       items: [
         {
@@ -247,19 +247,19 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d1-4",
-          time: "20:15",
+          time: "20:00",
           category: "美食",
           status: "recommended",
-          title: "東京首晚晚餐：燒肉／居酒屋＋東京鐵塔夜景散步",
-          desc: "可去惠比壽／六本木／銀座食和牛燒肉，順道欣賞冬季清澈夜空下嘅東京鐵塔或丸之內燈飾。",
+          title: "東京首晚壽喜燒推介（每人 HK$300 內 · ≤ ¥5,500）＋ 東京鐵塔夜色",
+          desc: "【首選】しゃぶしゃぶ れたす (Shabu-Shabu Let Us 澀谷中心街／中目黑店，品川搭山手線直達約 13 分鐘)：一人一鍋可揀濃厚壽喜燒湯底配生蛋＋新鮮農家蔬菜吧，熟成牛舌／黑毛和牛吃到飽約 ¥3,400–¥4,900+（≈ HK$180–$275/人）！\n【經典放題備選】Mo-Mo-Paradise（澀谷公園通／新宿店，營業至 22:30）：100 分鐘壽喜燒放題標準牛肉豚肉套餐 ¥4,950 含稅（≈ HK$257/人，官網：https://mo-mo-paradise.com/）。食飽仲可順路去赤羽橋影東京鐵塔夜景！",
           photoSpot: {
             spot: "赤羽橋站出口斑馬線斜坡 ／ 芝公園 4 號地步道",
             filmSim: "Nostalgic Neg.",
             tip: "冬季夜空極清澈；X-M5 無機身防震，手持建議快門 ≥ 1/60s、Auto ISO 6400，或挨住街燈柱借力拍出暖橙鐵塔＋車軌感。"
           },
-          officialUrl: "https://www.tokyotower.co.jp/zh/",
-          officialLabel: "東京鐵塔官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Akabanebashi+Station+Tokyo+Tower+View"
+          officialUrl: "https://shabushabu-let-us.com/",
+          officialLabel: "Shabu-Shabu Let Us 官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shabu-Shabu+Let+Us+Shibuya"
         }
       ]
     },
@@ -268,12 +268,12 @@ window.DEFAULT_TRIP_DATA = {
       date: "2027-01-12",
       weekday: "星期二",
       region: "東京市區",
-      headline: "明治神宮・表參道原宿・SHIBUYA SKY・已訂澀谷 Omakase 晚餐",
-      tip: "SHIBUYA SKY 黃昏時段（15:30–17:00）完場後行天橋 3 分鐘即達 Shibuya Stream 3F 食 19:30 已訂座嘅 SUSHI TOKYO TEN！⚠️ 餐廳只收無現金支付，食完早啲返品川執喼備戰聽朝 06:50 HD11 早機。",
+      headline: "東京冬日 City Walk 攝影路線（明治神宮・貓街・宮下公園・飲兵衛橫丁）・已訂澀谷 Omakase",
+      tip: "📸 全日由原宿一路慢行到澀谷，拎住 Fujifilm X-M5 拍勻森林鳥居、潮流窄巷、空中公園天台、昭和紅燈籠小巷同藍調十字路口，最後行 4 分鐘直入 Shibuya Stream 3F 食 19:30 已訂座嘅 SUSHI TOKYO TEN（⚠️ 全無現金店）！",
       photos: [
-        { id: "p-d2-1", src: "./photos/d2-1.jpg", title: "明治神宮森林本殿", caption: "新年一月清幽莊嚴嘅東京都心參拜名所", mapUrl: "https://www.google.com/maps/search/?api=1&query=Meiji+Jingu+Tokyo" },
-        { id: "p-d2-2", src: "./photos/d2-2.jpg", title: "表參道林蔭精品大道", caption: "原宿一路漫步至表參道飲精品咖啡與 Shopping", mapUrl: "https://www.google.com/maps/search/?api=1&query=Omotesando+Tokyo" },
-        { id: "p-d2-3", src: "./photos/d2-3.jpg", title: "澀谷十字路口與 SHIBUYA SKY 俯瞰", caption: "360° 露天展望台高空直擊全球最繁忙十字路口", mapUrl: "https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY" },
+        { id: "p-d2-1", src: "./photos/d2-1.jpg", title: "明治神宮森林本殿", caption: "新年一月清幽莊嚴嘅東京都心參拜與晨光機位", mapUrl: "https://www.google.com/maps/search/?api=1&query=Meiji+Jingu+Tokyo" },
+        { id: "p-d2-2", src: "./photos/miyashita-park.jpg", title: "澀谷 MIYASHITA PARK 空中公園", caption: "免費天台望 JR 列車穿梭＋潮流文青 City Walk 打卡點", mapUrl: "https://www.google.com/maps/search/?api=1&query=MIYASHITA+PARK+Shibuya" },
+        { id: "p-d2-3", src: "./photos/d2-3.jpg", title: "澀谷十字路口藍調街拍", caption: "於 Mark City 連廊玻璃橋免費高角度俯拍十字路口人潮", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shibuya+Scramble+Crossing" },
         { id: "p-d2-4", src: "./photos/d5-4.jpg", title: "✓ 已訂晚餐：SUSHI TOKYO TEN Shibuya", caption: "19:30 吧檯席江戶前 Omakase（Shibuya Stream 3F）", mapUrl: "https://www.google.com/maps/search/?api=1&query=SUSHI+TOKYO+TEN+Shibuya+Stream" }
       ],
       items: [
@@ -282,8 +282,8 @@ window.DEFAULT_TRIP_DATA = {
           time: "09:30",
           category: "景點",
           status: "recommended",
-          title: "明治神宮新年參拜 ＋ 原宿・表參道散步",
-          desc: "山手線直達原宿站，感受森林參道清幽氣氛，之後行表參道精品街及飲精品咖啡。",
+          title: "City Walk 第一站：明治神宮新年參拜（森林晨光）",
+          desc: "山手線直達原宿站，由南參道大鳥居一路行入森木清幽本殿，感受東京冬日寧靜一面。",
           photoSpot: {
             spot: "南參道巨型木鳥居 ＋ 清酒菰樽牆（早上側逆光）",
             filmSim: "REALA ACE",
@@ -295,35 +295,35 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d2-2",
-          time: "13:00",
+          time: "11:30",
           category: "購物",
           status: "recommended",
-          title: "澀谷 / 神宮前 Shopping（或御茶之水雪具街巡禮）",
-          desc: "如果想買私家雪鏡、防水手套或滑雪冷帽，東京神田／小川町運動街款式極齊；否則集中行澀谷 Parco / 表參道。",
+          title: "City Walk 第二站：表參道 ➔ 裏原宿「貓街 Cat Street」精品咖啡＆潮流街拍",
+          desc: "由表參道 Tokyu Plaza 漫步轉入無車行人專區「貓街 Cat Street」，逛日系古著、潮流品牌同精品咖啡店（或順路行去神宮前食午餐）。",
           photoSpot: {
-            spot: "神宮前十字路口 Tokyu Plaza 鏡面扶手梯口 ＆ 貓街小巷",
+            spot: "Tokyu Plaza 萬花筒鏡面扶手梯入口 ＋ 貓街窄巷冬日斜陽背影街拍",
             filmSim: "Classic Neg.",
-            tip: "喺扶手梯頂往下或對面斑馬線拍攝萬花筒鏡面反射街頭人潮，一扭去 Classic Neg. 即出日系雜誌街拍色調！"
+            tip: "喺扶手梯頂往下或對面斑馬線拍鏡面反射人潮，行入貓街用中焦段影 Lexie 行過斜陽小店街角，Classic Neg. 一扭即出日系雜誌街拍感！"
           },
           officialUrl: "",
           officialLabel: "",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyu+Plaza+Omotesando+Harajuku"
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Cat+Street+Harajuku+Tokyo"
         },
         {
           id: "d2-3",
-          time: "16:00",
+          time: "15:30",
           category: "景點",
           status: "recommended",
-          title: "推薦預訂：SHIBUYA SKY 360° 露天展望台",
-          desc: "冬日空氣透明度最高，天晴時黃昏可以同時望見富士山剪影同東京萬家燈火（天台需寄存帽及隨身袋）。",
+          title: "City Walk 第三站：MIYASHITA PARK 天台 ➔ 澀谷「のんべい横丁」➔ 澀谷十字路口藍調街拍",
+          desc: "順住貓街行落嚟就係免費入場嘅宮下公園空中天台（望 JR 山手線火車＋澀谷天際線）；16:45 藍調時刻行 2 分鐘轉入高架橋下昭和紅燈籠窄巷「のんべい横丁 (飲兵衛橫丁)」，最後去澀谷 Mark City 連廊玻璃橋免費高角度影十字路口夜色，影完行 4 分鐘直入 Shibuya Stream 食晚飯！",
           photoSpot: {
-            spot: "天台東南角 SKY EDGE 玻璃角位 ＋ 西側日落富士山方向",
-            filmSim: "Velvia / Classic Chrome",
-            tip: "⚠️ 驗證規定：天台禁帶腳架／自拍棍，X-M5 必須戴上頸帶或手繩先准帶上去！16:30 日落影富士山剪影，鏡頭貼近玻璃避開反光。"
+            spot: "宮下公園天台鐵道景觀位 ＋ 飲兵衛橫丁紅燈籠小巷 ＋ Mark City 免費高空俯拍十字路口",
+            filmSim: "Nostalgic Neg. / Classic Neg.",
+            tip: "16:45–17:30 藍調時分喺「のんべい横丁」影昭和暖紅燈籠 vs 背後摩天大樓新舊對比超正！喺 Mark City 玻璃橋將鏡頭貼近玻璃＋開 1/60s 穩住機身，免費影到媲美展望台嘅澀谷十字路口夜景！"
           },
-          officialUrl: "https://www.shibuya-scramble-square.com/sky/",
-          officialLabel: "SHIBUYA SKY 官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY"
+          officialUrl: "https://www.miyashita-park.tokyo/",
+          officialLabel: "MIYASHITA PARK 官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shibuya+Nonbei+Yokocho"
         },
         {
           id: "d2-4",
@@ -331,7 +331,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "confirmed",
           title: "✓ 已訂座晚餐：SUSHI TOKYO TEN Shibuya（澀谷 Omakase 廚師發辦）",
-          desc: "TableCheck 確認編號：LQLCL9｜19:30 吧檯席 (Counter seats · 2位)｜Evening Omakase ¥9,900 × 2 = ¥19,800。位於 Shibuya Stream 3F（由 SHIBUYA SKY 行天橋 3 分鐘即達，電話 +81-3-6427-5076）。⚠️ 全無現金店 (Fully Cashless)，只收信用卡或電子支付；24小時內取消收 100% 費用，請準時入座並早啲返品川執喼備戰聽朝 05:28 頭班車！",
+          desc: "TableCheck 確認編號：LQLCL9｜19:30 吧檯席 (Counter seats · 2位)｜Evening Omakase ¥9,900 × 2 = ¥19,800。位於 Shibuya Stream 3F（由澀谷十字路口／宮下公園行 4–5 分鐘即達，電話 +81-3-6427-5076）。⚠️ 全無現金店 (Fully Cashless)，只收信用卡或電子支付；24小時內取消收 100% 費用，請準時入座並早啲返品川執喼備戰聽朝 05:28 頭班車！",
           photoSpot: {
             spot: "吧檯席近距離拍師傅手握壽司（務必開靜音快門／關閃光燈）",
             filmSim: "ASTIA / REALA ACE",
@@ -890,7 +890,7 @@ window.DEFAULT_TRIP_DATA = {
     { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌⇄旭川 特急 Lilac/Kamui ＋ 札幌➔函館➔登別➔札幌 特急北斗號）及京成 Skyliner 車票", done: false },
     { id: "ck-6", group: "證件與出發前必辦", text: "日圓現金（手稻巴士／朝市小店備用）＋ 海外簽賬信用卡（12/1 澀谷 Omakase 全無現金！）＋ iPhone Apple Pay Suica", done: false },
 
-    { id: "ck-xm5-1", group: "Fujifilm X-M5 攝影裝備 📷", text: "Fujifilm X-M5 機身＋鏡頭＋頸帶／手腕帶（⚠️ SHIBUYA SKY 天台規定相機必須有帶先准帶入場！）", done: false },
+    { id: "ck-xm5-1", group: "Fujifilm X-M5 攝影裝備 📷", text: "Fujifilm X-M5 機身＋鏡頭＋頸帶／手腕帶（東京 City Walk 街拍及雪地防滑手必備！）", done: false },
     { id: "ck-xm5-2", group: "Fujifilm X-M5 攝影裝備 📷", text: "NP-W126S 電池最少 2–3 粒＋USB-C 線（北海道 -10°C 低溫耗電快，後備電貼身放羽絨內袋保暖）", done: false },
     { id: "ck-xm5-3", group: "Fujifilm X-M5 攝影裝備 📷", text: "大號厚身密實袋 Ziploc 2 個＋防潮包（⚠️ X-M5 無防滴 WR，雪地入暖氣室內前封好機身回溫 15 分鐘防鏡頭起霧！）", done: false },
     { id: "ck-xm5-4", group: "Fujifilm X-M5 攝影裝備 📷", text: "高速 SD 記憶卡 128GB+（拍 6.2K Open Gate / 4K Vlog 必備 V30+）＋氣吹＋拭鏡布（吹走雪花水珠）", done: false },
