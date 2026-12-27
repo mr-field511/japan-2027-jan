@@ -76,29 +76,24 @@
   }
 
   function normalizeState(data, fallback) {
-    var isUpgradeToV6 = (!data.version || data.version < 6);
-
-    // Detect any stale pre-Sapporo-first recommended flights, hotels, or days stuck in localStorage
-    var hasStaleDomFlight = Array.isArray(data.flights) && data.flights.some(function (f) {
-      return (f.id === 'fl-dom-in' && f.toCode === 'HKD') ||
-             (f.id === 'fl-dom-out' && String(f.depTime || '').indexOf('15:10') !== -1);
-    });
+    var isUpgradeToV8 = (!data.version || data.version < 8);
 
     var fbFlightMap = {};
     fallback.flights.forEach(function (ff) { fbFlightMap[ff.id] = ff; });
     var mergedFlights;
     if (!Array.isArray(data.flights) || !data.flights.length) {
       mergedFlights = fallback.flights;
-    } else if (isUpgradeToV6 || hasStaleDomFlight) {
+    } else if (isUpgradeToV8) {
+      // Upgrade domestic flights to confirmed AIR DO HD11 & HD44 while keeping any user PNR on CX flights & extra flights
       mergedFlights = data.flights.map(function (f) {
-        if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && f.status !== 'confirmed' && !f.bookingRef && fbFlightMap[f.id]) {
+        if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && fbFlightMap[f.id]) {
           return deepClone(fbFlightMap[f.id]);
         }
-        if (f.id === 'fl-dom-in' && f.toCode === 'HKD' && fbFlightMap['fl-dom-in']) {
-          return Object.assign(deepClone(fbFlightMap['fl-dom-in']), { bookingRef: f.bookingRef || '' });
-        }
-        if (f.id === 'fl-dom-out' && String(f.depTime || '').indexOf('15:10') !== -1 && fbFlightMap['fl-dom-out']) {
-          return Object.assign(deepClone(fbFlightMap['fl-dom-out']), { bookingRef: f.bookingRef || '' });
+        if ((f.id === 'fl-cx450' || f.id === 'fl-cx509') && fbFlightMap[f.id]) {
+          return Object.assign(deepClone(fbFlightMap[f.id]), {
+            bookingRef: f.bookingRef || '',
+            status: f.status || 'confirmed'
+          });
         }
         return f;
       });
@@ -106,17 +101,32 @@
       mergedFlights = data.flights;
     }
 
-    var hasStaleHotelDates = Array.isArray(data.hotels) && data.hotels.some(function (h) {
-      return h.id === 'ht-sapporo' && String(h.nightsLabel || '').indexOf('1月15日') !== -1;
-    });
-    var useNewHotels = !Array.isArray(data.hotels) ||
-      ((isUpgradeToV6 || hasStaleHotelDates) && data.hotels.every(function (h) { return !h.bookingRef && h.status === 'recommended'; }));
+    var useNewHotels = !Array.isArray(data.hotels) || !data.hotels.length ||
+      (isUpgradeToV8 && data.hotels.every(function (h) { return !h.bookingRef; }));
 
-    var hasStaleDay3 = Array.isArray(data.days) && data.days[2] && String(data.days[2].region || '').indexOf('函館') !== -1;
+    var fbHotelMap = {};
+    fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
+    var mergedHotels;
+    if (useNewHotels) {
+      mergedHotels = fallback.hotels;
+    } else {
+      mergedHotels = data.hotels.map(function (h) {
+        var fbh = fbHotelMap[h.id];
+        if (fbh && (!h.checkIn || !h.checkOut)) {
+          return Object.assign({}, h, {
+            checkIn: h.checkIn || fbh.checkIn,
+            checkOut: h.checkOut || fbh.checkOut
+          });
+        }
+        return h;
+      });
+    }
+
     var mergedDays;
     if (!Array.isArray(data.days) || !data.days.length) {
       mergedDays = fallback.days;
-    } else if (isUpgradeToV6 || hasStaleDay3) {
+    } else if (isUpgradeToV8) {
+      // Upgrade itinerary to v8 while preserving any user-uploaded custom photos
       mergedDays = fallback.days.map(function (fbDay) {
         var oldDay = data.days.find(function (od) { return od.dayNum === fbDay.dayNum; });
         var customPhotos = (oldDay && Array.isArray(oldDay.photos))
@@ -133,7 +143,7 @@
     var fbCkMap = {};
     fallback.checklist.forEach(function (fc) { fbCkMap[fc.id] = fc; });
     var mergedChecklist = Array.isArray(data.checklist) ? data.checklist.map(function (c) {
-      if ((isUpgradeToV6 || hasStaleDomFlight) && (c.id === 'ck-4' || c.id === 'ck-5' || c.id === 'ck-12') && fbCkMap[c.id]) {
+      if (isUpgradeToV8 && (c.id === 'ck-4' || c.id === 'ck-5' || c.id === 'ck-6' || c.id === 'ck-12') && fbCkMap[c.id]) {
         return Object.assign({}, fbCkMap[c.id], { done: !!c.done });
       }
       return c;
@@ -144,27 +154,8 @@
       if (!existingCkIds[fc.id]) mergedChecklist.push(fc);
     });
 
-    var fbHotelMap = {};
-    fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
-    var mergedHotels;
-    if (!Array.isArray(data.hotels) || useNewHotels) {
-      mergedHotels = fallback.hotels;
-    } else {
-      mergedHotels = data.hotels.map(function (h) {
-        var fbh = fbHotelMap[h.id];
-        if (fbh && (!h.checkIn || !h.checkOut)) {
-          return Object.assign({}, h, {
-            checkIn: h.checkIn || fbh.checkIn,
-            checkOut: h.checkOut || fbh.checkOut,
-            nightsLabel: (!h.bookingRef && h.status === 'recommended') ? fbh.nightsLabel : h.nightsLabel
-          });
-        }
-        return h;
-      });
-    }
-
     var merged = {
-      version: 7,
+      version: 8,
       meta: Object.assign({}, fallback.meta, data.meta || {}),
       budgetBreakdown: fallback.budgetBreakdown,
       flights: mergedFlights,
