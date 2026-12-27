@@ -76,14 +76,14 @@
   }
 
   function normalizeState(data, fallback) {
-    var isUpgradeToV10 = (!data.version || data.version < 10);
+    var isUpgradeToV11 = (!data.version || data.version < 11);
 
     var fbFlightMap = {};
     fallback.flights.forEach(function (ff) { fbFlightMap[ff.id] = ff; });
     var mergedFlights;
     if (!Array.isArray(data.flights) || !data.flights.length) {
       mergedFlights = fallback.flights;
-    } else if (isUpgradeToV10) {
+    } else if (isUpgradeToV11) {
       // Upgrade domestic flights to confirmed AIR DO HD11 & HD44 while keeping any user PNR on CX flights & extra flights
       mergedFlights = data.flights.map(function (f) {
         if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && fbFlightMap[f.id]) {
@@ -102,7 +102,7 @@
     }
 
     var useNewHotels = !Array.isArray(data.hotels) || !data.hotels.length ||
-      (isUpgradeToV10 && data.hotels.every(function (h) { return !h.bookingRef; }));
+      (isUpgradeToV11 && data.hotels.every(function (h) { return !h.bookingRef; }));
 
     var fbHotelMap = {};
     fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
@@ -112,6 +112,9 @@
     } else {
       mergedHotels = data.hotels.map(function (h) {
         var fbh = fbHotelMap[h.id];
+        if (isUpgradeToV11 && h.id === 'ht-tokyo' && fbh) {
+          return deepClone(fbh);
+        }
         if (fbh && (!h.checkIn || !h.checkOut)) {
           return Object.assign({}, h, {
             checkIn: h.checkIn || fbh.checkIn,
@@ -125,8 +128,8 @@
     var mergedDays;
     if (!Array.isArray(data.days) || !data.days.length) {
       mergedDays = fallback.days;
-    } else if (isUpgradeToV10) {
-      // Upgrade itinerary to v10 while preserving any user-uploaded custom photos
+    } else if (isUpgradeToV11) {
+      // Upgrade itinerary to v11 while preserving any user-uploaded custom photos
       mergedDays = fallback.days.map(function (fbDay) {
         var oldDay = data.days.find(function (od) { return od.dayNum === fbDay.dayNum; });
         var customPhotos = (oldDay && Array.isArray(oldDay.photos))
@@ -143,7 +146,7 @@
     var fbCkMap = {};
     fallback.checklist.forEach(function (fc) { fbCkMap[fc.id] = fc; });
     var mergedChecklist = Array.isArray(data.checklist) ? data.checklist.map(function (c) {
-      if (isUpgradeToV10 && (c.id === 'ck-4' || c.id === 'ck-5' || c.id === 'ck-6' || c.id === 'ck-12' || c.id === 'ck-xm5-1') && fbCkMap[c.id]) {
+      if (isUpgradeToV11 && (c.id === 'ck-4' || c.id === 'ck-5' || c.id === 'ck-6' || c.id === 'ck-12' || c.id === 'ck-xm5-1') && fbCkMap[c.id]) {
         return Object.assign({}, fbCkMap[c.id], { done: !!c.done });
       }
       return c;
@@ -155,7 +158,7 @@
     });
 
     var merged = {
-      version: 10,
+      version: 11,
       meta: Object.assign({}, fallback.meta, data.meta || {}),
       budgetBreakdown: fallback.budgetBreakdown,
       flights: mergedFlights,

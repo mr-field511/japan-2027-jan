@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v8 (2027年1月11日 – 1月20日)
-   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 12/1 SUSHI TOKYO TEN）
+   十天日本 為你準備 — 預設驗證資料集 v11 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 11–13/1 KOKO 酒店淺草駒形 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
    所有航班、JR、雪場、Outlet、餐廳、景點及酒店資料與官方連結均已核實。
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 10,
+  version: 11,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -21,7 +21,7 @@ window.DEFAULT_TRIP_DATA = {
   budgetBreakdown: [
     { item: "✈️ 國際機票（CX450 / CX509 連稅）", rangeHKD: "HK$4,500 – $5,600", tip: "國泰經台北去、成田直航返（如已出票可先記落『出發前預訂』追蹤總額）" },
     { item: "🛫 兩程內陸機（✓ 已訂 AIR DO HD11 & HD44 連2件寄艙）", rangeHKD: "HK$973 (¥18,720)", tip: "已出票確認（59SIHQ）！13/1 羽田➔新千歲 (06:50) 及 18/1 新千歲➔羽田 (21:45)，比原預算更慳！" },
-    { item: "🏨 9 晚住宿（2人夾房：品川2晚＋札幌3晚＋函館1晚＋登別溫泉1晚＋上野2晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚高 CP 車站酒店（平均 $420–$620/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
+    { item: "🏨 9 晚住宿（2人夾房：✓已訂淺草駒形2晚＋札幌3晚＋函館1晚＋登別溫泉1晚＋上野2晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚高 CP 車站酒店（平均 $420–$620/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
     { item: "🏂 手稻 1日 Snowboarding（雪票＋全套租板靴雪衣＋巴士）", rangeHKD: "HK$1,150 – $1,450", tip: "官網提前買雪票 (5小時券 ¥6,300 / 全日 ¥8,800) 平現場 ¥1,000；全套租借約 ¥13,500–¥16,500" },
     { item: "🚄 當地交通＋門票（JR 特急 Lilac/Kamui、特急北斗、Skyliner、N'EX、夜景）", rangeHKD: "HK$1,650 – $2,050", tip: "自由搭 JR 唔使報一日團更彈性！於 Ekinet 提早買 JR 特急早鳥票『トクだ値』最多平 25%–35%" },
     { item: "🍜 10日餐飲美食（含已訂 11/1 淺草ちんや ¥8,800 ＋ 12/1 澀谷 Omakase ¥9,900）＋旅保手信", rangeHKD: "HK$2,600 – $4,400", tip: "首兩晚重點大餐已訂妥（合計每人 ¥18,700 ≈ HK$972）；記得留 Quota 喺三井 Outlet 同東京血拼！" }
@@ -59,7 +59,7 @@ window.DEFAULT_TRIP_DATA = {
       toCity: "札幌新千歲 國內線",
       arrTime: "08:20",
       bookingRef: "59SIHQ",
-      note: "✓ 已確認出票（來回共 ¥18,720/人）｜座位：Oldfield 28G、Lexie 28F（各包 2PC 寄艙）。品川站搭 05:28 京急快特 05:41 直達羽田 T2！",
+      note: "✓ 已確認出票（來回共 ¥18,720/人）｜座位：Oldfield 28G、Lexie 28F（各包 2PC 寄艙）。都營淺草站搭 05:03 快特 (05:42抵) 或 05:16 急行 (05:57抵) 免轉車直達羽田 T2！",
       officialUrl: "https://www.airdo.jp/en/"
     },
     {
@@ -101,18 +101,18 @@ window.DEFAULT_TRIP_DATA = {
   hotels: [
     {
       id: "ht-tokyo",
-      status: "recommended",
+      status: "confirmed",
       checkIn: "2027-01-11",
       checkOut: "2027-01-13",
       nightsLabel: "1月11日 – 1月13日（2 晚連住 · Day 1–2）",
-      city: "東京・品川",
-      name: "品川王子大飯店 (Shinagawa Prince Hotel)",
-      address: "〒108-8611 東京都港區高輪 4-10-30 (4-10-30 Takanawa, Minato-ku, Tokyo)",
-      phone: "+81-3-3440-1111",
-      bookingRef: "",
-      note: "預算約 HK$450–$580/人/晚｜成田 N'EX 特快直達品川站免轉車，13/1 清晨搭 05:28 京急快特 13 分鐘直達羽田 T2 搭 06:50 HD11 最穩陣！",
-      officialUrl: "https://www.princehotels.com/shinagawa/",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Prince+Hotel+Tokyo"
+      city: "東京・淺草駒形",
+      name: "KOKO 酒店淺草駒形 (KOKO HOTEL Asakusa Komagata)",
+      address: "〒111-0043 東京都台東區駒形 2-7-5 (2-7-5 Komagata, Taito-ku, Tokyo)",
+      phone: "+81-3-6777-1188",
+      bookingRef: "1815659646",
+      note: "✓ 已預訂確認（編號 1815659646）｜💳 2027年1月8日扣款 · 1月10日前免費取消｜都營淺草站 A2b 升降機出口行 2–3 分鐘即達，成田京成 Access 特急免轉車直達、行去 11/1 淺草ちんや僅約 10 分鐘，13/1 朝早搭都營淺草線直達羽田 T2！",
+      officialUrl: "https://www.koko-hotels.com/asakusa_komagata/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Asakusa+Komagata"
     },
     {
       id: "ht-sapporo",
@@ -204,10 +204,10 @@ window.DEFAULT_TRIP_DATA = {
       weekday: "星期一",
       region: "香港 ➔ 台北轉機 ➔ 東京",
       headline: "啟程抵東京・已訂淺草百年名店「ちんや Chinya」壽喜燒晚餐・東京夜色",
-      tip: "⚠️ 20:00 淺草 Chinya 遲到超過 10 分鐘無聯絡會被取消！CX450 16:50 到成田 T2，最穩陣係搭「京成 Access 特急」約 1 小時直達淺草站（行李鎖淺草站 Locker 先食 20:00 壽喜燒，食完再搭都營淺草線直通京急線 25 分鐘返品川 Check-in，或者直接揀住淺草／上野）！如航班延誤務必即致電 +81-3-3841-0010。",
+      tip: "⚠️ 20:00 淺草 Chinya 遲到超過 10 分鐘無聯絡會被取消！CX450 16:50 到成田 T2，搭「京成 Access 特急」約 58 分鐘免轉車直達都營淺草站（A2b 升降機出口），行 2–3 分鐘即到已訂嘅 KOKO 酒店淺草駒形 Check-in 放低行李（唔使鎖 Locker！），再輕鬆行約 10 分鐘去食 20:00 壽喜燒（ZEXQGC）。如航班延誤務必即致電 +81-3-3841-0010。",
       photos: [
         { id: "p-d1-1", src: "./photos/d1-1.jpg", title: "國泰 CX450 啟程飛往日本", caption: "香港 T1 出發經台北轉機飛往東京成田", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" },
-        { id: "p-d1-2", src: "./photos/d1-2.jpg", title: "成田進東京市區鐵道", caption: "抵達成田 T2 後前往淺草／品川安頓", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asakusa+Station+Tokyo" },
+        { id: "p-d1-2", src: "./photos/d1-2.jpg", title: "成田進東京市區鐵道", caption: "成田 T2 搭京成 Access 特急直達都營淺草站 A2b，行 2–3 分鐘即到酒店", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asakusa+Station+Tokyo" },
         { id: "p-d1-4", src: "./photos/sukiyaki.jpg", title: "✓ 已訂晚餐：淺草 ちんや Chinya 壽喜燒", caption: "1880 年明治創業老店｜20:00 [Sukiyaki] Kaede 套餐（¥8,800/人）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Chinya+2-16-1+Hanakawado+Taito+Tokyo" },
         { id: "p-d1-3", src: "./photos/d1-3.jpg", title: "東京冬日晴空塔／鐵塔夜色", caption: "淺草花川戶隅田川旁食飽壽喜燒散步望東京夜景", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sumida+Park+Asakusa" }
       ],
@@ -228,11 +228,22 @@ window.DEFAULT_TRIP_DATA = {
           time: "17:55",
           category: "交通",
           status: "recommended",
-          title: "成田 T2 搭京成 Access 特急直達淺草站（約 58 分鐘，趕 20:00 Chinya 最穩陣！）",
-          desc: "因為 20:00 要喺淺草食 Chinya，由成田 T2 搭京成 Access 特急直達淺草站約 19:00 已到，可先將大喼鎖喺淺草站 Locker 輕鬆食壽喜燒，食完再搭都營淺草線直通京急線 25 分鐘直達品川站 Check-in（如果揀住淺草／上野酒店就更方便免再搭車！）。",
+          title: "成田 T2 搭京成 Access 特急直達都營淺草站（約 58 分鐘免轉車，A2b 升降機出口）",
+          desc: "由成田 T2 搭京成 Access 特急直達都營淺草站（往羽田機場／西馬込方向），出 A2b 升降機出口行 2–3 分鐘即到 KOKO 酒店淺草駒形放低大喼，完全唔使搵 Locker，再輕鬆行去食 20:00 Chinya！",
           officialUrl: "https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/",
           officialLabel: "京成電鐵繁中指南",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Asakusa+Station+Tokyo"
+        },
+        {
+          id: "d1-2b",
+          time: "19:05",
+          category: "住宿",
+          status: "confirmed",
+          title: "✓ 已預訂 Check-in：KOKO 酒店淺草駒形 (KOKO HOTEL Asakusa Komagata)",
+          desc: "預訂編號：1815659646｜地址：〒111-0043 東京都台東區駒形 2-7-5（電話 +81-3-6777-1188）｜💳 2027年1月8日扣款 · 1月10日前免費取消｜連住 2 晚（11–13/1），放低行李輕裝行約 10 分鐘去淺草ちんや食壽喜燒！",
+          officialUrl: "https://www.koko-hotels.com/asakusa_komagata/",
+          officialLabel: "KOKO 酒店淺草駒形官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Asakusa+Komagata"
         },
         {
           id: "d1-3",
@@ -240,7 +251,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "confirmed",
           title: "✓ 已訂座晚餐：淺草 ちんや (Chinya) 百年壽喜燒老店",
-          desc: "TableCheck 確認編號：ZEXQGC｜20:00 餐桌席 (Table · 2位)｜[Sukiyaki] Kaede 楓套餐 ¥8,800 × 2 = ¥17,600（≈ HK$458/人）。地址：東京都台東區花川戶 2-16-1（淺草站行 5–8 分鐘，電話 +81-3-3841-0010）。⚠️ 重要條款：如遲到超過 10 分鐘而未致電通知，餐廳有機會自動取消訂座！",
+          desc: "TableCheck 確認編號：ZEXQGC｜20:00 餐桌席 (Table · 2位)｜[Sukiyaki] Kaede 楓套餐 ¥8,800 × 2 = ¥17,600（≈ HK$458/人）。地址：東京都台東區花川戶 2-16-1（由酒店行約 10 分鐘即達，電話 +81-3-3841-0010）。⚠️ 重要條款：如遲到超過 10 分鐘而未致電通知，餐廳有機會自動取消訂座！",
           photoSpot: {
             spot: "飯後漫步隅田川花川戶河畔 ／ 吾妻橋拍夜燈東京晴空塔",
             filmSim: "Nostalgic Neg.",
@@ -249,17 +260,6 @@ window.DEFAULT_TRIP_DATA = {
           officialUrl: "https://chinya.co.jp/",
           officialLabel: "淺草ちんや Chinya 官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Chinya+2-16-1+Hanakawado+Taito+Tokyo"
-        },
-        {
-          id: "d1-4",
-          time: "21:45",
-          category: "住宿",
-          status: "recommended",
-          title: "Check-in 酒店安頓休息（品川王子大飯店 或 淺草／上野站旁酒店）",
-          desc: "由淺草站搭都營淺草線直通京急線無需轉車約 25 分鐘即達品川站；返房沖涼早啲休息儲體力玩 Day 2 City Walk！",
-          officialUrl: "https://www.princehotels.com/shinagawa/",
-          officialLabel: "品川王子官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Prince+Hotel+Tokyo"
         }
       ]
     },
@@ -331,7 +331,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "confirmed",
           title: "✓ 已訂座晚餐：SUSHI TOKYO TEN Shibuya（澀谷 Omakase 廚師發辦）",
-          desc: "TableCheck 確認編號：LQLCL9｜19:30 吧檯席 (Counter seats · 2位)｜Evening Omakase ¥9,900 × 2 = ¥19,800。位於 Shibuya Stream 3F（由澀谷十字路口／宮下公園行 4–5 分鐘即達，電話 +81-3-6427-5076）。⚠️ 全無現金店 (Fully Cashless)，只收信用卡或電子支付；24小時內取消收 100% 費用，請準時入座並早啲返品川執喼備戰聽朝 05:28 頭班車！",
+          desc: "TableCheck 確認編號：LQLCL9｜19:30 吧檯席 (Counter seats · 2位)｜Evening Omakase ¥9,900 × 2 = ¥19,800。位於 Shibuya Stream 3F（由澀谷十字路口／宮下公園行 4–5 分鐘即達，電話 +81-3-6427-5076）。⚠️ 全無現金店 (Fully Cashless)，只收信用卡或電子支付；24小時內取消收 100% 費用，請準時入座。食完搭東京 Metro 銀座線由澀谷直達淺草返酒店執喼（約 34 分鐘），準備聽朝搭 05:03／05:16 直達羽田 T2 班次！",
           photoSpot: {
             spot: "吧檯席近距離拍師傅手握壽司（務必開靜音快門／關閃光燈）",
             filmSim: "ASTIA / REALA ACE",
@@ -349,7 +349,7 @@ window.DEFAULT_TRIP_DATA = {
       weekday: "星期三",
       region: "東京羽田 ✈️ 札幌・三井 Outlet",
       headline: "HD11 早機抵北海道・直衝三井 Outlet 札幌北廣島・初見札幌大通與薄野雪夜",
-      tip: "❄️ 06:50 羽田 T2 起飛（已出票 HD11），品川搭 05:28 京急快特 05:41 到機場最穩陣！08:20 抵達新千歲後搭中央巴士約 35 分鐘直達三井 Outlet Park 札幌北廣島（大喼鎖 1F 西口免費退幣儲物櫃），下晝入札幌連住 3 晚免搬喼！",
+      tip: "❄️ 06:50 羽田 T2 起飛（已出票 HD11），由都營淺草站搭直通京急線免轉車去羽田 T2：首選 05:03 快特（約 05:42 抵）或後備 05:16 急行（約 05:57 抵）！⚠️ 切勿搭錯 05:26／05:36（只到西馬込）；05:47 班次 06:28 先到機場太趕！08:20 抵達新千歲後搭中央巴士約 35 分鐘直達三井 Outlet Park 札幌北廣島（大喼鎖 1F 西口免費退幣儲物櫃），下晝入札幌連住 3 晚免搬喼！",
       photos: [
         { id: "p-d3-s1", src: "./photos/mitsui-outlet.jpg", title: "三井 Outlet Park 札幌北廣島", caption: "北海道第一站！由新千歲機場直達巴士 35 分鐘即到血拼掃貨", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mitsui+Outlet+Park+Sapporo+Kitahiroshima" },
         { id: "p-d3-s2", src: "./photos/d8-3.jpg", title: "初見札幌：大通公園與電視塔", caption: "貫穿市中心嘅銀白雪景大道與冬日燈飾", mapUrl: "https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo" },
@@ -359,11 +359,11 @@ window.DEFAULT_TRIP_DATA = {
       items: [
         {
           id: "d3-0",
-          time: "05:28",
+          time: "05:03",
           category: "交通",
           status: "recommended",
-          title: "品川站搭京急快特直達羽田機場第 2 客運大樓（13 分鐘）",
-          desc: "05:28 品川站開出 ➔ 05:41 直達羽田 T1·2 站（後備班次 05:41 ➔ 06:00）。AIR DO 國內線建議起飛前 45–60 分鐘到櫃位寄艙。",
+          title: "都營淺草站搭直通京急快特／急行直達羽田機場 T2（約 39–41 分鐘免轉車）",
+          desc: "平日清晨由都營淺草站免轉車直達羽田 T1·2 站：首選 05:03 快特（約 05:42 抵），後備 05:16 急行（約 05:57 抵）。⚠️ 切勿搭錯 05:26／05:36（只到西馬込）；05:47 班次 06:28 先到機場太趕！AIR DO 國內線建議起飛前 45–60 分鐘到櫃位寄艙。",
           officialUrl: "https://www.airdo.jp/en/",
           officialLabel: "AIR DO 登機須知",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Haneda+Airport+Terminal+2"
@@ -886,7 +886,8 @@ window.DEFAULT_TRIP_DATA = {
     { id: "ck-1", group: "證件與出發前必辦", text: "特區護照／BNO（確認有效期超過 6 個月）", done: false },
     { id: "ck-2", group: "證件與出發前必辦", text: "填妥 Visit Japan Web 入境及海關申報（截圖儲存 QR Code）", done: false },
     { id: "ck-3", group: "證件與出發前必辦", text: "購買包含「業餘滑雪 Snowboarding」保障嘅旅遊保險（填落【報平安】專區）", done: false },
-    { id: "ck-4", group: "證件與出發前必辦", text: "預訂 9 晚住宿酒店（東京品川2晚、札幌3晚、函館1晚、登別溫泉1晚、東京上野2晚）— 兩程 AIR DO 內陸機已訂妥 ✓", done: false },
+    { id: "ck-4", group: "證件與出發前必辦", text: "預訂其餘 7 晚住宿酒店（札幌3晚、函館1晚、登別溫泉1晚、東京上野2晚）— 11–13/1 淺草駒形 KOKO 酒店（1815659646）及兩程 AIR DO 內陸機已訂妥 ✓", done: false },
+    { id: "ck-4b", group: "證件與出發前必辦", text: "💳 留意 2027年1月8日 KOKO 酒店淺草駒形自動扣款（1月10日前免費取消，預訂編號 1815659646）", done: false },
     { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌⇄旭川 特急 Lilac/Kamui ＋ 札幌➔函館➔登別➔札幌 特急北斗號）及京成 Skyliner 車票", done: false },
     { id: "ck-6", group: "證件與出發前必辦", text: "日圓現金（手稻巴士／朝市小店備用）＋ 海外簽賬信用卡（12/1 澀谷 Omakase 全無現金！）＋ iPhone Apple Pay Suica", done: false },
 
