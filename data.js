@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v12 (2027年1月11日 – 1月20日)
-   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 11–13/1 KOKO 酒店淺草駒形 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
+   十天日本 為你準備 — 預設驗證資料集 v13 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 6晚酒店：淺草駒形 KOKO / 札幌大通 KOKO / 函館東急STAY燈之湯 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
    所有航班、JR、雪場、Outlet、餐廳、景點及酒店資料與官方連結均已核實。
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 12,
+  version: 13,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -21,7 +21,7 @@ window.DEFAULT_TRIP_DATA = {
   budgetBreakdown: [
     { item: "✈️ 國際機票（CX450 / CX509 連稅）", rangeHKD: "HK$4,500 – $5,600", tip: "國泰經台北去、成田直航返（如已出票可先記落『出發前預訂』追蹤總額）" },
     { item: "🛫 兩程內陸機（✓ 已訂 AIR DO HD11 & HD44 連2件寄艙）", rangeHKD: "HK$973 (¥18,720)", tip: "已出票確認（59SIHQ）！13/1 羽田➔新千歲 (06:50) 及 18/1 新千歲➔羽田 (21:45)，比原預算更慳！" },
-    { item: "🏨 9 晚住宿（2人夾房：✓已訂淺草駒形2晚＋札幌3晚＋函館1晚＋登別溫泉1晚＋羽田1晚＋成田機場1晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚高 CP 車站／機場酒店（平均 $420–$620/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
+    { item: "🏨 9 晚住宿（2人夾房：✓已訂淺草駒形2晚＋✓札幌大通3晚＋✓函館朝市1晚＋登別溫泉1晚＋羽田1晚＋成田機場1晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚高 CP 車站／機場酒店（平均 $420–$620/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
     { item: "🏂 手稻 1日 Snowboarding（雪票＋全套租板靴雪衣＋巴士）", rangeHKD: "HK$1,150 – $1,450", tip: "官網提前買雪票 (5小時券 ¥6,300 / 全日 ¥8,800) 平現場 ¥1,000；全套租借約 ¥13,500–¥16,500" },
     { item: "🚄 當地交通＋門票（JR 特急北斗、小樽快速、Skyliner、函館夜景、白色戀人公園）", rangeHKD: "HK$1,450 – $1,850", tip: "自由搭 JR 唔使報一日團更彈性！於 Ekinet 提早買 JR 特急早鳥票『トクだ値』最多平 25%–35%" },
     { item: "🍜 10日餐飲美食（含已訂 11/1 淺草ちんや ¥8,800 ＋ 12/1 澀谷 Omakase ¥9,900）＋旅保手信", rangeHKD: "HK$2,600 – $4,400", tip: "首兩晚重點大餐已訂妥（合計每人 ¥18,700 ≈ HK$972）；記得留 Quota 喺三井 Outlet 同東京血拼！" }
@@ -116,33 +116,33 @@ window.DEFAULT_TRIP_DATA = {
     },
     {
       id: "ht-sapporo",
-      status: "recommended",
+      status: "confirmed",
       checkIn: "2027-01-13",
       checkOut: "2027-01-16",
       nightsLabel: "1月13日 – 1月16日（3 晚連住 · Day 3–5 免搬酒店）",
-      city: "北海道・札幌",
-      name: "京王 Prelia 飯店札幌 (Keio Prelia Hotel Sapporo)",
-      address: "〒060-0808 北海道札幌市北區北8條西4丁目11-1 (Kita 8 Nishi 4-11-1, Kita-ku, Sapporo, Hokkaido)",
-      phone: "+81-11-205-8111",
-      bookingRef: "",
-      note: "高 CP 推薦（約 HK$450–$620/人/晚）｜JR 札幌站北口行 3 分鐘，一抵北海道即連住 3 晚免搬喼（玩晒三井 Outlet、札幌市區、手稻滑雪、小樽一日遊），設免費大浴場！",
-      officialUrl: "https://www.keioprelia.co.jp/sapporo/en/",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Keio+Prelia+Hotel+Sapporo"
+      city: "北海道・札幌大通",
+      name: "KOKO 酒店-札幌大通 (KOKO HOTEL Sapporo Odori)",
+      address: "〒060-0061 北海道札幌市中央區南1條西6丁目8-1 (6-8-1 Minami 1-jo Nishi, Chuo-ku, Sapporo, Hokkaido)",
+      phone: "+81-11-200-6720",
+      bookingRef: "1815693845",
+      note: "✓ 已預訂確認（編號 1815693845）｜地鐵大通站 1 號出口行約 4 分鐘（三線交匯，搭 1 個站即到 JR 札幌站）！連住 3 晚免搬喼，行去大通公園、狸小路、札幌 PARCO（Chiikawa Land）同宵夜芭菲「佐藤」都超方便！",
+      officialUrl: "https://www.koko-hotels.com/sapporo_odori/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Odori"
     },
     {
       id: "ht-hakodate",
-      status: "recommended",
+      status: "confirmed",
       checkIn: "2027-01-16",
       checkOut: "2027-01-17",
       nightsLabel: "1月16日 – 1月17日（1 晚 · Day 6）",
-      city: "北海道・函館",
-      name: "JR Inn 函館 (JR Inn Hakodate)",
-      address: "〒040-0063 北海道函館市若松町 12-14 (12-14 Wakamatsucho, Hakodate, Hokkaido)",
-      phone: "+81-138-22-2333",
-      bookingRef: "",
-      note: "高 CP 推薦（約 HK$380–$500/人/晚）｜直結 JR 函館站、行 2 分鐘到函館朝市，頂樓設大浴場！（想升級豪食海鮮早餐可睇 Century Marina Hakodate）",
-      officialUrl: "https://www.jr-inn.jp/hakodate/",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=JR+Inn+Hakodate"
+      city: "北海道・函館朝市",
+      name: "東急STAY函館早市酒店 燈之湯 (Tokyu Stay Hakodate Asaichi Akarinoyu)",
+      address: "〒040-0064 北海道函館市大手町 22-1-1 (22-1-1 Ote-machi, Hakodate, Hokkaido)",
+      phone: "+81-138-27-7109",
+      bookingRef: "1815696864",
+      note: "✓ 已預訂確認（編號 1815696864）｜JR 函館站行約 4 分鐘、落樓即到函館朝市！頂樓 18F 設天然溫泉露天風呂「燈之湯」望函館灣（15:00–25:00 / 05:00–11:00）；多數客房設洗烘衣機＋微波爐，滑完雪啱晒中途洗衫！",
+      officialUrl: "https://www.tokyustay.co.jp/en/hotel/hakodate-asaichi-hokkaido/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyu+Stay+Hakodate+Asaichi+Akarinoyu"
     },
     {
       id: "ht-noboribetsu",
@@ -420,12 +420,12 @@ window.DEFAULT_TRIP_DATA = {
           id: "d3-3",
           time: "13:30",
           category: "住宿",
-          status: "recommended",
-          title: "搭直達巴士往札幌市中心 Check-in（連住 3 晚）：京王 Prelia 飯店札幌",
-          desc: "JR 札幌站北口行 3 分鐘即到，放低 Outlet 戰利品同大喼，沖個熱水面輕裝出去札幌市區行下！",
-          officialUrl: "https://www.keioprelia.co.jp/sapporo/en/",
-          officialLabel: "京王 Prelia 札幌官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Keio+Prelia+Hotel+Sapporo"
+          status: "confirmed",
+          title: "✓ 已預訂 Check-in（連住 3 晚）：KOKO 酒店-札幌大通 (KOKO HOTEL Sapporo Odori)",
+          desc: "預訂編號：1815693845｜地址：〒060-0061 北海道札幌市中央區南1條西6丁目8-1（電話 +81-11-200-6720）｜地鐵大通站 1 號出口行約 4 分鐘（搭 1 個站即到 JR 札幌站）。放低 Outlet 戰利品同大喼，行出街就係大通公園同狸小路！",
+          officialUrl: "https://www.koko-hotels.com/sapporo_odori/",
+          officialLabel: "KOKO 札幌大通官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Odori"
         },
         {
           id: "d3-4",
@@ -449,7 +449,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "recommended",
           title: "薄野晚餐：成吉思汗烤羊肉（達摩 だるま）＋ 薄野十字路口打卡",
-          desc: "炭火烤北海道鮮嫩羊肉配札幌生啤（不設預約建議早啲排隊，有 5.5・6.4・本店等多間分店），食飽喺薄野十字路口影雪夜霓虹，返酒店浸免費大浴場備戰聽日滑雪！",
+          desc: "炭火烤北海道鮮嫩羊肉配札幌生啤（不設預約建議早啲排隊，有 5.5・6.4・本店等多間分店），食飽喺薄野十字路口影雪夜霓虹，步行約 8 分鐘即返大通酒店休息備戰聽日滑雪！",
           photoSpot: {
             spot: "薄野十字路口（Susukino Crossing）對面馬路拍 NIKKA 威士忌霓虹牌＋雪夜電車",
             filmSim: "Classic Neg.",
@@ -507,11 +507,11 @@ window.DEFAULT_TRIP_DATA = {
           time: "16:30",
           category: "交通",
           status: "recommended",
-          title: "歸還裝備・乘巴士＋JR 返回札幌京王 Prelia 酒店浸免費大浴場",
-          desc: "滑完一日雪返酒店大浴場浸熱水舒緩大腿同核心肌肉酸痛，爽度爆燈！",
+          title: "歸還裝備・乘巴士＋JR ➔ 地鐵返 KOKO 酒店-札幌大通沖熱水涼回血",
+          desc: "滑完一日雪經札幌站轉 1 個站地鐵到大通站即返酒店，沖個熱水涼換輕便衫出門食生蠔！",
           officialUrl: "",
           officialLabel: "",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Keio+Prelia+Hotel+Sapporo"
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Odori"
         },
         {
           id: "d4-4",
@@ -663,9 +663,9 @@ window.DEFAULT_TRIP_DATA = {
           id: "d6-2",
           time: "12:45",
           category: "美食",
-          status: "recommended",
-          title: "抵達直結車站 JR Inn 函館放行李 ＋ 幸運小丑漢堡午餐",
-          desc: "去金森倉庫旁嘅海灣本店食函館名物 Lucky Pierrot 中華雞腿漢堡＋芝士肉醬薯條！",
+          status: "confirmed",
+          title: "✓ 已預訂寄放行李：東急STAY函館早市酒店 燈之湯 ＋ 幸運小丑漢堡午餐",
+          desc: "預訂編號：1815696864｜JR 函館站行約 4 分鐘、落樓即到函館朝市（電話 +81-138-27-7109）。放低行李後行去金森倉庫旁海灣本店食函館名物 Lucky Pierrot 中華雞腿漢堡＋芝士肉醬薯條！",
           officialUrl: "https://luckypierrot.jp/ch/",
           officialLabel: "幸運小丑官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro"
@@ -692,7 +692,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "景點",
           status: "recommended",
           title: "函館山纜車・世界三大百萬夜景",
-          desc: "日落前搭纜車上山睇齊黃昏、藍調時刻 (Blue Hour) 同雙海灣百萬夜景！落山後食函館鹽味拉麵再返 JR Inn 浸頂樓浴場。",
+          desc: "日落前搭纜車上山睇齊黃昏、藍調時刻 (Blue Hour) 同雙海灣百萬夜景！落山後食函館鹽味拉麵，再返東急STAY函館早市酒店 18F「燈之湯」浸天然露天溫泉望函館灣夜景（房內多數仲有洗烘衣機，啱晒中途洗返滑雪衫褲！）。",
           photoSpot: {
             spot: "山頂展望台頂樓露天欄杆正中央（16:25–16:55 藍調黃金半小時）",
             filmSim: "Nostalgic Neg. / PROVIA",
@@ -714,7 +714,7 @@ window.DEFAULT_TRIP_DATA = {
       photos: [
         { id: "p-d7-n1", src: "./photos/d4-4.jpg", title: "登別地獄谷火山白煙絕景", caption: "冬季白雪覆蓋火山谷加上硫磺蒸氣湧起，震撼感十足", mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Jigokudani" },
         { id: "p-d7-n2", src: "./photos/d4-2.jpg", title: "函館朝市海膽三文魚籽海鮮丼", caption: "必食新鮮馬糞海膽與晶瑩三文魚籽早餐", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market" },
-        { id: "p-d7-n3", src: "./photos/d4-1.jpg", title: "函館朝市早市釣活魷魚", caption: "距離 JR Inn 函館只係 2 分鐘步程，即釣即切透明活魷魚刺身", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market" },
+        { id: "p-d7-n3", src: "./photos/d4-1.jpg", title: "函館朝市早市釣活魷魚", caption: "東急STAY函館早市酒店落樓即到函館朝市，即釣即切透明活魷魚刺身", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market" },
         { id: "p-d7-n4", src: "./photos/d4-3.jpg", title: "冬雪中奔馳嘅 JR 特急北斗號", caption: "全車指定席沿內浦灣雪岸北上登別溫泉", mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Station" }
       ],
       items: [
@@ -724,7 +724,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "recommended",
           title: "函館朝市早餐：現釣活魷魚刺身 ＋ 海膽三文魚籽海鮮丼",
-          desc: "酒店行 2 分鐘即達函館朝市（冬季約 06:00–14:00 營業），必試きくよ食堂／一花亭たびじ海鮮丼同夕張蜜瓜。",
+          desc: "東急STAY函館早市酒店落樓即達函館朝市（冬季約 06:00–14:00 營業），必試きくよ食堂／一花亭たびじ海鮮丼同夕張蜜瓜。",
           officialUrl: "https://www.hakodate-asaichi.com/",
           officialLabel: "函館朝市官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market"
@@ -950,7 +950,7 @@ window.DEFAULT_TRIP_DATA = {
     { id: "ck-1", group: "證件與出發前必辦", text: "特區護照／BNO（確認有效期超過 6 個月）", done: false },
     { id: "ck-2", group: "證件與出發前必辦", text: "填妥 Visit Japan Web 入境及海關申報（截圖儲存 QR Code）", done: false },
     { id: "ck-3", group: "證件與出發前必辦", text: "購買包含「業餘滑雪 Snowboarding」保障嘅旅遊保險（填落【報平安】專區）", done: false },
-    { id: "ck-4", group: "證件與出發前必辦", text: "預訂其餘 7 晚住宿酒店（札幌3晚、函館1晚、登別溫泉1晚、羽田機場1晚、成田機場附近1晚）— 11–13/1 淺草駒形 KOKO 酒店（1815659646）及兩程 AIR DO 內陸機已訂妥 ✓", done: false },
+    { id: "ck-4", group: "證件與出發前必辦", text: "預訂其餘 3 晚住宿酒店（登別溫泉1晚、羽田機場1晚、成田機場附近1晚）— 已訂妥 6 晚：淺草駒形 KOKO (1815659646)、札幌大通 KOKO (1815693845)、函館東急STAY燈之湯 (1815696864) 及兩程 AIR DO 內陸機 ✓", done: false },
     { id: "ck-4b", group: "證件與出發前必辦", text: "💳 留意 2027年1月8日 KOKO 酒店淺草駒形自動扣款（1月10日前免費取消，預訂編號 1815659646）", done: false },
     { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌➔函館➔登別➔札幌 特急北斗號）及 19/1 往成田京成 Skyliner 車票", done: false },
     { id: "ck-6", group: "證件與出發前必辦", text: "日圓現金（手稻巴士／朝市小店備用）＋ 海外簽賬信用卡（12/1 澀谷 Omakase 全無現金！）＋ iPhone Apple Pay Suica", done: false },

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ten-days-japan-2027-v13';
+const CACHE_NAME = 'ten-days-japan-2027-v14';
 const PHOTO_ASSETS = [
   './photos/sapporo-clock.jpg',
   './photos/sapporo-redbrick.jpg',
