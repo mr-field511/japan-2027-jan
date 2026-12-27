@@ -1,0 +1,909 @@
+/* ==========================================================================
+   十天日本 為你準備 — 預設驗證資料集 v5 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 × 北海道（札幌起點連住4晚・小樽・手稻滑雪・旭山企鵝・函館・登別・札幌全日衝刺尾班機）
+   所有航班、JR、雪場、景點、酒店及深夜接駁巴士資料與官方連結均已核實。
+   ========================================================================== */
+
+window.DEFAULT_TRIP_DATA = {
+  version: 7,
+  meta: {
+    title: "十天日本 為你準備",
+    lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
+    datesLabel: "2027年1月11日（一）– 1月20日（三）",
+    departureISO: "2027-01-11T10:00:00+08:00",
+    returnISO: "2027-01-20T13:25:00+08:00",
+    travelers: ["Oldfield", "Lexie"],
+    jpyRatePer100: 5.2, // 5.2算 => 100 JPY = 5.20 HKD
+    budgetMinPerPerson: 15000,
+    budgetMaxPerPerson: 20000
+  },
+
+  budgetBreakdown: [
+    { item: "✈️ 國際機票（CX450 / CX509 連稅）", rangeHKD: "HK$4,500 – $5,600", tip: "國泰經台北去、成田直航返（如已出票可先記落『出發前預訂』追蹤總額）" },
+    { item: "🛫 兩程內陸機（13/1 HND/NRT➔CTS ＋ 19/1 CTS➔NRT 尾班機連寄艙）", rangeHKD: "HK$1,050 – $1,500", tip: "去程羽田 ANA/JAL/Air Do 或成田 LCC；回程揀 Peach MM590 (20:30) / Jetstar GK120 (20:40) 連 20kg 行李" },
+    { item: "🏨 9 晚住宿（2人夾房：札幌連住4晚＋東京2晚＋函館1晚＋登別溫泉1晚＋成田1晚）", rangeHKD: "HK$4,300 – $5,500", tip: "8 晚高 CP 車站大浴場酒店（平均 $400–$580/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
+    { item: "🏂 手稻 1日 Snowboarding（雪票＋全套租板靴雪衣＋巴士）", rangeHKD: "HK$1,150 – $1,450", tip: "官網提前買雪票 (5小時券 ¥6,300 / 全日 ¥8,800) 平現場 ¥1,000；全套租借約 ¥13,500–¥16,500" },
+    { item: "🚄 當地交通＋門票（JR 特急 Lilac/Kamui 往返旭川、特急北斗、N'EX、夜景）", rangeHKD: "HK$1,550 – $1,950", tip: "自由搭 JR 唔使報一日團更彈性！於 Ekinet 提早買 JR 特急早鳥票『トクだ値』最多平 25%–35%" },
+    { item: "🍜 10日餐飲美食＋滑雪旅保＋札幌手信 Shopping", rangeHKD: "HK$2,450 – $4,000", tip: "慳返一日團費有更多 Quota 食二條市場海鮮、成吉思汗烤肉、湯咖喱同大丸買手信！" }
+  ],
+
+  flights: [
+    {
+      id: "fl-cx450",
+      status: "confirmed",
+      date: "2027-01-11 (一)",
+      flightNo: "CX450",
+      airline: "國泰航空 Cathay Pacific",
+      fromCode: "HKG",
+      fromCity: "香港 T1",
+      depTime: "10:00",
+      viaText: "經台北 TPE T1 轉機 (11:45–12:50)",
+      toCode: "NRT",
+      toCity: "東京成田 T2",
+      arrTime: "16:50",
+      bookingRef: "",
+      note: "同機經停台北桃園 T1 約 1 小時 05 分鐘，直飛抵達成田第 2 客運大樓。",
+      officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html"
+    },
+    {
+      id: "fl-dom-in",
+      status: "recommended",
+      date: "2027-01-13 (三)",
+      flightNo: "推薦：NH55 / JL505 (羽田) 或 GK105 (成田)",
+      airline: "ANA / JAL / Air Do / Jetstar（內陸機待訂）",
+      fromCode: "HND/NRT",
+      fromCity: "東京羽田 / 成田",
+      depTime: "08:00 – 09:00 (早機)",
+      viaText: "直飛札幌約 1h35m · 北海道由札幌開始！",
+      toCode: "CTS",
+      toCity: "札幌新千歲",
+      arrTime: "09:35 – 10:35",
+      bookingRef: "",
+      note: "住品川搭京急 20 分鐘直達羽田最方便（每小時都有班次）；落機搭 JR 快速 37 分鐘即到札幌市中心，俾第一次去北海道嘅 Lexie 最經典第一站！",
+      officialUrl: "https://www.ana.co.jp/zh/hk/"
+    },
+    {
+      id: "fl-dom-out",
+      status: "recommended",
+      date: "2027-01-19 (二)",
+      flightNo: "尾班機推薦：MM590 (20:30) 或 GK120 (20:40)",
+      airline: "Peach 樂桃 / Jetstar 捷星（最夜尾班機待訂）",
+      fromCode: "CTS",
+      fromCity: "札幌新千歲",
+      depTime: "20:30 / 20:40 (最夜班次)",
+      viaText: "直飛成田約 1h45m · Day 9 玩盡札幌全日！",
+      toCode: "NRT",
+      toCity: "東京成田 T1 / T3",
+      arrTime: "22:20 / 22:25",
+      bookingRef: "",
+      note: "✅ 已核實銜接：MM590 抵成田 T1 (22:20)、GK120 抵成田 T3 (22:25)；成田日航酒店免費接駁巴士尾班車開到深夜 24:20 (T2) / 24:25 (T1)，落機攞喼搭車綽綽有餘！（如怕大雪延誤亦可揀 ~19:00 次晚班次）",
+      officialUrl: "https://www.jetstar.com/hk/zh/home"
+    },
+    {
+      id: "fl-cx509",
+      status: "confirmed",
+      date: "2027-01-20 (三)",
+      flightNo: "CX509",
+      airline: "國泰航空 Cathay Pacific",
+      fromCode: "NRT",
+      fromCity: "東京成田 T2",
+      depTime: "08:50",
+      viaText: "直航返港約 5h35m",
+      toCode: "HKG",
+      toCity: "香港 T1",
+      arrTime: "13:25",
+      bookingRef: "",
+      note: "⚠️ 早機注意：建議 06:45–07:00 抵達成田 T2 辦理寄艙及出境。",
+      officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html"
+    }
+  ],
+
+  hotels: [
+    {
+      id: "ht-tokyo",
+      status: "recommended",
+      checkIn: "2027-01-11",
+      checkOut: "2027-01-13",
+      nightsLabel: "1月11日 – 1月13日（2 晚連住 · Day 1–2）",
+      city: "東京・品川",
+      name: "品川王子大飯店 (Shinagawa Prince Hotel)",
+      address: "〒108-8611 東京都港區高輪 4-10-30 (4-10-30 Takanawa, Minato-ku, Tokyo)",
+      phone: "+81-3-3440-1111",
+      bookingRef: "",
+      note: "預算約 HK$450–$580/人/晚｜成田 N'EX 特快直達品川站免轉車，13/1 朝早搭京急線 20 分鐘直達羽田飛札幌 CTS！",
+      officialUrl: "https://www.princehotels.com/shinagawa/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Prince+Hotel+Tokyo"
+    },
+    {
+      id: "ht-sapporo",
+      status: "recommended",
+      checkIn: "2027-01-13",
+      checkOut: "2027-01-17",
+      nightsLabel: "1月13日 – 1月17日（4 晚連住 · Day 3–6 免搬酒店）",
+      city: "北海道・札幌",
+      name: "京王 Prelia 飯店札幌 (Keio Prelia Hotel Sapporo)",
+      address: "〒060-0808 北海道札幌市北區北8條西4丁目11-1 (Kita 8 Nishi 4-11-1, Kita-ku, Sapporo, Hokkaido)",
+      phone: "+81-11-205-8111",
+      bookingRef: "",
+      note: "高 CP 推薦（約 HK$450–$620/人/晚）｜JR 札幌站北口行 3 分鐘，一抵北海道即連住 4 晚免搬喼（玩晒札幌、小樽、手稻滑雪、旭山動物園），設免費大浴場！",
+      officialUrl: "https://www.keioprelia.co.jp/sapporo/en/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Keio+Prelia+Hotel+Sapporo"
+    },
+    {
+      id: "ht-hakodate",
+      status: "recommended",
+      checkIn: "2027-01-17",
+      checkOut: "2027-01-18",
+      nightsLabel: "1月17日 – 1月18日（1 晚 · Day 7）",
+      city: "北海道・函館",
+      name: "JR Inn 函館 (JR Inn Hakodate)",
+      address: "〒040-0063 北海道函館市若松町 12-14 (12-14 Wakamatsucho, Hakodate, Hokkaido)",
+      phone: "+81-138-22-2333",
+      bookingRef: "",
+      note: "高 CP 推薦（約 HK$380–$500/人/晚）｜直結 JR 函館站、行 2 分鐘到函館朝市，頂樓設大浴場！（想升級豪食海鮮早餐可睇 Century Marina Hakodate）",
+      officialUrl: "https://www.jr-inn.jp/hakodate/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=JR+Inn+Hakodate"
+    },
+    {
+      id: "ht-noboribetsu",
+      status: "recommended",
+      checkIn: "2027-01-18",
+      checkOut: "2027-01-19",
+      nightsLabel: "1月18日 – 1月19日（1 晚 · Day 8）",
+      city: "北海道・登別溫泉",
+      name: "登別溫泉 第一滝本館 (Dai-ichi Takimotokan)",
+      address: "〒059-0551 北海道登別市登別温泉町 55番地 (55 Noboribetsuonsen-cho, Noboribetsu, Hokkaido)",
+      phone: "+81-143-84-2111",
+      bookingRef: "",
+      note: "重點體驗（一泊二食約 HK$950–$1,250/人）｜由函館返札幌途中停一晚浸地獄谷雪見溫泉，19/1 朝早搭 1 小時 JR 即返抵札幌玩足成日！",
+      officialUrl: "https://takimotokan.co.jp/en/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Dai-ichi+Takimotokan+Noboribetsu"
+    },
+    {
+      id: "ht-narita",
+      status: "recommended",
+      checkIn: "2027-01-19",
+      checkOut: "2027-01-20",
+      nightsLabel: "1月19日 – 1月20日（1 晚 · Day 9）",
+      city: "千葉・成田機場",
+      name: "成田日航酒店 (Hotel Nikko Narita)",
+      address: "〒286-0106 千葉縣成田市取香 500 (500 Tokko, Narita, Chiba)",
+      phone: "+81-476-32-0032",
+      bookingRef: "",
+      note: "高 CP 推薦（約 HK$340–$450/人/晚）｜✅ 已核實免費接駁車深夜尾班為 24:20 (T2 33號站牌) / 24:25 (T1 16號站牌)，完美接應新千歲尾班機＋翌晨 08:50 CX509！",
+      officialUrl: "https://www.okura-nikko.com/zh-hant/japan/narita/hotel-nikko-narita/",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nikko+Narita"
+    }
+  ],
+
+  insurance: {
+    Oldfield: {
+      insuredName: "Oldfield",
+      provider: "",
+      policyNumber: "",
+      hotline24h: "",
+      emergencyContactName: "",
+      emergencyContactPhone: "",
+      note: "投保提示：記得確認保單涵蓋「業餘滑雪／單板滑雪 (Snowboarding)」及冬季航班延誤保障。"
+    },
+    Lexie: {
+      insuredName: "Lexie",
+      provider: "",
+      policyNumber: "",
+      hotline24h: "",
+      emergencyContactName: "",
+      emergencyContactPhone: "",
+      note: "投保提示：記得確認保單涵蓋「業餘滑雪／單板滑雪 (Snowboarding)」及冬季航班延誤保障。"
+    }
+  },
+
+  days: [
+    {
+      dayNum: 1,
+      date: "2027-01-11",
+      weekday: "星期一",
+      region: "香港 ➔ 台北轉機 ➔ 東京",
+      headline: "啟程抵東京・品川安頓與東京鐵塔夜色",
+      tip: "東京 1 月氣溫約 2°C–10°C，室內同車廂暖氣好勁，建議著易除嘅大褸。出境前記得截圖定 Visit Japan Web QR Code！",
+      photos: [
+        { id: "p-d1-1", src: "./photos/d1-1.jpg", title: "國泰 CX450 啟程飛往日本", caption: "香港 T1 出發經台北轉機飛往東京成田", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" },
+        { id: "p-d1-2", src: "./photos/d1-2.jpg", title: "JR 成田特快 Narita Express", caption: "成田 T2 B1 直達品川站免轉車（全車指定席）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Station" },
+        { id: "p-d1-3", src: "./photos/d1-3.jpg", title: "東京鐵塔冬日夜色", caption: "冬季乾爽清澈夜空下嘅經典橙紅鐵塔", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" },
+        { id: "p-d1-4", src: "./photos/d1-4.jpg", title: "東京丸之內璀璨夜景", caption: "首晚抵步輕鬆散步感受東京冬夜燈飾", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Station+Marunouchi" }
+      ],
+      items: [
+        {
+          id: "d1-1",
+          time: "10:00",
+          category: "航班",
+          status: "confirmed",
+          title: "國泰 CX450 香港起飛（經台北桃園 T1 轉機）",
+          desc: "07:45 到香港機場 T1 寄艙；11:45–12:50 經停台北桃園，預計日本時間 16:50 抵達東京成田機場第 2 客運大樓。",
+          officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html",
+          officialLabel: "國泰航空官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2"
+        },
+        {
+          id: "d1-2",
+          time: "17:45",
+          category: "交通",
+          status: "recommended",
+          title: "成田特快 N'EX 直達品川站",
+          desc: "成田 T2 B1 層搭 JR 成田特快 (Narita Express) 免轉車約 70 分鐘直達品川站，全部指定席有大型行李架。",
+          officialUrl: "https://www.jreast.co.jp/multi/zh-CHT/nex/",
+          officialLabel: "JR 東日本 N'EX 指南",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Station"
+        },
+        {
+          id: "d1-3",
+          time: "19:15",
+          category: "住宿",
+          status: "recommended",
+          title: "Check-in 推薦酒店：品川王子大飯店",
+          desc: "品川站高輪口行 2 分鐘即到，放低大喼輕裝出門食晚飯。",
+          officialUrl: "https://www.princehotels.com/shinagawa/",
+          officialLabel: "酒店官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Prince+Hotel+Tokyo"
+        },
+        {
+          id: "d1-4",
+          time: "20:15",
+          category: "美食",
+          status: "recommended",
+          title: "東京首晚晚餐：燒肉／居酒屋＋東京鐵塔夜景散步",
+          desc: "可去惠比壽／六本木／銀座食和牛燒肉，順道欣賞冬季清澈夜空下嘅東京鐵塔或丸之內燈飾。",
+          photoSpot: {
+            spot: "赤羽橋站出口斑馬線斜坡 ／ 芝公園 4 號地步道",
+            filmSim: "Nostalgic Neg.",
+            tip: "冬季夜空極清澈；X-M5 無機身防震，手持建議快門 ≥ 1/60s、Auto ISO 6400，或挨住街燈柱借力拍出暖橙鐵塔＋車軌感。"
+          },
+          officialUrl: "https://www.tokyotower.co.jp/zh/",
+          officialLabel: "東京鐵塔官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Akabanebashi+Station+Tokyo+Tower+View"
+        }
+      ]
+    },
+    {
+      dayNum: 2,
+      date: "2027-01-12",
+      weekday: "星期二",
+      region: "東京市區",
+      headline: "明治神宮・表參道原宿・SHIBUYA SKY 日落夜景",
+      tip: "SHIBUYA SKY 黃昏時段（15:30–17:00，1月東京約 16:45 日落）極搶手，一般開放提前 2–4 星期網上搶飛！",
+      photos: [
+        { id: "p-d2-1", src: "./photos/d2-1.jpg", title: "明治神宮森林本殿", caption: "新年一月清幽莊嚴嘅東京都心參拜名所", mapUrl: "https://www.google.com/maps/search/?api=1&query=Meiji+Jingu+Tokyo" },
+        { id: "p-d2-2", src: "./photos/d2-2.jpg", title: "表參道林蔭精品大道", caption: "原宿一路漫步至表參道飲精品咖啡與 Shopping", mapUrl: "https://www.google.com/maps/search/?api=1&query=Omotesando+Tokyo" },
+        { id: "p-d2-3", src: "./photos/d2-3.jpg", title: "澀谷十字路口與 SHIBUYA SKY 俯瞰", caption: "360° 露天展望台高空直擊全球最繁忙十字路口", mapUrl: "https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY" },
+        { id: "p-d2-4", src: "./photos/d2-4.jpg", title: "冬日晴空遠眺冠雪富士山", caption: "1 月東京空氣能見度最高，天晴時可喺展望台望見富士山白頭", mapUrl: "https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY" }
+      ],
+      items: [
+        {
+          id: "d2-1",
+          time: "09:30",
+          category: "景點",
+          status: "recommended",
+          title: "明治神宮新年參拜 ＋ 原宿・表參道散步",
+          desc: "山手線直達原宿站，感受森林參道清幽氣氛，之後行表參道精品街及飲精品咖啡。",
+          photoSpot: {
+            spot: "南參道巨型木鳥居 ＋ 清酒菰樽牆（早上側逆光）",
+            filmSim: "REALA ACE",
+            tip: "09:30 晨光穿過森林斜射落鳥居，拉開 X-M5 側翻芒低角度仰拍，避開人群之餘木紋與膚色極自然通透。"
+          },
+          officialUrl: "https://www.meijijingu.or.jp/en/",
+          officialLabel: "明治神宮官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Meiji+Jingu+Tokyo"
+        },
+        {
+          id: "d2-2",
+          time: "13:00",
+          category: "購物",
+          status: "recommended",
+          title: "澀谷 / 神宮前 Shopping（或御茶之水雪具街巡禮）",
+          desc: "如果想買私家雪鏡、防水手套或滑雪冷帽，東京神田／小川町運動街款式極齊；否則集中行澀谷 Parco / 表參道。",
+          photoSpot: {
+            spot: "神宮前十字路口 Tokyu Plaza 鏡面扶手梯口 ＆ 貓街小巷",
+            filmSim: "Classic Neg.",
+            tip: "喺扶手梯頂往下或對面斑馬線拍攝萬花筒鏡面反射街頭人潮，一扭去 Classic Neg. 即出日系雜誌街拍色調！"
+          },
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyu+Plaza+Omotesando+Harajuku"
+        },
+        {
+          id: "d2-3",
+          time: "16:00",
+          category: "景點",
+          status: "recommended",
+          title: "推薦預訂：SHIBUYA SKY 360° 露天展望台",
+          desc: "冬日空氣透明度最高，天晴時黃昏可以同時望見富士山剪影同東京萬家燈火（天台需寄存帽及隨身袋）。",
+          photoSpot: {
+            spot: "天台東南角 SKY EDGE 玻璃角位 ＋ 西側日落富士山方向",
+            filmSim: "Velvia / Classic Chrome",
+            tip: "⚠️ 驗證規定：天台禁帶腳架／自拍棍，X-M5 必須戴上頸帶或手繩先准帶上去！16:30 日落影富士山剪影，鏡頭貼近玻璃避開反光。"
+          },
+          officialUrl: "https://www.shibuya-scramble-square.com/sky/",
+          officialLabel: "SHIBUYA SKY 官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY"
+        },
+        {
+          id: "d2-4",
+          time: "19:00",
+          category: "美食",
+          status: "recommended",
+          title: "銀座／新宿晚餐 ＋ 整理飛札幌行李",
+          desc: "返品川酒店執定聽朝直飛北海道札幌行李（防滑靴、手套、冷帽、X-M5 後備電放隨身易攞位）。",
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Ginza+Tokyo"
+        }
+      ]
+    },
+    {
+      dayNum: 3,
+      date: "2027-01-13",
+      weekday: "星期三",
+      region: "東京 (HND/NRT) ✈️ 札幌初體驗",
+      headline: "直飛札幌連住4晚！大通公園電視塔・時計台・二條市場・薄野霓虹雪夜",
+      tip: "❄️ Lexie 第一次踏足北海道由最經典嘅札幌開始！由新千歲機場搭 JR 快速 Airport 號 37 分鐘直達札幌站，連住 4 晚完全唔使搬喼。",
+      photos: [
+        { id: "p-d3-s1", src: "./photos/d8-3.jpg", title: "初見札幌：大通公園與電視塔", caption: "Lexie 北海道第一站！貫穿市中心嘅銀白雪景大道", mapUrl: "https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo" },
+        { id: "p-d3-s2", src: "./photos/sapporo-clock.jpg", title: "札幌市時計台（1月冬日實景）", caption: "北海道最具代表性嘅百年木造鐘樓地標", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Clock+Tower" },
+        { id: "p-d3-s3", src: "./photos/d8-1.jpg", title: "札幌二條市場海鮮盛宴", caption: "落機直衝市中心嘆北海道海膽、牡丹蝦與烤帝王蟹", mapUrl: "https://www.google.com/maps/search/?api=1&query=Nijo+Market+Sapporo" },
+        { id: "p-d3-s4", src: "./photos/d9-4.jpg", title: "薄野十字路口 NIKKA 霓虹雪夜", caption: "北海道最繁華不夜城，飄雪配巨型霓虹招牌打卡必到", mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo" }
+      ],
+      items: [
+        {
+          id: "d3-1",
+          time: "08:30",
+          category: "航班",
+          status: "recommended",
+          title: "推薦內陸機：東京羽田 (HND) 或 成田 (NRT) ➔ 札幌新千歲 (CTS)",
+          desc: "住品川搭京急線 20 分鐘直達羽田最輕鬆（ANA / JAL / Air Do 每小時有航班，航程約 1h35m）；亦可揀成田早機 Jetstar / Peach。抵達新千歲轉 JR 快速 Airport 號 37 分鐘直達札幌站！",
+          officialUrl: "https://www.ana.co.jp/zh/hk/",
+          officialLabel: "ANA 官網查航班",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport"
+        },
+        {
+          id: "d3-2",
+          time: "11:45",
+          category: "住宿",
+          status: "recommended",
+          title: "寄存行李（連住 4 晚大本營）：京王 Prelia 飯店札幌",
+          desc: "JR 札幌站北口行 3 分鐘即到，先放低大喼輕裝出發探索札幌市中心！",
+          officialUrl: "https://www.keioprelia.co.jp/sapporo/en/",
+          officialLabel: "京王 Prelia 札幌官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Keio+Prelia+Hotel+Sapporo"
+        },
+        {
+          id: "d3-3",
+          time: "12:30",
+          category: "美食",
+          status: "recommended",
+          title: "北海道第一餐：二條市場海鮮丼（大磯 / どんぶり茶屋）",
+          desc: "品嚐北海道直送海膽、帆立貝、三文魚籽同炭燒蟹腳，正式開啟北海道美食之旅。",
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Nijo+Market+Sapporo"
+        },
+        {
+          id: "d3-4",
+          time: "15:00",
+          category: "景點",
+          status: "recommended",
+          title: "札幌市時計台 ＋ 北海道廳舊本廳舍（紅磚廳舍）＋ 大通公園電視塔",
+          desc: "漫步札幌最經典三大地標，傍晚大通公園亮起冬日白色燈樹節燈飾（White Illumination），氣氛超浪漫！",
+          photoSpot: {
+            spot: "時計台街角二樓免費攝影台 ＋ 大通公園 3 丁目噴水池直望札幌電視塔",
+            filmSim: "REALA ACE / Nostalgic Neg.",
+            tip: "時計台對面「MN ビル」2 樓露台係官方隱藏版平視打卡位！黃昏大通公園亮燈後轉 Nostalgic Neg. 影雪地燈海人像超靚。"
+          },
+          officialUrl: "https://www.sapporo.travel/zh-tw/",
+          officialLabel: "札幌官方旅遊網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo"
+        },
+        {
+          id: "d3-5",
+          time: "19:00",
+          category: "美食",
+          status: "recommended",
+          title: "薄野晚餐：成吉思汗烤羊肉（達摩 だるま）＋ 薄野十字路口打卡",
+          desc: "炭火烤北海道鮮嫩羊肉配札幌生啤，食飽喺薄野十字路口影雪夜霓虹，再返酒店浸大浴場。",
+          photoSpot: {
+            spot: "薄野十字路口（Susukino Crossing）對面馬路拍 NIKKA 威士忌霓虹牌＋雪夜電車",
+            filmSim: "Classic Neg.",
+            tip: "等札幌市電路面電車駛過十字路口時連拍，Classic Neg. 拍飄雪中嘅五彩霓虹招牌菲林感爆棚！"
+          },
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Susukino+Crossing+NIKKA+Sign"
+        }
+      ]
+    },
+    {
+      dayNum: 4,
+      date: "2027-01-14",
+      weekday: "星期四",
+      region: "札幌 🚄 小樽浪漫雪夜",
+      headline: "石狩灣雪海列車・小樽堺町通甜點音樂盒・小樽運河煤氣燈雪夜",
+      tip: "JR 札幌去小樽搭快速 Airport 號約 33–38 分鐘（必坐車頭方向【右邊窗位】，錢函至朝里一段火車貼住結冰海岸線行駛，係北海道最美雪海鐵道！）。",
+      photos: [
+        { id: "p-d4-o1", src: "./photos/d5-1.jpg", title: "小樽運河冬夜雪燈與煤氣燈", caption: "日落藍調時刻倉庫積雪配暖黃燈火，浪漫感滿分", mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Canal" },
+        { id: "p-d4-o2", src: "./photos/d5-2.jpg", title: "小樽運河石造倉庫群", caption: "由南小樽站一路漫步穿過堺町通直達運河河畔", mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Canal" },
+        { id: "p-d4-o3", src: "./photos/d5-3.jpg", title: "小樽音樂盒堂本館與蒸汽鐘", caption: "堺町通地標古蹟，旁邊就係 LeTAO 雙層芝士蛋糕總店", mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Music+Box+Museum" },
+        { id: "p-d4-o4", src: "./photos/d5-4.jpg", title: "北海道小樽新鮮握壽司", caption: "品嚐時令甜蝦、帆立貝、拖羅與海膽壽司", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sakaimachi+Street+Otaru" }
+      ],
+      items: [
+        {
+          id: "d4-1",
+          time: "10:00",
+          category: "交通",
+          status: "recommended",
+          title: "JR 快速 Airport 號：札幌站 ➔ 南小樽站（約 32 分鐘）",
+          desc: "由「南小樽站」落車順住微斜路一路行去堺町通同小樽運河最順路慳力，回程先由「小樽站」上車返札幌。",
+          officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
+          officialLabel: "JR 北海道官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Minami-Otaru+Station"
+        },
+        {
+          id: "d4-2",
+          time: "11:00",
+          category: "景點",
+          status: "recommended",
+          title: "小樽音樂盒堂蒸汽鐘 ＋ LeTAO 本店下午茶 ＋ 北一硝子煤油燈館",
+          desc: "試勻 LeTAO 雙層芝士蛋糕、北菓樓夢不思議泡芙同六花亭雪やこんこ；午餐食小樽壽司通握壽司（政壽司／伊勢鮨）。",
+          photoSpot: {
+            spot: "音樂盒堂門前蒸汽鐘（每 15 分鐘噴白煙報時）＋ 北一硝子三號館星光煤油燈茶室",
+            filmSim: "Nostalgic Neg.",
+            tip: "夾準 00/15/30/45 分蒸汽鐘噴出白煙配紅磚雪景連拍；北一硝子室內百盞煤油燈用大光圈拍人像超夢幻。"
+          },
+          officialUrl: "https://otaru.gr.jp/zh-tw",
+          officialLabel: "小樽觀光協會官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Otaru+Music+Box+Museum"
+        },
+        {
+          id: "d4-3",
+          time: "16:30",
+          category: "景點",
+          status: "recommended",
+          title: "小樽運河藍調雪景點燈（淺草橋 ＆ 中央橋）",
+          desc: "1 月約 16:25 日落，煤氣燈亮起映照厚雪石倉，打卡後由 JR 小樽站搭 35 分鐘車返札幌晚餐。",
+          photoSpot: {
+            spot: "淺草橋正中央（經典全景位）＋ 中央橋／運河散步道（避開人群人像位）",
+            filmSim: "Nostalgic Neg.",
+            tip: "16:30–17:00 藍調時刻必到！淺草橋影完大景後行落運河邊石板步道，用煤氣燈暖光水面倒影做散景幫 Lexie 影半身人像一流！"
+          },
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Asakusa+Bridge+Otaru+Canal"
+        },
+        {
+          id: "d4-4",
+          time: "19:30",
+          category: "美食",
+          status: "recommended",
+          title: "返回札幌晚餐：札幌味噌拉麵／居酒屋 ＋ 早休息備戰聽日滑雪",
+          desc: "檢查定聽朝去手稻滑雪場嘅防水手套、長雪襪、護臀墊同頸套！",
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Ramen+Yokocho"
+        }
+      ]
+    },
+    {
+      dayNum: 5,
+      date: "2027-01-15",
+      weekday: "星期五",
+      region: "札幌近郊 🏂 手稻滑雪場",
+      headline: "重頭戲：Sapporo Teine 手稻滑雪場 1 日粉雪 Snowboarding！",
+      tip: "🏂 驗證貼士：星期五平日雪場人流比週末少好多，練板超爽！手稻分下山【Olympia 區（平緩寬闊最適合新手／熱身）】同上山【Highland 區（海景粉雪道）】。官網提前買雪票平 ¥1,000！",
+      photos: [
+        { id: "p-d5-t1", src: "./photos/d6-1.jpg", title: "札幌手稻滑雪場俯瞰市區與海灣", caption: "距離札幌站僅約 40 分鐘車程嘅冬奧級海景雪場", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort" },
+        { id: "p-d5-t2", src: "./photos/d6-2.jpg", title: "北海道頂級粉雪 Snowboarding", caption: "1 月正值北海道雪質最鬆軟綿密嘅 Powder Season", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Olympia+Ski+Center" },
+        { id: "p-d5-t3", src: "./photos/d6-3.jpg", title: "單板衝雪與銀白樹海", caption: "平日星期五雪道寬闊少人，盡情享受單板滑行", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort" },
+        { id: "p-d5-t4", src: "./photos/d6-4.jpg", title: "滑雪後慶功：札幌香料湯咖喱", caption: "熱辣辣湯咖喱配烤芝士飯同脆皮雞腿，一秒回血", mapUrl: "https://www.google.com/maps/search/?api=1&query=Soup+Curry+GARAKU+Sapporo" }
+      ],
+      items: [
+        {
+          id: "d5-1",
+          time: "08:00",
+          category: "交通",
+          status: "recommended",
+          title: "前往手稻滑雪場（JR＋手稻山線巴士 或 BIGRUNS 直達巴士）",
+          desc: "方案A：JR 札幌站搭 15 分鐘到「手稻站」南口 3 號站牌轉 JR 北海道巴士（約 16 分鐘到 Olympia 區，車費約 ¥1,000）。方案B：提前預約 BIGRUNS 酒店直達巴士＋雪票套票。",
+          officialUrl: "https://sapporo-teine.com/snow/lang/en/",
+          officialLabel: "手稻滑雪場官方英文網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Olympia+Ski+Center"
+        },
+        {
+          id: "d5-2",
+          time: "09:00",
+          category: "滑雪",
+          status: "recommended",
+          title: "領取預約雪具 ＋ 全日北海道粉雪 Snowboarding！",
+          desc: "官網提前買雪票平 ¥1,000（網上 5 小時券 ¥6,300／全日券 ¥8,800）；Snowboard＋靴＋雪衣褲全套租借約 ¥13,500–¥16,500。中午喺雪場餐廳食咖喱豬扒飯望石狩灣海景！",
+          photoSpot: {
+            spot: "手稻雪道遠眺札幌市區與石狩灣海景位",
+            filmSim: "REALA ACE / Velvia",
+            tip: "雪地陽光極刺眼，將 X-M5 LCD 亮度調至 +4、曝光補償 +1.0 EV、快門 ≥ 1/1000s（亦可轉 Vlog 模式拍 6.2K / 慢動作衝雪片）。⚠️ 滑行時相機務必放有拉鍊防撞內袋，切勿掛頸滑！"
+          },
+          officialUrl: "https://sapporo-teine.com/snow/lang/en/",
+          officialLabel: "官網雪票及雪具預約",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Teine+Ski+Resort"
+        },
+        {
+          id: "d5-3",
+          time: "16:30",
+          category: "交通",
+          status: "recommended",
+          title: "歸還裝備・乘巴士＋JR 返回札幌京王 Prelia 酒店浸免費大浴場",
+          desc: "滑完一日雪返酒店大浴場浸熱水舒緩大腿同核心肌肉酸痛，爽度爆燈！",
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Keio+Prelia+Hotel+Sapporo"
+        },
+        {
+          id: "d5-4",
+          time: "19:00",
+          category: "美食",
+          status: "recommended",
+          title: "滑雪後慶功宴：札幌湯咖喱 (GARAKU / Suage+ / Treasure)",
+          desc: "滑完雪食熱騰騰北海道香料湯咖喱配炸雞腿、舞茸菇同烤芝士飯！",
+          officialUrl: "https://s-garaku.com/",
+          officialLabel: "GARAKU 湯咖喱官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Soup+Curry+GARAKU+Sapporo"
+        }
+      ]
+    },
+    {
+      dayNum: 6,
+      date: "2027-01-16",
+      weekday: "星期六",
+      region: "札幌 🚄 旭山動物園（輕鬆專線）",
+      headline: "JR 特急 1h25m 輕鬆來回：旭山動物園企鵝散步・北極熊 ＋ 正宗旭川拉麵",
+      tip: "🐧 呢日專心玩旭山動物園極之舒服自由！由札幌站搭 JR 特急 Lilac / Kamui（全車指定席，約 1h25m）直達旭川，睇完企鵝散步＋食碗熱辣辣正宗旭川醬油拉麵就輕鬆返札幌！",
+      photos: [
+        { id: "p-d6-a1", src: "./photos/d7-1.jpg", title: "旭山動物園：國王企鵝雪地散步", caption: "1月冬季限定每日 11:00 及 14:30 企鵝大軍近距離行過眼前", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo" },
+        { id: "p-d6-a2", src: "./photos/polar-bear.jpg", title: "北極熊館與海豹圓柱水槽", caption: "旭山招牌「行動展示」設計，近距離觀察北極熊潛水與雪地活動", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo" },
+        { id: "p-d6-a3", src: "./photos/asahikawa-ramen.jpg", title: "旭川名物：濃厚豬骨魚介醬油拉麵", caption: "表面一層熱油鎖住溫度應付嚴寒，必試山頭火本店／梅光軒／天金", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahikawa+Ramen+Santoka+Main+Shop" },
+        { id: "p-d6-a4", src: "./photos/jr-kamui.jpg", title: "JR 北海道特急 Lilac / Kamui 號", caption: "札幌站直達旭川站僅需 1 小時 25 分鐘（全車指定席暖氣舒適）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahikawa+Station" }
+      ],
+      items: [
+        {
+          id: "d6-1",
+          time: "08:30",
+          category: "交通",
+          status: "recommended",
+          title: "JR 特急 Lilac / Kamui：札幌站 ➔ 旭川站（全車指定席，約 1h25m）",
+          desc: "抵達 JR 旭川站後，喺東口 6 號巴士站轉乘旭川電氣軌道巴士 41 / 42 / 47 號（約 40 分鐘直達旭山動物園正門）。",
+          officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
+          officialLabel: "JR 北海道繁中官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahikawa+Station"
+        },
+        {
+          id: "d6-2",
+          time: "10:45",
+          category: "景點",
+          status: "recommended",
+          title: "旭山動物園：11:00 / 14:30 國王企鵝散步・北極熊館・海豹館・小熊貓吊橋",
+          desc: "1月開放時間為 10:30–15:30（最後入園 15:00）。唔使趕跟團時間，可以慢慢行勻全園所有冬日動物館！",
+          photoSpot: {
+            spot: "企鵝散步雪道微彎位第一排（蹲低用 X-M5 反芒貼地平視角）",
+            filmSim: "PROVIA / REALA ACE",
+            tip: "開啟 X-Processor 5「主體偵測：鳥類 + AF-C 連續對焦」，反出觸控芒貼近雪地高度仰拍企鵝行過，快門 1/800s +0.7 EV，張張精準鎖眼！（切記關閃光燈）"
+          },
+          officialUrl: "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/",
+          officialLabel: "旭山動物園官方網站",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo"
+        },
+        {
+          id: "d6-3",
+          time: "15:15",
+          category: "美食",
+          status: "recommended",
+          title: "旭川站前拉麵名店下午餐（山頭火本店 / 梅光軒本店 / らーめんや天金）",
+          desc: "搭巴士返到旭川站前平和通買物公園，嘆碗正宗熱騰騰旭川醬油拉麵或鹽味豚頰肉拉麵，順便行埋旭川站 AEON Mall。",
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Ramen+Santoka+Asahikawa+Main+Shop"
+        },
+        {
+          id: "d6-4",
+          time: "17:30",
+          category: "交通",
+          status: "recommended",
+          title: "JR 特急返抵札幌 ＋ 體驗札幌「夜パフェ」宵夜芭菲文化",
+          desc: "約 19:00 返到札幌，晚餐後去薄野食返杯精緻北海道鮮果雪糕夜間芭菲（Shime Parfait）！",
+          officialUrl: "",
+          officialLabel: "",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Parfaiteria+Pal+Sapporo"
+        }
+      ]
+    },
+    {
+      dayNum: 7,
+      date: "2027-01-17",
+      weekday: "星期日",
+      region: "札幌 🚄 道南函館",
+      headline: "南下港都函館・幸運小丑漢堡・金森紅磚倉庫・函館山百萬夜景",
+      tip: "⚠️ 函館山山頂冬季夜晚海風極強（體感 -10°C），必戴冷帽、頸巾同手套！函館山纜車 1 月營業 10:00–21:00，上山前可一撳下面官網睇即時風速運行狀態。",
+      photos: [
+        { id: "p-d7-h1", src: "./photos/d3-3.jpg", title: "函館山世界三大百萬夜景", caption: "雙海灣夾住璀璨雪夜燈火，16:20 上山睇齊藍調時刻", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mt.+Hakodate+Ropeway" },
+        { id: "p-d7-h2", src: "./photos/d3-1.jpg", title: "金森紅磚倉庫冬日白雪", caption: "海灣紅磚倉庫披上厚雪，必食 Snaffle's 芝士蛋糕", mapUrl: "https://www.google.com/maps/search/?api=1&query=Kanemori+Red+Brick+Warehouse" },
+        { id: "p-d7-h3", src: "./photos/d3-2.jpg", title: "函館港海灣與元町雪坡", caption: "由元町八幡坂一帶俯瞰津輕海峽冬日港灣", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hachiman-zaka+Slope+Hakodate" },
+        { id: "p-d7-h4", src: "./photos/d3-4.jpg", title: "函館限定：幸運小丑漢堡 Lucky Pierrot", caption: "全北海道只有函館食到嘅超人氣中華雞腿漢堡", mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro" }
+      ],
+      items: [
+        {
+          id: "d7-1",
+          time: "08:45",
+          category: "交通",
+          status: "recommended",
+          title: "JR 特急北斗號：札幌站 ➔ 函館站（全車指定席，沿途海景雪岸）",
+          desc: "退房南下（小貼士：如果已經買咗大袋手信唔想拖落函館，可寄放或用宅急便寄去新千歲機場／成田酒店，輕裝玩函館＋登別兩日一夜！）。",
+          officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
+          officialLabel: "JR 北海道繁中官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Station"
+        },
+        {
+          id: "d7-2",
+          time: "12:45",
+          category: "美食",
+          status: "recommended",
+          title: "抵達直結車站 JR Inn 函館放行李 ＋ 幸運小丑漢堡午餐",
+          desc: "去金森倉庫旁嘅海灣本店食函館名物 Lucky Pierrot 中華雞腿漢堡＋芝士肉醬薯條！",
+          officialUrl: "https://luckypierrot.jp/ch/",
+          officialLabel: "幸運小丑官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Lucky+Pierrot+Marina+Suehiro"
+        },
+        {
+          id: "d7-3",
+          time: "14:15",
+          category: "景點",
+          status: "recommended",
+          title: "金森紅磚倉庫 ＋ 元町八幡坂雪景海灣斜坡",
+          desc: "紅磚倉庫食 Snaffle's 半熟芝士蛋糕，再行上八幡坂影筆直雪坡連大海（斜路結冰記得著防滑靴／冰爪）。",
+          photoSpot: {
+            spot: "八幡坂最頂端（函館西高校前行人路）＋ 金森 BAY 運河木橋",
+            filmSim: "Classic Chrome / ASTIA",
+            tip: "用中長焦段（35–50mm）壓縮「筆直雪坡＋盡頭摩周丸輪船＋蔚藍海灣」同框！雪地記得加 +0.7 EV 曝光補償令白雪更潔白。"
+          },
+          officialUrl: "https://hakodate-kanemori.com/tw",
+          officialLabel: "金森紅磚倉庫官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hachiman-zaka+Slope+Hakodate"
+        },
+        {
+          id: "d7-4",
+          time: "16:20",
+          category: "景點",
+          status: "recommended",
+          title: "函館山纜車・世界三大百萬夜景",
+          desc: "日落前搭纜車上山睇齊黃昏、藍調時刻 (Blue Hour) 同雙海灣百萬夜景！落山後食函館鹽味拉麵再返 JR Inn 浸頂樓浴場。",
+          photoSpot: {
+            spot: "山頂展望台頂樓露天欄杆正中央（16:25–16:55 藍調黃金半小時）",
+            filmSim: "Nostalgic Neg. / PROVIA",
+            tip: "唔好等天全黑先影！日落後 20 分鐘天空呈深寶藍色、積雪仲有層次時最震撼。將 X-M5 機底壓實石欄杆＋開 2 秒倒數即零手震！"
+          },
+          officialUrl: "https://334.co.jp/",
+          officialLabel: "函館山纜車官網 (即時運行狀態)",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Mt.+Hakodate+Ropeway"
+        }
+      ]
+    },
+    {
+      dayNum: 8,
+      date: "2027-01-18",
+      weekday: "星期一",
+      region: "函館朝市 🚄 登別雪見溫泉",
+      headline: "函館朝市海膽活魷魚・JR 北上中途停登別・地獄谷白雪露天溫泉一泊二食",
+      tip: "由函館返札幌途中喺「登別」停一晚浸溫泉，完美將車程斬開兩截（今日坐 2.5 小時，聽朝返札幌只係 1 小時 10 分鐘！）。",
+      photos: [
+        { id: "p-d8-n1", src: "./photos/d4-4.jpg", title: "登別地獄谷火山白煙絕景", caption: "冬季白雪覆蓋火山谷加上硫磺蒸氣湧起，震撼感十足", mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Jigokudani" },
+        { id: "p-d8-n2", src: "./photos/d4-2.jpg", title: "函館朝市海膽三文魚籽海鮮丼", caption: "必食新鮮馬糞海膽與晶瑩三文魚籽早餐", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market" },
+        { id: "p-d8-n3", src: "./photos/d4-1.jpg", title: "函館朝市早市釣活魷魚", caption: "距離 JR Inn 函館只係 2 分鐘步程，即釣即切透明活魷魚刺身", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market" },
+        { id: "p-d8-n4", src: "./photos/d4-3.jpg", title: "冬雪中奔馳嘅 JR 特急北斗號", caption: "全車指定席沿內浦灣雪岸北上登別溫泉", mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Station" }
+      ],
+      items: [
+        {
+          id: "d8-1",
+          time: "08:30",
+          category: "美食",
+          status: "recommended",
+          title: "函館朝市早餐：現釣活魷魚刺身 ＋ 海膽三文魚籽海鮮丼",
+          desc: "酒店行 2 分鐘即達函館朝市（冬季約 06:00–14:00 營業），必試きくよ食堂／一花亭たびじ海鮮丼同夕張蜜瓜。",
+          officialUrl: "https://www.hakodate-asaichi.com/",
+          officialLabel: "函館朝市官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Morning+Market"
+        },
+        {
+          id: "d8-2",
+          time: "10:50",
+          category: "交通",
+          status: "recommended",
+          title: "JR 特急北斗號：函館站 ➔ 登別站（全車指定席，約 2h35m）",
+          desc: "抵達 JR 登別站後轉道南巴士約 15 分鐘直達登別溫泉總站。",
+          officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
+          officialLabel: "JR 北海道官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Onsen"
+        },
+        {
+          id: "d8-3",
+          time: "14:30",
+          category: "景點",
+          status: "recommended",
+          title: "登別地獄谷白雪煙霧步道 ＋ 極樂通溫泉街",
+          desc: "行木棧道近距離欣賞白雪火山谷湧出硫磺白煙，溫泉街仲有閻魔堂變臉表演同溫泉布甸。",
+          photoSpot: {
+            spot: "地獄谷展望台木棧道彎位（逆光拍硫磺白煙）",
+            filmSim: "Classic Chrome / ACROS 黑白",
+            tip: "除咗彩色 Classic Chrome，強烈推薦扭去 ACROS 黑白模式拍幾張——白雪、黑火山岩同湧起嘅蒸氣層次好似電影劇照！入旅館前記得袋好相機回溫防起霧。"
+          },
+          officialUrl: "https://noboribetsu-spa.jp/tw/",
+          officialLabel: "登別國際觀光協會官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Jigokudani"
+        },
+        {
+          id: "d8-4",
+          time: "16:30",
+          category: "住宿",
+          status: "recommended",
+          title: "入住推薦溫泉旅館：第一滝本館（雪見露天溫泉・一泊二食）",
+          desc: "換浴衣嘆北海道豐富晚餐，再浸正對住地獄谷雪景嘅 1,500 坪露天硫磺溫泉，洗走連日疲勞！",
+          officialUrl: "https://takimotokan.co.jp/en/",
+          officialLabel: "第一滝本館官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Dai-ichi+Takimotokan+Noboribetsu"
+        }
+      ]
+    },
+    {
+      dayNum: 9,
+      date: "2027-01-19",
+      weekday: "星期二",
+      region: "札幌全日衝刺 ✈️ 尾班機返成田",
+      headline: "早班 JR 1小時返札幌玩足8個鐘！北海道神宮・大丸狸小路掃貨・20:30/20:40 尾班機飛成田",
+      tip: "✅ 尾班機黃金時間表：08:37 登別搭特急北斗 1 號 ➔ 09:47 就返到札幌站！由朝早 10 點玩到傍晚 17:45 先去新千歲機場食拉麵道場＋搭 20:30 (MM590) / 20:40 (GK120) 尾班機飛成田，成田日航酒店免費接駁車開到深夜 24:20/24:25 穩陣接機！",
+      photos: [
+        { id: "p-d9-f1", src: "./photos/d8-2.jpg", title: "北海道神宮雪林朱紅社殿", caption: "圓山公園雪杉環抱，必食神宮茶屋熱辣辣現烤判官餅", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Jingu" },
+        { id: "p-d9-f2", src: "./photos/d8-4.jpg", title: "札幌大丸・Stellar Place・狸小路衝刺", caption: "足足成日時間喺札幌買齊 SNOWS、六花亭、藥妝與精品", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tanukikoji+Shopping+Street+Sapporo" },
+        { id: "p-d9-f3", src: "./photos/d9-2.jpg", title: "新千歲機場：北海道拉麵道場晚餐", caption: "上尾班機前嘆埋濃郁札幌牛油粟米味噌拉麵＋牛乳雪糕", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport" },
+        { id: "p-d9-f4", src: "./photos/d9-1.jpg", title: "新千歲機場 20:30 / 20:40 尾班機返成田", caption: "用盡最後一分一秒留喺北海道，深夜抵成田即有酒店接駁車", mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport" }
+      ],
+      items: [
+        {
+          id: "d9-1",
+          time: "08:37",
+          category: "交通",
+          status: "recommended",
+          title: "JR 特急北斗 1 號：登別站 (08:37) ➔ 札幌站 (09:47)（僅 1h10m！）",
+          desc: "一早返抵 JR 札幌站，將行李鎖入札幌站大型 Coin Locker（若想晏少少起身亦可搭 10:12 班次 11:25 到札幌）。",
+          officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
+          officialLabel: "JR 北海道官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Station"
+        },
+        {
+          id: "d9-2",
+          time: "10:15",
+          category: "景點",
+          status: "recommended",
+          title: "北海道神宮（圓山公園雪林參道 ＋ 六花亭判官餅 & 福レ餅）",
+          desc: "搭地鐵東西線 10 分鐘去圓山公園站，雪中朱紅神殿非常壯觀；中午可喺圓山或返札幌站食根室花丸迴轉壽司！",
+          photoSpot: {
+            spot: "表參道雪杉林大道 ＋ 神門前對稱構圖拍朱紅本殿厚雪屋頂",
+            filmSim: "Classic Chrome",
+            tip: "Classic Chrome 低飽和沉穩色調襯托「深紅木建築＋純白積雪＋墨綠杉樹」極具高級日系質感！"
+          },
+          officialUrl: "http://www.hokkaidojingu.or.jp/",
+          officialLabel: "北海道神宮官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Jingu"
+        },
+        {
+          id: "d9-3",
+          time: "13:30",
+          category: "購物",
+          status: "recommended",
+          title: "札幌市區最後 4 小時自由行 ＆ 大丸百貨 / Stellar Place / 狸小路掃貨",
+          desc: "因為改搭 20:30/20:40 尾班機，成個下晝都可以喺札幌慢慢飲咖啡、行街買手信！合單免稅記得開【夾錢記帳】用「自訂各自金額」分帳。",
+          officialUrl: "https://www.sapporo.travel/zh-tw/",
+          officialLabel: "札幌官方旅遊網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Daimaru+Sapporo"
+        },
+        {
+          id: "d9-4",
+          time: "17:45",
+          category: "美食",
+          status: "recommended",
+          title: "JR 快速往新千歲機場 (18:22 抵) ＋ 北海道拉麵道場晚餐",
+          desc: "新千歲國內線 3F「北海道拉麵道場」（一幻總店／白樺山莊／弟子屈）營業至 21:00，食飽買埋最後手信先施施然入閘！",
+          officialUrl: "https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/",
+          officialLabel: "新千歲美食指南",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport"
+        },
+        {
+          id: "d9-5",
+          time: "20:30",
+          category: "航班",
+          status: "recommended",
+          title: "推薦最夜尾班機：新千歲 (CTS) ➔ 東京成田 (NRT)（MM590 20:30 / GK120 20:40）",
+          desc: "Peach MM590 (22:20 抵 NRT T1，去 1F 16號站牌搭 22:40/23:15/23:50/24:25 免費酒店車)；或 Jetstar GK120 (22:25 抵 NRT T3，行去 T2 1F 33號站牌搭 23:10/23:45/24:20 免費酒店車) 入住成田日航酒店！",
+          officialUrl: "https://www.okura-nikko.com/zh-hant/japan/narita/hotel-nikko-narita/",
+          officialLabel: "成田日航酒店接駁車資訊",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nikko+Narita"
+        }
+      ]
+    },
+    {
+      dayNum: 10,
+      date: "2027-01-20",
+      weekday: "星期三",
+      region: "東京成田 ✈️ 香港",
+      headline: "早機 CX509 平安返港・高空俯瞰富士山・完美十日一鍵夾錢結算",
+      tip: "國泰 CX509 喺成田第 2 客運大樓 (T2) 08:50 起飛，搭酒店 06:30 免費接駁巴士 10 分鐘即達 T2 出境大堂！",
+      photos: [
+        { id: "p-d10-1", src: "./photos/d10-1.jpg", title: "東京成田國際機場早機啟程", caption: "搭酒店免費接駁車 10 分鐘輕鬆抵達 T2 寄艙登機", mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" },
+        { id: "p-d10-2", src: "./photos/d10-2.jpg", title: "萬呎高空飛越雲海歸途", caption: "CX509 直航約 5.5 小時，喺機上回味 X-M5 滿滿靚相", mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" },
+        { id: "p-d10-3", src: "./photos/d10-3.jpg", title: "抵達香港國際機場 T1", caption: "預計下午 13:25 平安降落香港赤鱲角機場", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" },
+        { id: "p-d10-4", src: "./photos/d10-4.jpg", title: "熟悉嘅香港維多利亞港・完美收官", caption: "返屋企打開【夾錢記帳】一鍵複製對帳單，十日旅程圓滿完成！", mapUrl: "https://www.google.com/maps/search/?api=1&query=Victoria+Harbour+Hong+Kong" }
+      ],
+      items: [
+        {
+          id: "d10-1",
+          time: "06:30",
+          category: "交通",
+          status: "recommended",
+          title: "酒店免費穿梭巴士前往成田機場第 2 客運大樓 (T2)",
+          desc: "車程約 10 分鐘，預先喺國泰 App 做好 Online Check-in 直接去 Bag Drop 櫃位寄艙。",
+          officialUrl: "https://www.narita-airport.jp/ch2/",
+          officialLabel: "成田機場繁中官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2"
+        },
+        {
+          id: "d10-2",
+          time: "08:50",
+          category: "航班",
+          status: "confirmed",
+          title: "國泰 CX509 東京成田直航返香港（預計 13:25 抵港）",
+          desc: "十天日本圓滿結束！返到香港開返【夾錢記帳】一鍵複製對帳明細，PayMe / FPS 輕鬆清數！",
+          photoSpot: {
+            spot: "CX509 右側靠窗 K 位（起飛後約 20–35 分鐘天晴可高空俯瞰冠雪富士山！）",
+            filmSim: "REALA ACE",
+            tip: "由成田飛香港航線坐機艙右邊窗口位（K 位），鏡頭貼近機窗玻璃避開反光，有機會拍到高空富士山雪頂收官之作！"
+          },
+          officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html",
+          officialLabel: "國泰航空官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport"
+        }
+      ]
+    }
+  ],
+
+  expenses: [],
+
+  checklist: [
+    { id: "ck-1", group: "證件與出發前必辦", text: "特區護照／BNO（確認有效期超過 6 個月）", done: false },
+    { id: "ck-2", group: "證件與出發前必辦", text: "填妥 Visit Japan Web 入境及海關申報（截圖儲存 QR Code）", done: false },
+    { id: "ck-3", group: "證件與出發前必辦", text: "購買包含「業餘滑雪 Snowboarding」保障嘅旅遊保險（填落【報平安】專區）", done: false },
+    { id: "ck-4", group: "證件與出發前必辦", text: "預訂兩程內陸機（13/1 東京 HND/NRT➔札幌 CTS、19/1 新千歲 CTS➔成田 NRT 20:30/20:40 尾班機）及 9 晚酒店", done: false },
+    { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌⇄旭川 特急 Lilac/Kamui ＋ 札幌➔函館➔登別➔札幌 特急北斗號）", done: false },
+    { id: "ck-6", group: "證件與出發前必辦", text: "日圓現金（手稻巴士／朝市小店備用）＋ 海外簽賬信用卡 ＋ iPhone Apple Pay Suica", done: false },
+
+    { id: "ck-xm5-1", group: "Fujifilm X-M5 攝影裝備 📷", text: "Fujifilm X-M5 機身＋鏡頭＋頸帶／手腕帶（⚠️ SHIBUYA SKY 天台規定相機必須有帶先准帶入場！）", done: false },
+    { id: "ck-xm5-2", group: "Fujifilm X-M5 攝影裝備 📷", text: "NP-W126S 電池最少 2–3 粒＋USB-C 線（北海道 -10°C 低溫耗電快，後備電貼身放羽絨內袋保暖）", done: false },
+    { id: "ck-xm5-3", group: "Fujifilm X-M5 攝影裝備 📷", text: "大號厚身密實袋 Ziploc 2 個＋防潮包（⚠️ X-M5 無防滴 WR，雪地入暖氣室內前封好機身回溫 15 分鐘防鏡頭起霧！）", done: false },
+    { id: "ck-xm5-4", group: "Fujifilm X-M5 攝影裝備 📷", text: "高速 SD 記憶卡 128GB+（拍 6.2K Open Gate / 4K Vlog 必備 V30+）＋氣吹＋拭鏡布（吹走雪花水珠）", done: false },
+
+    { id: "ck-7", group: "1日 Snowboarding 滑雪裝備 🏂", text: "防水滑雪手套（必備！多數雪場基於衛生唔出租貼身配件）", done: false },
+    { id: "ck-8", group: "1日 Snowboarding 滑雪裝備 🏂", text: "過小腿長滑雪襪 1–2 對 ＋ 快乾排汗發熱底衫褲（切忌著純棉出汗會凍親）", done: false },
+    { id: "ck-9", group: "1日 Snowboarding 滑雪裝備 🏂", text: "保暖護頸套 Neck Warmer / 面罩 ＋ 冷帽（防風雪刮面）", done: false },
+    { id: "ck-10", group: "1日 Snowboarding 滑雪裝備 🏂", text: "防摔護臀墊（小烏龜／內穿防摔褲）＋ 護膝（新手單板護尾龍骨救星！）", done: false },
+    { id: "ck-11", group: "1日 Snowboarding 滑雪裝備 🏂", text: "雪鏡 Goggles（自備或確認雪場租借）＋ 高倍數防曬及防曬潤唇膏（雪地紫外線反射極強）", done: false },
+    { id: "ck-12", group: "1日 Snowboarding 滑雪裝備 🏂", text: "於手稻滑雪場官網預先買早鳥雪票（平 ¥1,000）及填寫 Snowboard + 雪衣褲租借表", done: false },
+
+    { id: "ck-13", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "防風防水羽絨／Gore-Tex 外套 ＋ 中層抓毛絨／羊毛衫（洋蔥式穿法應付室內強暖氣）", done: false },
+    { id: "ck-14", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "防水防滑深坑紋雪靴 ＋ 簡易套鞋冰爪（函館八幡坂／小樽結冰斜路防滑必備！）", done: false },
+    { id: "ck-15", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "貼身暖包 ＋ 鞋墊暖包（上函館山夜景及等企鵝散步好有用）", done: false },
+    { id: "ck-16", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "高滋潤補濕面霜、Body Lotion、護手霜（日本冬天加暖氣極乾燥）", done: false },
+
+    { id: "ck-17", group: "電子產品與隨身藥品", text: "日本上網 eSIM / SIM 卡 ＋ 雙腳扁插叉電器", done: false },
+    { id: "ck-18", group: "電子產品與隨身藥品", text: "外置充電器尿袋（⚠️ 必須手提上機；雪地低溫手機掉電快記得貼身放內袋保暖）", done: false },
+    { id: "ck-19", group: "電子產品與隨身藥品", text: "個人平安藥（止痛退燒、傷風感冒、腸胃藥、鎮痛貼／肌肉舒緩膏滑雪後用）", done: false }
+  ]
+};

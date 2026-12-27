@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="十天日本" />
+  <meta name="theme-color" content="#F5F5F7" id="meta-theme-color" />
+  <title>十天日本 為你準備 · Oldfield &amp; Lexie (11–20 Jan 2027)</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('ten_days_japan_theme_v1') || 'system';
+        var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=7" />
+</head>
+<body>
+  <!-- ====================================================================
+       Top Translucent Header (macOS / iPadOS style)
+       ==================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand" onclick="switchTab('overview')" role="button" tabindex="0" aria-label="返回總覽">
+        <img src="./icon.svg" alt="十天日本" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">十天日本 為你準備</span>
+          <span class="brand-sub">Oldfield &amp; Lexie · 11–20 Jan 2027 · 東京 × 北海道</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="主導覽">
+        <button class="nav-pill active" data-tab="overview" onclick="switchTab('overview')">總覽</button>
+        <button class="nav-pill" data-tab="itinerary" onclick="switchTab('itinerary')">十日行程</button>
+        <button class="nav-pill" data-tab="expenses" onclick="switchTab('expenses')">夾錢記帳</button>
+        <button class="nav-pill" data-tab="family" onclick="switchTab('family')">報平安</button>
+        <button class="nav-pill" data-tab="checklist" onclick="switchTab('checklist')">執喼・備份</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="rate-chip tabular" onclick="openRateModal()" title="點擊修改日圓匯率">
+          <span>¥100 =</span>
+          <strong id="header-rate-val">HK$5.20</strong>
+        </button>
+        <button class="icon-btn" onclick="cycleTheme()" id="theme-toggle-btn" title="切換淺色 / 深色模式" aria-label="切換外觀主題">
+          <span id="theme-icon">🌗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main Application Content
+       ==================================================================== -->
+  <main class="app-container">
+
+    <!-- 1. OVERVIEW TAB (總覽) -->
+    <section id="view-overview" class="view-section active" aria-label="旅程總覽">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">❄️ OLDFIELD &amp; LEXIE · WINTER 2027</div>
+            <h1 class="hero-title">十天日本 為你準備</h1>
+            <p class="hero-lyric">「十天日本 為你準備 囊中日圓 埋藏行李」—— 東京 2.5 日 × 北海道 6.5 日冬雪之旅</p>
+            <div class="hero-meta-pills">
+              <span class="hero-pill tabular">📅 2027年1月11日 – 1月20日（10日9夜）</span>
+              <span class="hero-pill">✈️ CX450（經台北）· CX509</span>
+              <span class="hero-pill">🏂 1日手稻 Snowboarding</span>
+              <span class="hero-pill tabular" id="hero-budget-pill">💰 預算 HK$15,000 – $20,000 / 人</span>
+              <span class="hero-pill">📷 Fujifilm X-M5 打卡攻略</span>
+            </div>
+          </div>
+
+          <div class="countdown-box">
+            <div class="countdown-label" id="countdown-status-label">距離 CX450 起飛仲有</div>
+            <div class="countdown-digits tabular" id="countdown-digits">
+              <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-txt">日</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-txt">小時</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-txt">分鐘</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-txt">秒</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Flights Boarding Pass Card -->
+        <div class="apple-card col-7">
+          <div class="card-header">
+            <div>
+              <div class="card-eyebrow">Apple Wallet 航班速覽</div>
+              <h2 class="card-title">國際線已定 ＋ 札幌起點・尾班機回程內陸線</h2>
+              <p class="card-subtitle">已確認 CX450 / CX509；內陸推薦「13/1 東京直飛札幌 CTS 入、19/1 最夜尾班機 (20:30/20:40) 飛成田走」留足時間玩盡札幌！</p>
+            </div>
+            <button class="btn btn-tinted btn-sm" onclick="switchTab('family')">管理航班</button>
+          </div>
+          <div class="boarding-list" id="overview-flights-list"></div>
+        </div>
+
+        <!-- Live Expense & Readiness Summary -->
+        <div class="apple-card col-5" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+          <div>
+            <div class="card-header" style="margin-bottom:12px;">
+              <div>
+                <div class="card-eyebrow">即時夾錢結算</div>
+                <h2 class="card-title">旅費與分帳狀態</h2>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="switchTab('expenses')">+ 記一筆</button>
+            </div>
+            <div id="overview-expense-box"></div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline); padding-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:13px; font-weight:700;">預訂確認與執喼進度</span>
+              <span class="badge badge-blue tabular" id="overview-progress-badge">準備中</span>
+            </div>
+            <div id="overview-readiness-stats" style="font-size:12.5px; color:var(--text-secondary); line-height:1.5;"></div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overview-checklist-bar" style="width:0%"></div>
+            </div>
+
+            <div class="quick-links-grid">
+              <a class="quick-link-card" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener noreferrer">
+                <span>🛂 Visit Japan Web</span><span>↗</span>
+              </a>
+              <a class="quick-link-card" href="https://www.jrhokkaido.co.jp/global/chinese/index.html" target="_blank" rel="noopener noreferrer">
+                <span>🚄 JR 北海道官網</span><span>↗</span>
+              </a>
+              <a class="quick-link-card" href="https://sapporo-teine.com/snow/lang/en/" target="_blank" rel="noopener noreferrer">
+                <span>🏂 手稻滑雪場官網</span><span>↗</span>
+              </a>
+              <a class="quick-link-card" href="https://334.co.jp/" target="_blank" rel="noopener noreferrer">
+                <span>🚡 函館山纜車狀態</span><span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10-Day Golden Route Overview -->
+        <div class="apple-card col-12">
+          <div class="card-header">
+            <div>
+              <div class="card-eyebrow">札幌起點黃金路線（點擊跳至該日行程）</div>
+              <h2 class="card-title">東京 ➔ 直飛札幌連住4晚（初見札幌・小樽・手稻滑雪・旭山企鵝）➔ 函館 ➔ 登別溫泉 ➔ 札幌全日衝刺・尾班機返成田</h2>
+              <p class="card-subtitle">標示「推薦建議・待預訂」嘅項目全部附有已核實官網與 Google Maps 連結，Book 好後可一鍵改為「已確認」。</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="switchTab('itinerary')">展開十日詳情</button>
+          </div>
+          <div class="route-flow" id="overview-route-flow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ITINERARY TAB (十日行程) -->
+    <section id="view-itinerary" class="view-section" aria-label="十日行程">
+      <div class="day-strip-wrap">
+        <div class="day-strip" id="itinerary-day-strip"></div>
+      </div>
+
+      <div class="itinerary-toolbar">
+        <div style="font-size:13px; color:var(--text-secondary);">
+          💡 標有 <span class="badge badge-camera">📷 X-M5 必影機位</span> 嘅景點附有專屬構圖位、機頂菲林模擬轉盤及雪地參數建議。
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-tinted btn-sm" id="toggle-xm5-guide-btn" onclick="toggleXM5Guide()">📷 X-M5 冬雪拍攝秘笈</button>
+          <button class="btn btn-secondary btn-sm" id="filter-photo-btn" onclick="togglePhotoSpotFilter()">📷 只睇打卡機位</button>
+          <button class="btn btn-secondary btn-sm" id="filter-pending-btn" onclick="togglePendingFilter()">只睇待預訂項目</button>
+        </div>
+      </div>
+
+      <div class="xm5-guide-banner" id="xm5-guide-panel" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div class="card-eyebrow" style="color:var(--accent-pink);">FUJIFILM X-M5 · WINTER HOKKAIDO &amp; TOKYO MASTERCLASS</div>
+            <h3 class="card-title" style="font-size:18.5px;">Fujifilm X-M5 十日冬雪實戰設定（已按 X-M5 機身規格核實）</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleXM5Guide()">收起秘笈</button>
+        </div>
+        <div class="xm5-tips-grid">
+          <div class="xm5-tip-card">
+            <strong>🎞️ 機頂菲林模擬轉盤速配</strong><br />
+            • <strong>雪景／晴空／企鵝：</strong><code>REALA ACE</code> 或 <code>PROVIA</code>（白雪最純淨、膚色通透）<br />
+            • <strong>函館山／小樽煤氣燈／東京鐵塔：</strong><code>Nostalgic Neg.</code>（暖琥珀燈火配冰藍雪夜一絕）<br />
+            • <strong>東京街拍／薄野霓虹：</strong><code>Classic Neg.</code><br />
+            • <strong>八幡坂／登別地獄谷雪煙：</strong><code>Classic Chrome</code> 或 <code>ACROS</code> 黑白
+          </div>
+          <div class="xm5-tip-card">
+            <strong>❄️ 雪地曝光 ＆ 無機身防震 (No IBIS) 對策</strong><br />
+            • <strong>白雪必加 EV：</strong>大面積白雪會令測光偏暗變灰，記得加 <code>+0.7 至 +1.0 EV</code>！<br />
+            • <strong>雪地睇芒：</strong>X-M5 無 EVF 取景器，手稻雪場強光下將 LCD 亮度調高至 <code>+4</code> 先睇得清。<br />
+            • <strong>夜景穩機：</strong>X-M5 無 IBIS，影函館山／SHIBUYA SKY 將機底壓住欄杆借力＋開 2 秒倒數快門，Auto ISO 上限設 <code>6400</code>。
+          </div>
+          <div class="xm5-tip-card">
+            <strong>🔋 防起霧保護 ＆ NP-W126S 電量管理</strong><br />
+            • <strong>無防塵防滴 (No WR)：</strong>戶外落雪入暖氣餐廳／JR 車廂前，<strong>先掃走雪粒並放入密實袋封好回溫 15 分鐘</strong>，防止鏡頭同 Sensor 結露起霧！<br />
+            • <strong>電池保暖：</strong>X-M5 用細電 <code>NP-W126S</code>，<code>-10°C</code> 下掉電快一倍，後備電貼身放羽絨內袋。<br />
+            • <strong>AI 對焦：</strong>影企鵝散步記得開 X-Processor 5 <code>主體偵測：鳥類 + AF-C</code>！
+          </div>
+        </div>
+      </div>
+
+      <div id="itinerary-days-container"></div>
+    </section>
+
+    <!-- 3. EXPENSES & SPLIT TAB (夾錢記帳) -->
+    <section id="view-expenses" class="view-section" aria-label="夾錢記帳">
+      <div class="settlement-banner" id="settlement-banner"></div>
+
+      <div class="apple-card" style="margin-bottom:20px;" id="budget-tracker-card"></div>
+
+      <div class="stats-row" id="expense-stats-row"></div>
+
+      <div class="expense-layout">
+        <!-- Add / Edit Expense Card -->
+        <div class="apple-card">
+          <div class="card-header" style="margin-bottom:14px;">
+            <div>
+              <div class="card-eyebrow">即時儲入本機</div>
+              <h2 class="card-title" id="exp-form-title">新增一筆消費</h2>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="exp-cancel-edit-btn" style="display:none;" onclick="resetExpenseForm()">取消修改</button>
+          </div>
+
+          <form id="expense-form" onsubmit="handleExpenseSubmit(event)">
+            <input type="hidden" id="exp-edit-id" value="" />
+
+            <div class="form-group">
+              <label class="form-label" for="exp-title">消費項目</label>
+              <input class="form-input" id="exp-title" type="text" required placeholder="例：手稻滑雪租板、函館朝市海膽丼、內陸機票" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="exp-amount">金額</label>
+                <input class="form-input tabular" id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="0" oninput="onExpenseAmountOrModeChange()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">幣種</label>
+                <div class="segmented" role="group" aria-label="選擇幣種">
+                  <button type="button" class="seg-btn active" id="cur-btn-JPY" onclick="setExpenseCurrency('JPY')">JPY 円 (¥)</button>
+                  <button type="button" class="seg-btn" id="cur-btn-HKD" onclick="setExpenseCurrency('HKD')">HKD ($)</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="exp-hkd-preview" style="font-size:12px; color:var(--accent-blue); font-weight:600; margin:-6px 0 12px;"></div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="exp-date">日期</label>
+                <select class="form-select" id="exp-date">
+                  <option value="出發前預訂">出發前預訂</option>
+                  <option value="2027-01-11">1月11日 (Day 1 東京)</option>
+                  <option value="2027-01-12">1月12日 (Day 2 東京)</option>
+                  <option value="2027-01-13">1月13日 (Day 3 初見札幌)</option>
+                  <option value="2027-01-14">1月14日 (Day 4 小樽)</option>
+                  <option value="2027-01-15">1月15日 (Day 5 手稻滑雪)</option>
+                  <option value="2027-01-16">1月16日 (Day 6 旭山企鵝)</option>
+                  <option value="2027-01-17">1月17日 (Day 7 函館)</option>
+                  <option value="2027-01-18">1月18日 (Day 8 登別溫泉)</option>
+                  <option value="2027-01-19">1月19日 (Day 9 札幌+尾班機返成田)</option>
+                  <option value="2027-01-20">1月20日 (Day 10 回港)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-category">分類</label>
+                <select class="form-select" id="exp-category">
+                  <option value="餐飲">🍜 餐飲美食</option>
+                  <option value="交通">🚄 機票交通</option>
+                  <option value="住宿">🏨 酒店溫泉</option>
+                  <option value="滑雪">🏂 滑雪裝備/雪票</option>
+                  <option value="購物">🛍️ 手信購物</option>
+                  <option value="門票">🎟️ 景點/一日團</option>
+                  <option value="其他">✨ 其他開支</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">邊個俾錢先？</label>
+              <div class="segmented" role="group" aria-label="付款人">
+                <button type="button" class="seg-btn active" id="payer-btn-Oldfield" onclick="setExpensePayer('Oldfield')">Oldfield 俾先</button>
+                <button type="button" class="seg-btn" id="payer-btn-Lexie" onclick="setExpensePayer('Lexie')">Lexie 俾先</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="exp-split-mode">點樣夾？（靈活分帳模式）</label>
+              <select class="form-select" id="exp-split-mode" onchange="onExpenseAmountOrModeChange()">
+                <option value="equal">⚖️ 50 / 50 平均分攤（一人一半）</option>
+                <option value="advance">🤝 幫對方 100% 墊支（全數計對方）</option>
+                <option value="custom">🧮 自訂各自金額（合單免稅買手信最啱用）</option>
+                <option value="personal">👤 自己個人消費（唔計入夾錢欠款，只記總開支）</option>
+              </select>
+            </div>
+
+            <div id="custom-split-box" style="display:none; background:var(--bg-subtle); padding:12px; border-radius:12px; margin-bottom:14px;">
+              <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">
+                輸入各自應付原幣金額（系統會自動幫你計埋另一半餘額）：
+              </div>
+              <div class="form-row-2">
+                <div>
+                  <label class="form-label" for="exp-custom-oldfield">Oldfield 份額</label>
+                  <input class="form-input tabular" id="exp-custom-oldfield" type="number" step="0.01" min="0" oninput="onCustomShareInput('Oldfield')" />
+                </div>
+                <div>
+                  <label class="form-label" for="exp-custom-lexie">Lexie 份額</label>
+                  <input class="form-input tabular" id="exp-custom-lexie" type="number" step="0.01" min="0" oninput="onCustomShareInput('Lexie')" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="exp-note">備註（可選）</label>
+              <input class="form-input" id="exp-note" type="text" placeholder="例：札幌大丸免稅合單、已退稅" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;" id="exp-submit-btn">儲存呢筆數</button>
+          </form>
+        </div>
+
+        <!-- Right Column: Charts + Expense Ledger -->
+        <div>
+          <div class="charts-grid">
+            <div class="apple-card">
+              <div class="card-eyebrow">消費結構</div>
+              <h3 class="card-title" style="font-size:17px; margin-bottom:14px;">分類開支統計 (HK$)</h3>
+              <div id="category-chart-box"></div>
+            </div>
+            <div class="apple-card">
+              <div class="card-eyebrow">旅途節奏</div>
+              <h3 class="card-title" style="font-size:17px; margin-bottom:14px;">每日開支進度 (HK$)</h3>
+              <div id="daily-chart-box"></div>
+            </div>
+          </div>
+
+          <div class="apple-card">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <div>
+                <div class="card-eyebrow">賬目明細</div>
+                <h3 class="card-title" style="font-size:18px;">所有消費紀錄</h3>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select class="form-select" id="exp-filter-payer" onchange="renderExpensesView()" style="width:auto; padding:6px 12px; font-size:12.5px;">
+                  <option value="all">全部付款人</option>
+                  <option value="Oldfield">Oldfield 俾先</option>
+                  <option value="Lexie">Lexie 俾先</option>
+                </select>
+                <select class="form-select" id="exp-filter-cat" onchange="renderExpensesView()" style="width:auto; padding:6px 12px; font-size:12.5px;">
+                  <option value="all">全部分類</option>
+                  <option value="餐飲">🍜 餐飲</option>
+                  <option value="交通">🚄 交通</option>
+                  <option value="住宿">🏨 住宿</option>
+                  <option value="滑雪">🏂 滑雪</option>
+                  <option value="購物">🛍️ 購物</option>
+                  <option value="門票">🎟️ 門票</option>
+                  <option value="其他">✨ 其他</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="expense-list-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAMILY INFO GENERATOR TAB (報平安) -->
+    <section id="view-family" class="view-section" aria-label="屋企人報平安資料產生器">
+      <div class="family-grid">
+        <!-- Left Column: Editable Flights, Hotels & Separate Insurance -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+
+          <!-- Separate Insurance Card (Oldfield vs Lexie) -->
+          <div class="apple-card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">獨立儲存 · 唔會撈亂</div>
+                <h2 class="card-title">個人旅遊保險資料（Oldfield &amp; Lexie 分開填）</h2>
+                <p class="card-subtitle">輸入後即時自動儲存落本機，右邊／下方可揀只輸出自己嗰份俾自己屋企人。</p>
+              </div>
+            </div>
+
+            <div class="segmented" style="margin-bottom:16px;" role="group" aria-label="選擇保險持有人">
+              <button type="button" class="seg-btn active" id="ins-tab-Oldfield" onclick="switchInsurancePerson('Oldfield')">Oldfield 嘅保單</button>
+              <button type="button" class="seg-btn" id="ins-tab-Lexie" onclick="switchInsurancePerson('Lexie')">Lexie 嘅保單</button>
+            </div>
+
+            <div id="insurance-form-container"></div>
+          </div>
+
+          <!-- Flights Editor Card -->
+          <div class="apple-card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">國際線 ＋ 內陸線</div>
+                <h2 class="card-title">航班資料明細</h2>
+                <p class="card-subtitle">已預載 CX450 / CX509 及兩程推薦內陸機，Book 好內陸機後可按「編輯」填入實際航班編號與 PNR。</p>
+              </div>
+              <button class="btn btn-tinted btn-sm" onclick="openFlightModal()">+ 新增航班</button>
+            </div>
+            <div id="family-flights-list"></div>
+          </div>
+
+          <!-- Hotels Editor Card -->
+          <div class="apple-card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">9 晚住宿地址及電話</div>
+                <h2 class="card-title">每晚酒店資料</h2>
+                <p class="card-subtitle">已核實 5 間推薦酒店嘅日本地址、+81 電話及官網。訂妥後隨時按「編輯」更新或一鍵轉做「已確認」。</p>
+              </div>
+              <button class="btn btn-tinted btn-sm" onclick="openHotelModal()">+ 新增酒店</button>
+            </div>
+            <div id="family-hotels-list"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live WhatsApp / PDF Family Summary Generator -->
+        <div class="apple-card sticky-preview">
+          <div class="card-eyebrow">一鍵報平安產生器</div>
+          <h2 class="card-title">Generate 俾屋企人</h2>
+          <p class="card-subtitle" style="margin-bottom:14px;">揀好發送對象同語氣，一撳即可複製靚靚格式貼落屋企人 WhatsApp 群組，或者印做 PDF 留底。</p>
+
+          <div class="form-group">
+            <label class="form-label">1. 發俾邊個屋企人？</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" id="fam-target-Oldfield" onclick="setFamilyTarget('Oldfield')">Oldfield 屋企人</button>
+              <button type="button" class="seg-btn" id="fam-target-Lexie" onclick="setFamilyTarget('Lexie')">Lexie 屋企人</button>
+              <button type="button" class="seg-btn" id="fam-target-Both" onclick="setFamilyTarget('Both')">兩人完整版</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">2. 文字語氣風格</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" id="fam-tone-colloquial" onclick="setFamilyTone('colloquial')">親切廣東話口語</button>
+              <button type="button" class="seg-btn" id="fam-tone-formal" onclick="setFamilyTone('formal')">得體繁體書面語</button>
+            </div>
+          </div>
+
+          <div class="checkbox-pills">
+            <label class="check-pill"><input type="checkbox" id="fam-inc-flights" checked onchange="renderFamilyPreview()" /> 航班時間</label>
+            <label class="check-pill"><input type="checkbox" id="fam-inc-hotels" checked onchange="renderFamilyPreview()" /> 酒店地址電話</label>
+            <label class="check-pill"><input type="checkbox" id="fam-inc-ins" checked onchange="renderFamilyPreview()" /> 旅遊保單熱線</label>
+            <label class="check-pill"><input type="checkbox" id="fam-inc-sos" checked onchange="renderFamilyPreview()" /> 1868/日本求助電話</label>
+            <label class="check-pill"><input type="checkbox" id="fam-only-confirmed" onchange="renderFamilyPreview()" /> 只列已確認項目</label>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="copyFamilyMessage()">📋 一鍵複製 WhatsApp 報平安文字</button>
+            <button class="btn btn-secondary" onclick="printFamilyCard()">🖨️ 列印 / PDF</button>
+          </div>
+
+          <div class="preview-box" id="family-message-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHECKLIST & BACKUP TAB (執喼・備份) -->
+    <section id="view-checklist" class="view-section" aria-label="執喼清單與資料備份">
+      <div class="apple-card" style="margin-bottom:20px;">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div>
+            <div class="card-eyebrow">出發前 ＋ 1日 Snowboarding 專用</div>
+            <h2 class="card-title">十天冬雪執喼 Checklist</h2>
+            <p class="card-subtitle" id="checklist-summary-text">剔選進度會自動儲存喺本機瀏覽器。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" onclick="openAddChecklistModal()">+ 新增自訂物品</button>
+            <button class="btn btn-secondary btn-sm" onclick="uncheckAllChecklist()">全部重設未剔</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="checklist-main-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="checklist-grid" id="checklist-groups-container"></div>
+
+      <div class="bento-grid">
+        <!-- Verified Emergency Contacts & Travel Links -->
+        <div class="apple-card col-6">
+          <div class="card-eyebrow">已核實官方求助及實用連結</div>
+          <h2 class="card-title" style="margin-bottom:12px;">緊急支援與旅途錦囊</h2>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; line-height:1.5;">
+            <div style="background:var(--bg-subtle); padding:12px 14px; border-radius:14px;">
+              <strong>🇭🇰 香港入境處「協助在外香港居民小組」24小時熱線</strong><br />
+              電話：<a href="tel:+8521868" class="tabular">+852 1868</a> ·
+              <a href="https://www.immd.gov.hk/hkt/services/Assistance_Outside_Hong_Kong.html" target="_blank" rel="noopener noreferrer">官方求助專頁 ↗</a>
+            </div>
+            <div style="background:var(--bg-subtle); padding:12px 14px; border-radius:14px;">
+              <strong>🇯🇵 日本緊急求助 ＆ JNTO 24小時多語言旅客熱線</strong><br />
+              報警：<a href="tel:110" class="tabular">110</a> ｜ 火警及救護車：<a href="tel:119" class="tabular">119</a><br />
+              JNTO 旅客熱線（中英日）：<a href="tel:+815038162787" class="tabular">+81-50-3816-2787</a> ·
+              <a href="https://www.japan.travel/hk/plan/hotline/" target="_blank" rel="noopener noreferrer">JNTO 官網 ↗</a>
+            </div>
+            <div style="background:var(--bg-subtle); padding:12px 14px; border-radius:14px;">
+              <strong>❄️ 北海道冬季交通與天氣官方查詢</strong><br />
+              <a href="https://www.jrhokkaido.co.jp/global/chinese/index.html" target="_blank" rel="noopener noreferrer">JR 北海道運行情報 ↗</a> ｜
+              <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer">日本氣象廳 JMA ↗</a> ｜
+              <a href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/" target="_blank" rel="noopener noreferrer">新千歲機場官網 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- LocalStorage Backup / Cross-Device Sync -->
+        <div class="apple-card col-6">
+          <div class="card-eyebrow">LocalStorage 本機儲存與跨裝置同步</div>
+          <h2 class="card-title" style="margin-bottom:6px;">手機 ⇄ 電腦 ⇄ Lexie 資料備份同步</h2>
+          <p class="card-subtitle" style="margin-bottom:14px;">
+            所有資料已自動儲存在本瀏覽器（重新整理或熄機重開都唔會消失）。想將手機入好嘅數傳去電腦或傳俾 Lexie？用下面「複製同步碼」貼去 WhatsApp，或者匯出 JSON 備份檔即可！
+          </p>
+
+          <div style="font-size:12px; color:var(--accent-green); font-weight:600; margin-bottom:14px;" id="last-saved-indicator">
+            ● 本機自動儲存運作正常
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:14px;">
+            <button class="btn btn-primary btn-sm" onclick="copySyncCode()">📲 複製 WhatsApp 同步碼</button>
+            <button class="btn btn-tinted btn-sm" onclick="openImportSyncModal()">📥 貼上同步碼匯入</button>
+            <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()">💾 下載 JSON 備份檔</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              📂 讀取 JSON 檔
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSONFile(event)" />
+            </label>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline); padding-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:12px; color:var(--text-tertiary);">想還原出廠預設推薦行程與資料？</span>
+            <button class="btn btn-danger btn-sm" onclick="resetAllToDefault()">重設全部資料</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       iOS Bottom Tab Bar (Mobile < 960px)
+       ==================================================================== -->
+  <nav class="mobile-tabbar" aria-label="手機底部導覽">
+    <button class="mobile-tab active" data-tab="overview" onclick="switchTab('overview')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      <span>總覽</span>
+    </button>
+    <button class="mobile-tab" data-tab="itinerary" onclick="switchTab('itinerary')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>十日行程</span>
+    </button>
+    <button class="mobile-tab" data-tab="expenses" onclick="switchTab('expenses')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>夾錢記帳</span>
+    </button>
+    <button class="mobile-tab" data-tab="family" onclick="switchTab('family')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>報平安</span>
+    </button>
+    <button class="mobile-tab" data-tab="checklist" onclick="switchTab('checklist')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>執喼備份</span>
+    </button>
+  </nav>
+
+  <!-- ====================================================================
+       Full-Screen Apple Photos Lightbox Viewer
+       ==================================================================== -->
+  <div class="lightbox-backdrop" id="photo-lightbox" onclick="onLightboxBackdropClick(event)" role="dialog" aria-modal="true" aria-label="相片放大檢視">
+    <div class="lb-topbar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="lb-badge tabular" id="lb-day-badge">DAY 1</span>
+        <span class="lb-badge tabular" id="lb-counter">1 / 4</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a class="lb-badge" id="lb-map-link" href="#" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC; text-decoration:none; display:none;">🗺️ Google Maps ↗</a>
+        <button type="button" class="lb-badge" id="lb-delete-btn" onclick="deleteCurrentCustomPhoto()" style="background:rgba(255,69,58,0.28); color:#FFB4AE; cursor:pointer; display:none;">🗑️ 刪除此自訂相片</button>
+        <button type="button" class="lb-close-btn" onclick="closeLightbox()" aria-label="關閉相簿">✕</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lb-touch-stage">
+      <button type="button" class="lb-nav-btn prev" onclick="stepLightbox(-1)" aria-label="上一張">‹</button>
+      <img class="lb-img" id="lb-main-img" src="" alt="" />
+      <button type="button" class="lb-nav-btn next" onclick="stepLightbox(1)" aria-label="下一張">›</button>
+    </div>
+
+    <div class="lb-footer">
+      <h3 class="lb-title" id="lb-title"></h3>
+      <p class="lb-desc" id="lb-desc"></p>
+      <div class="lb-thumbs" id="lb-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Reusable Apple Modal / iOS Bottom Sheet
+       ==================================================================== -->
+  <div class="modal-backdrop" id="app-modal" onclick="onModalBackdropClick(event)">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 class="card-title" id="modal-title" style="font-size:19px;">編輯</h3>
+        <button class="icon-btn" onclick="closeModal()" aria-label="關閉">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Print-only Family Summary Sheet -->
+  <section class="print-only-card" id="print-family-sheet"></section>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js?v=7"></script>
+  <script src="./app.js?v=7"></script>
+</body>
+</html>

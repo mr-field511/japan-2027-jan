@@ -1,0 +1,18 @@
+{
+  "name": "十天日本 為你準備 · Oldfield & Lexie",
+  "short_name": "十天日本",
+  "description": "2027年1月11-20日 東京 × 北海道十日之旅 — 行程、夾錢記帳、屋企人報平安與執喼清單",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#007AFF",
+  "lang": "zh-HK",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
