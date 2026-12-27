@@ -5,7 +5,7 @@
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 9,
+  version: 10,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -24,7 +24,7 @@ window.DEFAULT_TRIP_DATA = {
     { item: "🏨 9 晚住宿（2人夾房：品川2晚＋札幌3晚＋函館1晚＋登別溫泉1晚＋上野2晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚高 CP 車站酒店（平均 $420–$620/人/晚）＋ 1 晚登別雪見溫泉一泊二食！" },
     { item: "🏂 手稻 1日 Snowboarding（雪票＋全套租板靴雪衣＋巴士）", rangeHKD: "HK$1,150 – $1,450", tip: "官網提前買雪票 (5小時券 ¥6,300 / 全日 ¥8,800) 平現場 ¥1,000；全套租借約 ¥13,500–¥16,500" },
     { item: "🚄 當地交通＋門票（JR 特急 Lilac/Kamui、特急北斗、Skyliner、N'EX、夜景）", rangeHKD: "HK$1,650 – $2,050", tip: "自由搭 JR 唔使報一日團更彈性！於 Ekinet 提早買 JR 特急早鳥票『トクだ値』最多平 25%–35%" },
-    { item: "🍜 10日餐飲美食（含已訂 12/1 澀谷 Omakase ¥9,900/人）＋滑雪旅保＋手信", rangeHKD: "HK$2,300 – $4,200", tip: "12/1 澀谷 SUSHI TOKYO TEN (¥9,900/人 ≈ HK$515) 已訂妥；記得留 Quota 喺三井 Outlet 同東京血拼！" }
+    { item: "🍜 10日餐飲美食（含已訂 11/1 淺草ちんや ¥8,800 ＋ 12/1 澀谷 Omakase ¥9,900）＋旅保手信", rangeHKD: "HK$2,600 – $4,400", tip: "首兩晚重點大餐已訂妥（合計每人 ¥18,700 ≈ HK$972）；記得留 Quota 喺三井 Outlet 同東京血拼！" }
   ],
 
   flights: [
@@ -203,13 +203,13 @@ window.DEFAULT_TRIP_DATA = {
       date: "2027-01-11",
       weekday: "星期一",
       region: "香港 ➔ 台北轉機 ➔ 東京",
-      headline: "啟程抵東京・品川安頓・HK$300內壽喜燒晚餐與東京鐵塔夜色",
-      tip: "東京 1 月氣溫約 2°C–10°C，室內同車廂暖氣好勁，建議著易除嘅大褸。出境前記得截圖定 Visit Japan Web QR Code！",
+      headline: "啟程抵東京・已訂淺草百年名店「ちんや Chinya」壽喜燒晚餐・東京夜色",
+      tip: "⚠️ 20:00 淺草 Chinya 遲到超過 10 分鐘無聯絡會被取消！CX450 16:50 到成田 T2，最穩陣係搭「京成 Access 特急」約 1 小時直達淺草站（行李鎖淺草站 Locker 先食 20:00 壽喜燒，食完再搭都營淺草線直通京急線 25 分鐘返品川 Check-in，或者直接揀住淺草／上野）！如航班延誤務必即致電 +81-3-3841-0010。",
       photos: [
         { id: "p-d1-1", src: "./photos/d1-1.jpg", title: "國泰 CX450 啟程飛往日本", caption: "香港 T1 出發經台北轉機飛往東京成田", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport" },
-        { id: "p-d1-2", src: "./photos/d1-2.jpg", title: "JR 成田特快 Narita Express", caption: "成田 T2 B1 直達品川站免轉車（全車指定席）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Station" },
-        { id: "p-d1-4", src: "./photos/sukiyaki.jpg", title: "東京首晚推介：HK$300內高質壽喜燒", caption: "Shabu-Shabu Let Us 一人一鍋或 Mo-Mo-Paradise 100分鐘壽喜燒放題（約 ¥3,400–¥4,950）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shabu-Shabu+Let+Us+Shibuya" },
-        { id: "p-d1-3", src: "./photos/d1-3.jpg", title: "東京鐵塔冬日夜色", caption: "冬季乾爽清澈夜空下嘅經典橙紅鐵塔", mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" }
+        { id: "p-d1-2", src: "./photos/d1-2.jpg", title: "成田進東京市區鐵道", caption: "抵達成田 T2 後前往淺草／品川安頓", mapUrl: "https://www.google.com/maps/search/?api=1&query=Asakusa+Station+Tokyo" },
+        { id: "p-d1-4", src: "./photos/sukiyaki.jpg", title: "✓ 已訂晚餐：淺草 ちんや Chinya 壽喜燒", caption: "1880 年明治創業老店｜20:00 [Sukiyaki] Kaede 套餐（¥8,800/人）", mapUrl: "https://www.google.com/maps/search/?api=1&query=Chinya+2-16-1+Hanakawado+Taito+Tokyo" },
+        { id: "p-d1-3", src: "./photos/d1-3.jpg", title: "東京冬日晴空塔／鐵塔夜色", caption: "淺草花川戶隅田川旁食飽壽喜燒散步望東京夜景", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sumida+Park+Asakusa" }
       ],
       items: [
         {
@@ -225,41 +225,41 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d1-2",
-          time: "17:45",
+          time: "17:55",
           category: "交通",
           status: "recommended",
-          title: "成田特快 N'EX 直達品川站",
-          desc: "成田 T2 B1 層搭 JR 成田特快 (Narita Express) 免轉車約 70 分鐘直達品川站，全部指定席有大型行李架。",
-          officialUrl: "https://www.jreast.co.jp/multi/zh-CHT/nex/",
-          officialLabel: "JR 東日本 N'EX 指南",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Station"
+          title: "成田 T2 搭京成 Access 特急直達淺草站（約 58 分鐘，趕 20:00 Chinya 最穩陣！）",
+          desc: "因為 20:00 要喺淺草食 Chinya，由成田 T2 搭京成 Access 特急直達淺草站約 19:00 已到，可先將大喼鎖喺淺草站 Locker 輕鬆食壽喜燒，食完再搭都營淺草線直通京急線 25 分鐘直達品川站 Check-in（如果揀住淺草／上野酒店就更方便免再搭車！）。",
+          officialUrl: "https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/",
+          officialLabel: "京成電鐵繁中指南",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Asakusa+Station+Tokyo"
         },
         {
           id: "d1-3",
-          time: "19:15",
-          category: "住宿",
-          status: "recommended",
-          title: "Check-in 推薦酒店：品川王子大飯店",
-          desc: "品川站高輪口行 2 分鐘即到，放低大喼輕裝出門食晚飯。",
-          officialUrl: "https://www.princehotels.com/shinagawa/",
-          officialLabel: "酒店官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Prince+Hotel+Tokyo"
+          time: "20:00",
+          category: "美食",
+          status: "confirmed",
+          title: "✓ 已訂座晚餐：淺草 ちんや (Chinya) 百年壽喜燒老店",
+          desc: "TableCheck 確認編號：ZEXQGC｜20:00 餐桌席 (Table · 2位)｜[Sukiyaki] Kaede 楓套餐 ¥8,800 × 2 = ¥17,600（≈ HK$458/人）。地址：東京都台東區花川戶 2-16-1（淺草站行 5–8 分鐘，電話 +81-3-3841-0010）。⚠️ 重要條款：如遲到超過 10 分鐘而未致電通知，餐廳有機會自動取消訂座！",
+          photoSpot: {
+            spot: "飯後漫步隅田川花川戶河畔 ／ 吾妻橋拍夜燈東京晴空塔",
+            filmSim: "Nostalgic Neg.",
+            tip: "Chinya 門口行 2 分鐘就係隅田川河濱步道，食完壽喜燒喺言問橋／吾妻橋用欄杆借力拍暖光晴空塔倒影超有東京冬夜氣氛！"
+          },
+          officialUrl: "https://chinya.co.jp/",
+          officialLabel: "淺草ちんや Chinya 官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Chinya+2-16-1+Hanakawado+Taito+Tokyo"
         },
         {
           id: "d1-4",
-          time: "20:00",
-          category: "美食",
+          time: "21:45",
+          category: "住宿",
           status: "recommended",
-          title: "東京首晚壽喜燒推介（每人 HK$300 內 · ≤ ¥5,500）＋ 東京鐵塔夜色",
-          desc: "【首選】しゃぶしゃぶ れたす (Shabu-Shabu Let Us 澀谷中心街／中目黑店，品川搭山手線直達約 13 分鐘)：一人一鍋可揀濃厚壽喜燒湯底配生蛋＋新鮮農家蔬菜吧，熟成牛舌／黑毛和牛吃到飽約 ¥3,400–¥4,900+（≈ HK$180–$275/人）！\n【經典放題備選】Mo-Mo-Paradise（澀谷公園通／新宿店，營業至 22:30）：100 分鐘壽喜燒放題標準牛肉豚肉套餐 ¥4,950 含稅（≈ HK$257/人，官網：https://mo-mo-paradise.com/）。食飽仲可順路去赤羽橋影東京鐵塔夜景！",
-          photoSpot: {
-            spot: "赤羽橋站出口斑馬線斜坡 ／ 芝公園 4 號地步道",
-            filmSim: "Nostalgic Neg.",
-            tip: "冬季夜空極清澈；X-M5 無機身防震，手持建議快門 ≥ 1/60s、Auto ISO 6400，或挨住街燈柱借力拍出暖橙鐵塔＋車軌感。"
-          },
-          officialUrl: "https://shabushabu-let-us.com/",
-          officialLabel: "Shabu-Shabu Let Us 官網",
-          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shabu-Shabu+Let+Us+Shibuya"
+          title: "Check-in 酒店安頓休息（品川王子大飯店 或 淺草／上野站旁酒店）",
+          desc: "由淺草站搭都營淺草線直通京急線無需轉車約 25 分鐘即達品川站；返房沖涼早啲休息儲體力玩 Day 2 City Walk！",
+          officialUrl: "https://www.princehotels.com/shinagawa/",
+          officialLabel: "品川王子官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Shinagawa+Prince+Hotel+Tokyo"
         }
       ]
     },
