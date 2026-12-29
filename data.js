@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v19 (2027年1月11日 – 1月20日)
+   十天日本 為你準備 — 預設驗證資料集 v20 (2027年1月11日 – 1月20日)
    Oldfield & Lexie · 東京 3日 × 北海道 6日（全部機票 4/4、酒店 9/9 晚、JR 北海道 5日 Pass + 3 程北斗指定席、2 間餐廳、藍十字旅保及 8 項已付／自動扣款預訂夾錢已載入！）
    港幣約數匯率：¥1 ≈ HK$0.0484（4.84算）、US$1 ≈ HK$7.84（實際扣款以銀行為準）
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 19,
+  version: 20,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -21,7 +21,7 @@ window.DEFAULT_TRIP_DATA = {
   budgetBreakdown: [
     { item: "✈️ 國際機票（✓ 已訂 CX450 / CX509 · Ref: 5P3TZ4）", rangeHKD: "HK$1,511 + 26,000 Miles", tip: "2人合共 52,000 Asia Miles + HK$3,022 稅項（座位未揀，記得預早劃位！）" },
     { item: "🛫 兩程內陸機（✓ 已訂 AIR DO HD11 & HD44 · Ref: 59SIHQ）", rangeHKD: "HK$906 (¥18,720)", tip: "2人來回 ¥37,440 ≈ HK$1,812（按 4.84 算），連 2 件寄艙行李！" },
-    { item: "🏨 9 晚住宿（✓ 6 間 Agoda 免費取消全訂妥，1房2人）", rangeHKD: "HK$4,451 (+到店稅)", tip: "酒店合計約 HK$8,902（US$1≈HK$7.84 / ¥1≈HK$0.0484，未計札幌¥1,800、登別¥800、函館入湯稅；羽田等深夜入住回覆）" },
+    { item: "🏨 9 晚住宿（✓ 6 間 Agoda 免費取消全訂妥，1房2人）", rangeHKD: "HK$4,451 (+到店稅)", tip: "酒店合計約 HK$8,902（US$1≈HK$7.84 / ¥1≈HK$0.0484，未計札幌¥1,800、登別¥800、函館入湯稅；6 間酒店全數已確認！）" },
     { item: "🚄 JR 北海道 5 日 Pass（✓ 已買 14–18/1 ＋ 3 程北斗劃位）", rangeHKD: "HK$1,065 (¥22,000)", tip: "2人共 ¥44,000 ≈ HK$2,130（JR 官網「Your Reservations」查閱）；北斗 6 / 9 / 1 號指定席全劃好 ¥0！" },
     { item: "🏂 手稻 1日 Snowboarding（未 book · walk-up 現場買）", rangeHKD: "HK$1,100 – $1,400", tip: "雪票＋全套租板靴雪衣＋巴士（現場 walk-up 購買，記住帶防水手套同護具）" },
     { item: "🍜 10日餐飲（含已訂 ちんや＋澀谷 Omakase）＋交通門票手信", rangeHKD: "HK$3,000 – $5,000", tip: "ちんや 2人 ¥19,360 ≈ HK$937（到店付）＋ SUSHI TOKYO TEN 2人 ¥19,800 ≈ HK$958（到店付）；未買 eSIM！" }
@@ -76,7 +76,7 @@ window.DEFAULT_TRIP_DATA = {
       toCity: "東京羽田 T2",
       arrTime: "23:30",
       bookingRef: "59SIHQ",
-      note: "✓ 已確認出票（2人來回 ¥37,440 ≈ HK$1,812）｜座位：11E / 11F（各包 2PC 寄艙）。23:30 抵羽田 T2 後，可搭京急空港線急行／普通（切勿搭快特！）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂 MYSTAYS 羽田酒店（1815705362，⏳深夜入住等回覆）！",
+      note: "✓ 已確認出票（2人來回 ¥37,440 ≈ HK$1,812）｜座位：11E / 11F（各包 2PC 寄艙）。23:30 抵羽田 T2 後，可搭京急空港線急行／普通（切勿搭快特！）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂 MYSTAYS 羽田酒店（Ref: 1815705362，✅ 已確認）！",
       officialUrl: "https://www.airdo.jp/en/"
     },
     {
@@ -170,7 +170,7 @@ window.DEFAULT_TRIP_DATA = {
       address: "〒144-0043 東京都大田區羽田 5-1-13 (5-1-13 Haneda, Ota-ku, Tokyo)",
       phone: "+81-3-6863-5539",
       bookingRef: "1815705362",
-      note: "⏳ Agoda 已訂（Ref: 1815705362 · 深夜入住等回覆）｜標準雙床禁煙 · 免費取消｜¥10,852 ≈ HK$525（1月15號扣款）｜23:30 HD44 抵羽田 T2 後搭京急急行／普通（⚠️ 快特唔停穴守稻荷！）5 分鐘行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）最舒服！",
+      note: "✅ Agoda 已確認（Ref: 1815705362 · 深夜入住已確認）｜標準雙床禁煙 · 免費取消｜¥10,852 ≈ HK$525（1月15號扣款）｜23:30 HD44 抵羽田 T2 後搭京急急行／普通（⚠️ 快特唔停穴守稻荷！）5 分鐘行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）最舒服！",
       officialUrl: "https://iconia.co.jp/en-us/hotel-mystays-haneda-tokyo",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=HOTEL+MYSTAYS+Haneda"
     },
@@ -854,7 +854,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "航班",
           status: "confirmed",
           title: "✓ 已出票：AIR DO HD44 札幌新千歲 (21:45) ➔ 東京羽田 T2 (23:30)",
-          desc: "訂位編號：59SIHQ｜座位：11E / 11F｜各包 2PC 寄艙。⚠️ 23:30 抵羽田 T2 後搭京急急行／普通（切勿搭快特！）5 分鐘至穴守稻荷站行 4 分鐘，或搭的士約 10 分鐘（約 ¥2,000）直達 MYSTAYS 羽田酒店（Ref: 1815705362，¥10,852 ≈ HK$525，⏳深夜入住等回覆）！",
+          desc: "訂位編號：59SIHQ｜座位：11E / 11F｜各包 2PC 寄艙。⚠️ 23:30 抵羽田 T2 後搭京急急行／普通（切勿搭快特！）5 分鐘至穴守稻荷站行 4 分鐘，或搭的士約 10 分鐘（約 ¥2,000）直達 MYSTAYS 羽田酒店（Ref: 1815705362，¥10,852 ≈ HK$525，✅ 已確認）！",
           officialUrl: "https://www.airdo.jp/en/",
           officialLabel: "AIR DO 官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Haneda+Airport+Terminal+2"
@@ -1062,9 +1062,9 @@ window.DEFAULT_TRIP_DATA = {
       splitMode: "equal",
       shareOldfield: 5426,
       shareLexie: 5426,
-      note: "Agoda Ref: 1815705362｜標準雙床禁煙（1月15號扣款；⏳深夜入住等回覆）",
+      note: "Agoda Ref: 1815705362｜標準雙床禁煙（1月15號扣款；✅ 已確認）",
       createdAt: 1798545602000,
-      updatedAt: "2026-12-29T12:00:00.000Z"
+      updatedAt: "2026-12-29T15:45:00.000Z"
     },
     {
       id: "exp-pre-ht-nrt",
@@ -1088,7 +1088,7 @@ window.DEFAULT_TRIP_DATA = {
     { id: "ck-1", group: "證件與出發前必辦", text: "特區護照／BNO（確認有效期超過 6 個月）", done: false },
     { id: "ck-2", group: "證件與出發前必辦", text: "填妥 Visit Japan Web 入境及海關申報（截圖儲存 QR Code）", done: false },
     { id: "ck-3", group: "證件與出發前必辦", text: "旅遊保險：Oldfield 藍十字「智在遊」全年保障已填妥（TAN-26-NT020185(00)，2027/1/1 生效）— 記得確認 Lexie 保單及涵蓋滑雪條款", done: false },
-    { id: "ck-4", group: "證件與出發前必辦", text: "✓ 9/9 晚酒店全訂妥！待跟進：① MYSTAYS 羽田 (1815705362) 深夜入住回覆；② 國泰 CX450/CX509 (5P3TZ4) 揀位", done: false },
+    { id: "ck-4", group: "證件與出發前必辦", text: "✓ 9/9 晚酒店全部確認妥當（含 MYSTAYS 羽田 1815705362）！待跟進：國泰 CX450/CX509 (5P3TZ4) 揀位", done: false },
     { id: "ck-4b", group: "證件與出發前必辦", text: "💳 Agoda 自動扣款日程：8/1 淺草 US$133.07｜10/1 札幌 ¥56,273＋登別 US$411.29｜15/1 羽田 ¥10,852｜16/1 成田 ¥12,673（到店付：函館 ¥16,000＋各地住宿／入湯稅）", done: false },
     { id: "ck-5", group: "證件與出發前必辦", text: "✓ JR 北海道 5 日 Pass（14–18/1，¥44,000）及 3 程北斗指定席已劃妥（6/9/1 號）— 抵埗後憑 JR 官網「Your Reservations」領取實體車票", done: false },
     { id: "ck-oyster", group: "證件與出發前必辦", text: "未 book：14/1 狸小路蠔小屋（入住札幌後請酒店前台幫忙打電話預約）", done: false },
