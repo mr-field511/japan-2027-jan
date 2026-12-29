@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v18 (2027年1月11日 – 1月20日)
-   Oldfield & Lexie · 東京 3日 × 北海道 6日（全部機票 4/4、酒店 9/9 晚、JR 北海道 5日 Pass + 3 程北斗指定席、2 間餐廳及藍十字旅保已確認！）
+   十天日本 為你準備 — 預設驗證資料集 v19 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 3日 × 北海道 6日（全部機票 4/4、酒店 9/9 晚、JR 北海道 5日 Pass + 3 程北斗指定席、2 間餐廳、藍十字旅保及 8 項已付／自動扣款預訂夾錢已載入！）
    港幣約數匯率：¥1 ≈ HK$0.0484（4.84算）、US$1 ≈ HK$7.84（實際扣款以銀行為準）
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 18,
+  version: 19,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -960,7 +960,128 @@ window.DEFAULT_TRIP_DATA = {
     }
   ],
 
-  expenses: [],
+  expenses: [
+    {
+      id: "exp-pre-cx",
+      title: "✈️ 國泰機票 CX450 / CX509 稅項（2人）",
+      amount: 3022,
+      currency: "HKD",
+      date: "出發前預訂",
+      category: "交通",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 1511,
+      shareLexie: 1511,
+      note: "Ref: 5P3TZ4｜2人合共 52,000 Asia Miles + HK$3,022 稅項（座位未揀）",
+      createdAt: 1798545608000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-airdo",
+      title: "🛫 AIR DO 內陸機來回 HD11 & HD44（2人）",
+      amount: 37440,
+      currency: "JPY",
+      date: "出發前預訂",
+      category: "交通",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 18720,
+      shareLexie: 18720,
+      note: "Ref: 59SIHQ｜13/1 HD11 (28F/28G) + 18/1 HD44 (11E/11F)，各包2件寄艙",
+      createdAt: 1798545607000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-jrpass",
+      title: "🚄 JR 北海道 5 日 Pass × 2（14–18/1）",
+      amount: 44000,
+      currency: "JPY",
+      date: "出發前預訂",
+      category: "交通",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 22000,
+      shareLexie: 22000,
+      note: "JR 官網「Your Reservations」查閱｜含北斗6號(16/1)、9號(17/1)、1號(18/1)指定席 ¥0",
+      createdAt: 1798545606000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-ht-tokyo",
+      title: "🏨 KOKO HOTEL Asakusa Komagata（11–13/1，2晚）",
+      amount: 1043,
+      currency: "HKD",
+      date: "2027-01-11",
+      category: "住宿",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 521.5,
+      shareLexie: 521.5,
+      note: "Agoda Ref: 1815659646（酒店Ref: RYa0nwmzmu）｜原價 US$133.07（1月8號扣款，按約數 US$1≈HK$7.84，實扣以銀行為準）",
+      createdAt: 1798545605000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-ht-sapporo",
+      title: "🏨 KOKO HOTEL Sapporo Odori（13–16/1，3晚）",
+      amount: 56273,
+      currency: "JPY",
+      date: "2027-01-13",
+      category: "住宿",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 28136.5,
+      shareLexie: 28136.5,
+      note: "Agoda Ref: 1815693845｜高級雙床禁煙（1月10號扣款；另住宿稅 ¥1,800 到店付）",
+      createdAt: 1798545604000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-ht-noboribetsu",
+      title: "🏨 登別第一滝本館（17–18/1，1晚包早晚自助餐）",
+      amount: 3223,
+      currency: "HKD",
+      date: "2027-01-17",
+      category: "住宿",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 1611.5,
+      shareLexie: 1611.5,
+      note: "Agoda Ref: 1815680912｜高級日式房南館包早晚自助餐｜原價 US$411.29（1月10號扣款，按約數 US$1≈HK$7.84；另到店稅 ¥800）",
+      createdAt: 1798545603000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-ht-hnd",
+      title: "🏨 HOTEL MYSTAYS Haneda（18–19/1，1晚）",
+      amount: 10852,
+      currency: "JPY",
+      date: "2027-01-18",
+      category: "住宿",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 5426,
+      shareLexie: 5426,
+      note: "Agoda Ref: 1815705362｜標準雙床禁煙（1月15號扣款；⏳深夜入住等回覆）",
+      createdAt: 1798545602000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-ht-nrt",
+      title: "🏨 Richmond Hotel Narita（19–20/1，1晚）",
+      amount: 12673,
+      currency: "JPY",
+      date: "2027-01-19",
+      category: "住宿",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 6336.5,
+      shareLexie: 6336.5,
+      note: "Agoda Ref: 1815707215｜細雙床禁煙（1月16號扣款；入住時預約 06:10 免費機場巴）",
+      createdAt: 1798545601000,
+      updatedAt: "2026-12-29T12:00:00.000Z"
+    }
+  ],
   deletedExpenseIds: [],
 
   checklist: [
