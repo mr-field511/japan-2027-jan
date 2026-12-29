@@ -55,7 +55,8 @@
     inFlight: false,
     pushTimer: null,
     lastPullAt: 0,
-    lastError: ''
+    lastError: '',
+    needsVersionPush: false
   };
 
   var cloudCfg = loadCloudConfig();
@@ -327,6 +328,9 @@
       try {
         var rawObj = JSON.parse(mainRes.value);
         if (rawObj && typeof rawObj === 'object') {
+          if (!rawObj.version || rawObj.version < 21) {
+            cloudRuntime.needsVersionPush = true;
+          }
           parsedMain = normalizeState(rawObj, fallback);
         } else {
           throw new Error('Main state is not an object');
@@ -361,14 +365,14 @@
   }
 
   function normalizeState(data, fallback) {
-    var isUpgradeToV20 = (!data.version || data.version < 20);
+    var isUpgradeToV21 = (!data.version || data.version < 21);
 
     var fbFlightMap = {};
     fallback.flights.forEach(function (ff) { fbFlightMap[ff.id] = ff; });
     var mergedFlights;
     if (!Array.isArray(data.flights) || !data.flights.length) {
       mergedFlights = fallback.flights;
-    } else if (isUpgradeToV20) {
+    } else if (isUpgradeToV21) {
       // Upgrade all 4 flights to latest confirmed details (5P3TZ4 & 59SIHQ) while keeping any user-added custom flights
       mergedFlights = data.flights.map(function (f) {
         if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && fbFlightMap[f.id]) {
@@ -389,14 +393,14 @@
     }
 
     var useNewHotels = !Array.isArray(data.hotels) || !data.hotels.length ||
-      (isUpgradeToV20 && data.hotels.every(function (h) { return !h.bookingRef; }));
+      (isUpgradeToV21 && data.hotels.every(function (h) { return !h.bookingRef; }));
 
     var fbHotelMap = {};
     fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
     var mergedHotels;
     if (useNewHotels) {
       mergedHotels = fallback.hotels;
-    } else if (isUpgradeToV20) {
+    } else if (isUpgradeToV21) {
       var confirmedRefs = {
         'ht-tokyo': '1815659646',
         'ht-sapporo': '1815693845',
@@ -442,8 +446,8 @@
     var mergedDays;
     if (!Array.isArray(data.days) || !data.days.length) {
       mergedDays = fallback.days;
-    } else if (isUpgradeToV20) {
-      // Upgrade itinerary to v20 while preserving custom photos, custom itinerary items, and confirmed statuses
+    } else if (isUpgradeToV21) {
+      // Upgrade itinerary to v21 while preserving custom photos, custom itinerary items, and confirmed statuses
       mergedDays = fallback.days.map(function (fbDay) {
         var oldDay = data.days.find(function (od) { return od.dayNum === fbDay.dayNum; });
         var customPhotos = (oldDay && Array.isArray(oldDay.photos))
@@ -487,7 +491,7 @@
     fallback.checklist.forEach(function (fc) { fbCkMap[fc.id] = fc; });
     var ckRefreshIds = { 'ck-3': true, 'ck-4': true, 'ck-4b': true, 'ck-5': true, 'ck-6': true, 'ck-12': true, 'ck-15': true, 'ck-17': true, 'ck-xm5-1': true };
     var mergedChecklist = Array.isArray(data.checklist) ? data.checklist.map(function (c) {
-      if (isUpgradeToV20 && ckRefreshIds[c.id] && fbCkMap[c.id]) {
+      if (isUpgradeToV21 && ckRefreshIds[c.id] && fbCkMap[c.id]) {
         return Object.assign({}, fbCkMap[c.id], { done: !!c.done });
       }
       return c;
@@ -503,8 +507,8 @@
       : [];
     var deletedIdsList = Array.isArray(data.deletedExpenseIds) ? data.deletedExpenseIds : [];
 
-    // Seed missing pre-booked expenses & refresh confirmed MYSTAYS Haneda note when upgrading to v20 (respecting existing entries & tombstones)
-    if (isUpgradeToV20 && Array.isArray(fallback.expenses) && fallback.expenses.length) {
+    // Seed missing pre-booked expenses & refresh confirmed MYSTAYS Haneda note when upgrading to v21 (respecting existing entries & tombstones)
+    if (isUpgradeToV21 && Array.isArray(fallback.expenses) && fallback.expenses.length) {
       var fbHndExp = fallback.expenses.find(function (fe) { return fe && fe.id === 'exp-pre-ht-hnd'; });
       if (fbHndExp) {
         sanitizedExpenses = sanitizedExpenses.map(function (e) {
@@ -530,14 +534,14 @@
     }
 
     var mergedMeta = Object.assign({}, fallback.meta, data.meta || {});
-    // Upgrade old default 5.2 rate to 4.84 when migrating to v20 (preserve any other user-chosen custom rate)
-    if (isUpgradeToV20 && data.meta && Number(data.meta.jpyRatePer100) === 5.2) {
+    // Upgrade old default 5.2 rate to 4.84 when migrating to v21 (preserve any other user-chosen custom rate)
+    if (isUpgradeToV21 && data.meta && Number(data.meta.jpyRatePer100) === 5.2) {
       mergedMeta.jpyRatePer100 = fallback.meta.jpyRatePer100;
     }
 
     var oldInsO = (data.insurance && data.insurance.Oldfield) || {};
     var mergedInsOldfield = Object.assign({}, fallback.insurance.Oldfield, oldInsO);
-    if (isUpgradeToV20) {
+    if (isUpgradeToV21) {
       ['provider', 'policyNumber', 'hotline24h'].forEach(function (k) {
         if (!oldInsO[k] && fallback.insurance.Oldfield[k]) {
           mergedInsOldfield[k] = fallback.insurance.Oldfield[k];
@@ -549,7 +553,7 @@
     }
 
     var merged = {
-      version: 20,
+      version: 21,
       meta: mergedMeta,
       budgetBreakdown: fallback.budgetBreakdown,
       flights: mergedFlights,
@@ -3530,10 +3534,20 @@
         cloudCfg.lastSyncedAt = new Date().toISOString();
         cloudCfg.lastRevision = json.revision || cloudCfg.lastRevision || 0;
         if (json.state && typeof json.state === 'object') {
+          if (!json.state.version || json.state.version < 21) {
+            cloudRuntime.needsVersionPush = true;
+          }
           appState = mergeCloudAndLocalState(appState, json.state);
           storageStatus.loadedFromCorruptFallback = false;
           saveState(true, 'cloud-pull');
           renderAll();
+          if (cloudRuntime.needsVersionPush && cloudCfg.autoSync) {
+            cloudRuntime.needsVersionPush = false;
+            saveCloudConfig();
+            renderCloudStatus();
+            cloudPush('version-upgrade', true, doneCb);
+            return;
+          }
         } else if (Array.isArray(appState.expenses) && appState.expenses.length > 0) {
           // Cloud is brand-new/empty while local has data -> push local up!
           saveCloudConfig();

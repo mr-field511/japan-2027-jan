@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v20 (2027年1月11日 – 1月20日)
-   Oldfield & Lexie · 東京 3日 × 北海道 6日（全部機票 4/4、酒店 9/9 晚、JR 北海道 5日 Pass + 3 程北斗指定席、2 間餐廳、藍十字旅保及 8 項已付／自動扣款預訂夾錢已載入！）
+   十天日本 為你準備 — 預設驗證資料集 v21 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 3日 × 北海道 6日（全部機票 4/4、酒店 9/9 晚、JR 北海道 5日 Pass + 3 程北斗指定席、2 間餐廳、藍十字旅保及 10 項已確認預訂夾錢已載入！）
    港幣約數匯率：¥1 ≈ HK$0.0484（4.84算）、US$1 ≈ HK$7.84（實際扣款以銀行為準）
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 20,
+  version: 21,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -406,19 +406,30 @@ window.DEFAULT_TRIP_DATA = {
           mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport"
         },
         {
+          id: "d3-1c",
+          time: "08:40",
+          category: "交通",
+          status: "confirmed",
+          title: "✓ 新千歲機場 JR 櫃檯換領北海道 5 日 Pass ＋ 領取 3 程北斗指定席車票",
+          desc: "落機攞完行李即去國內線 B1F JR Information Desk，憑兩人護照正本換領已買 JR 北海道 5 日 Pass ×2（指定 14/1 開始用，14–18/1），順手領埋北斗 6 號（16/1）、9 號（17/1）、1 號（18/1）指定席實體車票，之後唔使再排隊搞。⚠️ Pass 只可喺北海道換領，成田／羽田換唔到！",
+          officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
+          officialLabel: "JR 北海道繁中官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport+JR+Information+Desk"
+        },
+        {
           id: "d3-2",
           time: "09:30",
           category: "購物",
           status: "recommended",
-          title: "三井 Outlet Park 札幌北廣島（行 2–3 小時掃貨＋美食廣場午餐）",
-          desc: "於新千歲國內線 22 號（ANA 側）或 14 號（JAL 側）巴士站搭北海道中央巴士直達「三井アウトレットパーク入口」（約 30–35 分鐘，¥1,400）。大喼可鎖 Clover Mall 1F 西口大型 ¥100 退幣式儲物櫃（免費退幣）；10:00–12:45 逛足約 2.5–3 小時掃冬裝／運動雪具牌子，順便喺 2F 大型北海道美食廣場食十勝豚丼／拉麵！",
+          title: "三井 Outlet Park 札幌北廣島（行足 3 小時掃貨＋美食廣場午餐）",
+          desc: "於新千歲國內線 22 號（ANA 側）或 14 號（JAL 側）巴士站搭北海道中央巴士直達「三井アウトレットパーク入口」（約 30–35 分鐘，¥1,400）。大喼可鎖 Clover Mall 1F 西口大型 ¥100 退幣式儲物櫃（免費退幣）；10:00–13:15 逛足約 3 小時，13:15 搭巴士／JR 返札幌市中心掃冬裝／運動雪具牌子，順便喺 2F 大型北海道美食廣場食十勝豚丼／拉麵！",
           officialUrl: "https://mitsui-shopping-park.com/mop/sapporo/tw/",
           officialLabel: "三井 Outlet 札幌官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Mitsui+Outlet+Park+Sapporo+Kitahiroshima"
         },
         {
           id: "d3-3",
-          time: "13:30",
+          time: "14:00",
           category: "住宿",
           status: "confirmed",
           title: "✓ 已預訂 Check-in（連住 3 晚）：KOKO 酒店-札幌大通 (KOKO HOTEL Sapporo Odori)",
@@ -429,7 +440,7 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d3-4",
-          time: "15:30",
+          time: "16:00",
           category: "景點",
           status: "recommended",
           title: "札幌市區輕鬆行下（札幌市時計台・大通公園白色燈樹節・地下歩行空間）",
@@ -672,11 +683,11 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d6-3",
-          time: "13:45",
+          time: "13:30",
           category: "景點",
           status: "recommended",
           title: "函館市熱帶植物園：冬季限定「馬騮浸溫泉 (サル山温泉)」",
-          desc: "於函館站前搭函館巴士 96 系統約 20 分鐘於「熱帯植物園前」落車行 1 分鐘（或直接搭的士約 15 分鐘）。冬期營業 09:30–16:30，門票 ¥300，可即場買飼料餵浸緊露天溫泉嘅日本獼猴，園內亦有熱帶溫室同免費足湯！",
+          desc: "於函館站前搭函館巴士 96 系統約 20 分鐘於「熱帯植物園前」落車行 1 分鐘（或直接搭的士約 15 分鐘）。冬期營業 09:30–16:30，門票 ¥300，可即場買飼料餵浸緊露天溫泉嘅日本獼猴，園內亦有熱帶溫室同免費足湯！ ⚠️ 15:00 前離開，預留時間去八幡坂同函館山纜車，唔好睇馬騮睇到唔捨得走！",
           photoSpot: {
             spot: "サル山温泉池邊平視角（開啟動物偵測眼控對焦）",
             filmSim: "REALA ACE / Classic Chrome",
@@ -688,10 +699,10 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d6-4",
-          time: "15:45",
+          time: "15:30",
           category: "景點",
           status: "recommended",
-          title: "元町八幡坂打卡 ➔ 16:15 函館山纜車・世界三大百萬夜景",
+          title: "元町八幡坂打卡（15:30）➔ 16:15 函館山纜車・世界三大百萬夜景",
           desc: "由熱帶植物園搭的士約 20 分鐘（或市電／巴士）直達元町八幡坂影筆直雪坡連大海（斜路結冰小心滑倒），隨即於 16:15 日落前搭函館山纜車上山睇齊黃昏、藍調時刻 (Blue Hour) 同雙海灣百萬夜景！",
           photoSpot: {
             spot: "山頂展望台頂樓露天欄杆正中央（16:25–16:55 藍調黃金半小時）",
@@ -790,11 +801,11 @@ window.DEFAULT_TRIP_DATA = {
       date: "2027-01-18",
       weekday: "星期一",
       region: "登別 🚆 札幌白色戀人公園 ✈️ 新千歲 ➔ 羽田",
-      headline: "早班 JR 返札幌・白色戀人公園冬日童話雪堡・預留 4 小時深度逛新千歲機場・HD44 返東京",
-      tip: "✅ 取消旭山動物園改行白色戀人公園超輕鬆！08:37 由登別出發 09:47 到札幌站（寄存行李），玩完歐式童話雪堡後提早約 16:15 抵達新千歲機場，預留足足 4 小時掃齊北海道限定手信、食拉麵道場晚餐甚至浸空港溫泉！⚠️ 23:30 抵羽田 T2 後，搭京急急行／普通（唔好搭快特）5 分鐘至穴守稻荷站行 4 分鐘，或直接搭的士約 10 分鐘即達 MYSTAYS 羽田酒店。",
+      headline: "早班 JR 返札幌・白色戀人公園玩足半日・札幌湯咖喱 GARAKU 午餐・17:00 先去新千歲機場・HD44 返東京",
+      tip: "✅ 取消旭山動物園改行白色戀人公園超輕鬆！08:37 由登別出發 09:47 到札幌站（寄存行李），玩完歐式童話雪堡再食湯咖喱 GARAKU，17:00 出發約 17:40 抵達新千歲機場，預留約 3 小時掃齊北海道限定手信、食拉麵道場晚餐甚至浸空港溫泉！⚠️ 23:30 抵羽田 T2 後，搭京急急行／普通（唔好搭快特）5 分鐘至穴守稻荷站行 4 分鐘，或直接搭的士約 10 分鐘即達 MYSTAYS 羽田酒店。",
       photos: [
         { id: "p-d8-o1", src: "./photos/shiroi-koibito.jpg", title: "白色戀人公園歐式童話園區", caption: "冬季庭園與都鐸式建築，配 X-M5 拍攝滿滿歐洲小鎮氣氛", mapUrl: "https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park+Sapporo" },
-        { id: "p-d8-o2", src: "./photos/new-chitose.jpg", title: "新千歲機場：北海道最強機場購物街", caption: "預留 4 小時掃勻六花亭、北菓樓、LeTAO、SNOWS 同 Royce' 朱古力工廠", mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport" },
+        { id: "p-d8-o2", src: "./photos/new-chitose.jpg", title: "新千歲機場：北海道最強機場購物街", caption: "預留約 3 小時掃勻六花亭、北菓樓、LeTAO、SNOWS 同 Royce' 朱古力工廠", mapUrl: "https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport" },
         { id: "p-d8-o3", src: "./photos/d9-2.jpg", title: "新千歲機場：北海道拉麵道場晚餐", caption: "登機 HD44 前嘆埋濃郁札幌牛油粟米味噌拉麵／一幻鮮蝦湯拉麵", mapUrl: "https://www.google.com/maps/search/?api=1&query=Hokkaido+Ramen+Dojo+New+Chitose+Airport" },
         { id: "p-d8-o4", src: "./photos/d10-1.jpg", title: "晚機 HD44 飛返東京羽田 T2", caption: "23:30 降落後搭京急／的士 5–10 分鐘直達 MYSTAYS 羽田酒店", mapUrl: "https://www.google.com/maps/search/?api=1&query=HOTEL+MYSTAYS+Haneda" }
       ],
@@ -827,11 +838,22 @@ window.DEFAULT_TRIP_DATA = {
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park+Sapporo"
         },
         {
+          id: "d8-2b",
+          time: "13:30",
+          category: "美食",
+          status: "recommended",
+          title: "札幌湯咖喱午餐：SOUP CURRY GARAKU 本店（大通）",
+          desc: "白色戀人公園玩到約 12:45，搭地鐵東西線返大通食札幌名物湯咖喱 GARAKU（南3條東2丁目，雞腿湯咖喱招牌；不設預約，攞籌排隊，第一次食揀辣度 3–4）。食飽慢慢行去札幌站攞行李，17:00 先出發去機場都仲有成 3 個幾鐘買手信！",
+          officialUrl: "https://s-garaku.com/",
+          officialLabel: "GARAKU 官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=SOUP+CURRY+GARAKU+Sapporo"
+        },
+        {
           id: "d8-3",
-          time: "15:00",
+          time: "16:30",
           category: "交通",
           status: "recommended",
-          title: "返回札幌站取行李 ➔ 搭 JR 快速 Airport 號提早抵新千歲機場（約 37 分鐘）",
+          title: "返回札幌站取行李 ➔ 17:00 搭 JR 快速 Airport 號去新千歲機場（約 37 分鐘）",
           desc: "預留充裕時間慢慢行勻有「全日本最強機場」之稱嘅新千歲國內線商場！",
           officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
           officialLabel: "JR 北海道官網",
@@ -839,10 +861,10 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d8-4",
-          time: "16:15",
+          time: "17:40",
           category: "購物",
           status: "recommended",
-          title: "預留 4 小時深度玩盡新千歲機場 (CTS) ＋ 北海道拉麵道場晚餐",
+          title: "預留約 3 小時玩新千歲機場 (CTS) ＋ 北海道拉麵道場晚餐",
           desc: "國內線 2F 一次掃勻六花亭、北菓樓、LeTAO、SNOWS、CALBEE+、美瑛選果粟米麵包；3F 逛 Royce' Chocolate World＋「北海道拉麵道場」（一幻／白樺山莊／弟子屈）晚餐；想更歎仲可以去 4F 新千歲機場溫泉浸返個湯再上機！",
           officialUrl: "https://www.hokkaido-airports.com/zh-CHT/new-chitose/spend/",
           officialLabel: "新千歲美食購物指南",
@@ -896,19 +918,30 @@ window.DEFAULT_TRIP_DATA = {
           time: "13:00",
           category: "購物",
           status: "recommended",
-          title: "銀座 ／ 東京站一番街 ／ 上野阿美橫丁 最後 Shopping 衝刺",
+          title: "銀座 ／ 東京站一番街 ／ 上野阿美橫丁 最後 Shopping ＋ 東京晚餐（玩到 20:30）",
           desc: "買齊東京限定手信（NY Perfect Cheese、Press Butter Sand）、藥妝同心水服飾；合單免稅記得開【夾錢記帳】用「自訂各自金額」分清楚！",
           officialUrl: "",
           officialLabel: "",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Ginza+Six+Tokyo"
         },
         {
+          id: "d9-2b",
+          time: "20:30",
+          category: "交通",
+          status: "recommended",
+          title: "京成上野站攞返行李 ➔ 21:00 Evening Liner 去京成成田",
+          desc: "玩足全日東京，20:30 返京成上野站 Coin Locker 攞喼，搭 21:00 Evening Liner（全指定席，約 68 分鐘，基本車費＋Liner 券）直達京成成田站，約 22:08 到。⚠️ Skyliner 同 Access Express 唔停京成成田，唔好搭錯！再夜一班 22:00 Evening Liner 就 23:20 先到酒店，第二朝 06:10 巴士瞓得嗰 5 個鐘，唔建議。",
+          officialUrl: "https://www.keisei.co.jp/keisei/tetudo/skyliner/",
+          officialLabel: "京成電鐵官網",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Keisei+Ueno+Station"
+        },
+        {
           id: "d9-3",
-          time: "19:30",
+          time: "22:20",
           category: "住宿",
           status: "confirmed",
           title: "✓ 已預訂 Check-in：成田里士滿酒店 (Richmond Hotel Narita)",
-          desc: "Agoda Ref：1815707215｜細雙床禁煙 · ¥12,673 ≈ HK$613（1月16號扣款）｜由京成上野站搭「京成本線特急／Eveningliner」約 60–65 分鐘直達「京成成田站」（⚠️ Skyliner 唔停京成成田！）。東口行 5 分鐘即到酒店（+81-476-24-6660）。⚠️ Check-in 時立即向前台預約聽朝 06:10 免費機場接駁巴！",
+          desc: "Agoda Ref：1815707215｜細雙床禁煙 · ¥12,673 ≈ HK$613（1月16號扣款）｜21:00 京成上野搭 Evening Liner 約 22:08 到京成成田站，東口行 5 分鐘，約 22:20 check-in（前台 24 小時）。⚠️ Check-in 時立即預約聽朝 06:10 免費機場接駁巴！",
           officialUrl: "https://richmondhotel.jp/narita/",
           officialLabel: "成田里士滿酒店官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita"
@@ -1080,6 +1113,36 @@ window.DEFAULT_TRIP_DATA = {
       note: "Agoda Ref: 1815707215｜細雙床禁煙（1月16號扣款；入住時預約 06:10 免費機場巴）",
       createdAt: 1798545601000,
       updatedAt: "2026-12-29T12:00:00.000Z"
+    },
+    {
+      id: "exp-pre-chinya",
+      title: "🍣 淺草ちんや壽喜燒（11/1 20:00，2人）",
+      amount: 19360,
+      currency: "JPY",
+      date: "2027-01-11",
+      category: "餐飲",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 9680,
+      shareLexie: 9680,
+      note: "TableCheck Ref: ZEXQGC｜楓コース ¥8,800/人＋10%服務費＝¥19,360（到店付）",
+      createdAt: 1798545609000,
+      updatedAt: "2026-12-30T00:00:00.000Z"
+    },
+    {
+      id: "exp-pre-sushi-ten",
+      title: "🍣 SUSHI TOKYO TEN 澀谷 Omakase（12/1 19:30，2人）",
+      amount: 19800,
+      currency: "JPY",
+      date: "2027-01-12",
+      category: "餐飲",
+      payer: "Oldfield",
+      splitMode: "equal",
+      shareOldfield: 9900,
+      shareLexie: 9900,
+      note: "TableCheck Ref: LQLCL9｜吧檯席 Evening Omakase ¥9,900/人＝¥19,800（到店付，全無現金）",
+      createdAt: 1798545610000,
+      updatedAt: "2026-12-30T00:00:00.000Z"
     }
   ],
   deletedExpenseIds: [],
