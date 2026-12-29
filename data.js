@@ -1,11 +1,11 @@
 /* ==========================================================================
-   十天日本 為你準備 — 預設驗證資料集 v16 (2027年1月11日 – 1月20日)
-   Oldfield & Lexie · 東京 3日 × 北海道 6日（已確認 CX450/CX509 + AIR DO HD11/HD44 + 8/9晚酒店 + 11/1 淺草ちんや + 12/1 SUSHI TOKYO TEN）
-   所有航班、JR、雪場、Outlet、餐廳、景點及酒店資料與官方連結均已核實。
+   十天日本 為你準備 — 預設驗證資料集 v17 (2027年1月11日 – 1月20日)
+   Oldfield & Lexie · 東京 3日 × 北海道 6日（全部機票 4/4、酒店 9/9 晚、JR 北海道 5日 Pass + 3 程北斗指定席、2 間餐廳及藍十字旅保已確認！）
+   港幣約數匯率：¥1 ≈ HK$0.0484（4.84算）、US$1 ≈ HK$7.84（實際扣款以銀行為準）
    ========================================================================== */
 
 window.DEFAULT_TRIP_DATA = {
-  version: 16,
+  version: 17,
   meta: {
     title: "十天日本 為你準備",
     lyricSubtitle: "「十天日本 為你準備 囊中日圓 埋藏行李」",
@@ -13,18 +13,18 @@ window.DEFAULT_TRIP_DATA = {
     departureISO: "2027-01-11T10:00:00+08:00",
     returnISO: "2027-01-20T13:25:00+08:00",
     travelers: ["Oldfield", "Lexie"],
-    jpyRatePer100: 5.2, // 5.2算 => 100 JPY = 5.20 HKD
+    jpyRatePer100: 4.84, // 4.84算 => 100 JPY = 4.84 HKD (¥1 ≈ HK$0.0484)
     budgetMinPerPerson: 15000,
     budgetMaxPerPerson: 20000
   },
 
   budgetBreakdown: [
-    { item: "✈️ 國際機票（CX450 / CX509 連稅）", rangeHKD: "HK$4,500 – $5,600", tip: "國泰經台北去、成田直航返（如已出票可先記落『出發前預訂』追蹤總額）" },
-    { item: "🛫 兩程內陸機（✓ 已訂 AIR DO HD11 & HD44 連2件寄艙）", rangeHKD: "HK$973 (¥18,720)", tip: "已出票確認（59SIHQ）！13/1 羽田➔新千歲 (06:50) 及 18/1 新千歲➔羽田 (21:45)，比原預算更慳！" },
-    { item: "🏨 9 晚住宿（2人夾房：✓淺草駒形2晚＋✓札幌大通3晚＋✓函館朝市1晚＋登別溫泉1晚＋✓羽田1晚＋✓成田1晚）", rangeHKD: "HK$4,400 – $5,700", tip: "8 晚已確認高 CP 車站／機場酒店（平均 $420–$620/人/晚）＋ 只剩 1 晚登別雪見溫泉一泊二食待訂！" },
-    { item: "🏂 手稻 1日 Snowboarding（雪票＋全套租板靴雪衣＋巴士）", rangeHKD: "HK$1,150 – $1,450", tip: "官網提前買雪票 (5小時券 ¥6,300 / 全日 ¥8,800) 平現場 ¥1,000；全套租借約 ¥13,500–¥16,500" },
-    { item: "🚄 當地交通＋門票（JR 特急北斗、小樽快速、Skyliner、函館夜景、白色戀人公園）", rangeHKD: "HK$1,450 – $1,850", tip: "自由搭 JR 唔使報一日團更彈性！於 Ekinet 提早買 JR 特急早鳥票『トクだ値』最多平 25%–35%" },
-    { item: "🍜 10日餐飲美食（含已訂 11/1 淺草ちんや ¥8,800 ＋ 12/1 澀谷 Omakase ¥9,900）＋旅保手信", rangeHKD: "HK$2,600 – $4,400", tip: "首兩晚重點大餐已訂妥（合計每人 ¥18,700 ≈ HK$972）；記得留 Quota 喺三井 Outlet 同東京血拼！" }
+    { item: "✈️ 國際機票（✓ 已訂 CX450 / CX509 · Ref: 5P3TZ4）", rangeHKD: "HK$1,511 + 26,000 Miles", tip: "2人合共 52,000 Asia Miles + HK$3,022 稅項（座位未揀，記得預早劃位！）" },
+    { item: "🛫 兩程內陸機（✓ 已訂 AIR DO HD11 & HD44 · Ref: 59SIHQ）", rangeHKD: "HK$906 (¥18,720)", tip: "2人來回 ¥37,440 ≈ HK$1,812（按 4.84 算），連 2 件寄艙行李！" },
+    { item: "🏨 9 晚住宿（✓ 6 間 Agoda 免費取消全訂妥，1房2人）", rangeHKD: "HK$4,451 (+到店稅)", tip: "酒店合計約 HK$8,902（US$1≈HK$7.84 / ¥1≈HK$0.0484，未計札幌¥1,800、登別¥800、函館入湯稅；羽田等深夜入住回覆）" },
+    { item: "🚄 JR 北海道 5 日 Pass（✓ 已買 14–18/1 ＋ 3 程北斗劃位）", rangeHKD: "HK$1,065 (¥22,000)", tip: "2人共 ¥44,000 ≈ HK$2,130（JR 官網「Your Reservations」查閱）；北斗 6 / 9 / 1 號指定席全劃好 ¥0！" },
+    { item: "🏂 手稻 1日 Snowboarding（未 book · walk-up 現場買）", rangeHKD: "HK$1,100 – $1,400", tip: "雪票＋全套租板靴雪衣＋巴士（現場 walk-up 購買，記住帶防水手套同護具）" },
+    { item: "🍜 10日餐飲（含已訂 ちんや＋澀谷 Omakase）＋交通門票手信", rangeHKD: "HK$3,000 – $5,000", tip: "ちんや 2人 ¥19,360 ≈ HK$937（到店付）＋ SUSHI TOKYO TEN 2人 ¥19,800 ≈ HK$958（到店付）；未買 eSIM！" }
   ],
 
   flights: [
@@ -41,8 +41,8 @@ window.DEFAULT_TRIP_DATA = {
       toCode: "NRT",
       toCity: "東京成田 T2",
       arrTime: "16:50",
-      bookingRef: "",
-      note: "同機經停台北桃園 T1 約 1 小時 05 分鐘，直飛抵達成田第 2 客運大樓。",
+      bookingRef: "5P3TZ4",
+      note: "✓ 已確認出票（Ref: 5P3TZ4）｜2人共 52,000 Asia Miles + HK$3,022（座位未揀）。同機經停台北桃園 T1 約 1 小時 05 分鐘，抵達成田第 2 客運大樓。",
       officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html"
     },
     {
@@ -54,12 +54,12 @@ window.DEFAULT_TRIP_DATA = {
       fromCode: "HND",
       fromCity: "東京羽田 T2",
       depTime: "06:50",
-      viaText: "直航 1h30m · 座位 28G/28F · 2件寄艙",
+      viaText: "直航 1h30m · 座位 28F/28G · 2件寄艙",
       toCode: "CTS",
       toCity: "札幌新千歲 國內線",
       arrTime: "08:20",
       bookingRef: "59SIHQ",
-      note: "✓ 已確認出票（來回共 ¥18,720/人）｜座位：Oldfield 28G、Lexie 28F（各包 2PC 寄艙）。都營淺草站搭 05:03 快特 (05:42抵) 或 05:16 急行 (05:57抵) 免轉車直達羽田 T2！",
+      note: "✓ 已確認出票（2人來回 ¥37,440 ≈ HK$1,812）｜座位：28F / 28G（各包 2PC 寄艙）。都營淺草站搭 05:03 快特 (05:42抵) 或 05:16 急行 (05:57抵) 免轉車直達羽田 T2！",
       officialUrl: "https://www.airdo.jp/en/"
     },
     {
@@ -76,7 +76,7 @@ window.DEFAULT_TRIP_DATA = {
       toCity: "東京羽田 T2",
       arrTime: "23:30",
       bookingRef: "59SIHQ",
-      note: "✓ 已確認出票｜座位：Oldfield 11E、Lexie 11F（各包 2PC 寄艙）。23:30 抵羽田 T2 後，可搭京急空港線急行／普通（切勿搭快特！）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂嘅 MYSTAYS 羽田酒店（1815705362）！",
+      note: "✓ 已確認出票（2人來回 ¥37,440 ≈ HK$1,812）｜座位：11E / 11F（各包 2PC 寄艙）。23:30 抵羽田 T2 後，可搭京急空港線急行／普通（切勿搭快特！）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂 MYSTAYS 羽田酒店（1815705362，⏳深夜入住等回覆）！",
       officialUrl: "https://www.airdo.jp/en/"
     },
     {
@@ -92,8 +92,8 @@ window.DEFAULT_TRIP_DATA = {
       toCode: "HKG",
       toCity: "香港 T1",
       arrTime: "13:25",
-      bookingRef: "",
-      note: "⚠️ 早機注意：建議 06:45 前抵達成田 T2 辦理寄艙及出境。19/1 已訂成田里士滿酒店（1815707215），Check-in 時記得即向前台預約聽朝 06:10 免費接駁巴（約 15–20 分鐘，先到先得約 22 位）；亦可後備行 5 分鐘去京成成田站搭京成線 7–10 分鐘直達 T2！",
+      bookingRef: "5P3TZ4",
+      note: "✓ 已確認出票（Ref: 5P3TZ4 · 座位未揀）｜2人共 52,000 Asia Miles + HK$3,022。⚠️ 建議 06:45 前抵 T2 寄艙；19/1 入住成田里士滿酒店（1815707215）時記得即預約聽朝 06:10 免費機場巴！",
       officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html"
     }
   ],
@@ -110,7 +110,7 @@ window.DEFAULT_TRIP_DATA = {
       address: "〒111-0043 東京都台東區駒形 2-7-5 (2-7-5 Komagata, Taito-ku, Tokyo)",
       phone: "+81-3-6777-1188",
       bookingRef: "1815659646",
-      note: "✓ 已預訂確認（編號 1815659646）｜💳 2027年1月8日扣款 · 1月10日前免費取消｜都營淺草站 A2b 升降機出口行 2–3 分鐘即達，成田京成 Access 特急免轉車直達、行去 11/1 淺草ちんや僅約 10 分鐘，13/1 朝早搭都營淺草線直達羽田 T2！",
+      note: "✅ Agoda 已確認（Ref: 1815659646｜酒店 Ref: RYa0nwmzmu）｜雙床禁煙 · 免費取消｜US$133.07 ≈ HK$1,043（1月8號扣款）｜都營淺草站 A2b 升降機出口行 2–3 分鐘即達，行去 11/1 淺草ちんや僅約 10 分鐘，13/1 朝早搭都營淺草線直達羽田 T2！",
       officialUrl: "https://www.koko-hotels.com/asakusa_komagata/",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Asakusa+Komagata"
     },
@@ -125,7 +125,7 @@ window.DEFAULT_TRIP_DATA = {
       address: "〒060-0061 北海道札幌市中央區南1條西6丁目8-1 (6-8-1 Minami 1-jo Nishi, Chuo-ku, Sapporo, Hokkaido)",
       phone: "+81-11-200-6720",
       bookingRef: "1815693845",
-      note: "✓ 已預訂確認（編號 1815693845）｜地鐵大通站 1 號出口行約 4 分鐘（三線交匯，搭 1 個站即到 JR 札幌站）！連住 3 晚免搬喼，行去大通公園、狸小路、札幌 PARCO（Chiikawa Land）同宵夜芭菲「佐藤」都超方便！",
+      note: "✅ Agoda 已確認（Ref: 1815693845）｜高級雙床禁煙 · 免費取消｜¥56,273 ≈ HK$2,724（1月10號扣款）＋住宿稅 ¥1,800 到店付｜地鐵大通站 1 號出口行約 4 分鐘（1 個站到 JR 札幌站），行去大通公園、狸小路、PARCO 同宵夜芭菲「佐藤」都超方便！",
       officialUrl: "https://www.koko-hotels.com/sapporo_odori/",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Odori"
     },
@@ -140,13 +140,13 @@ window.DEFAULT_TRIP_DATA = {
       address: "〒040-0064 北海道函館市大手町 22-1-1 (22-1-1 Ote-machi, Hakodate, Hokkaido)",
       phone: "+81-138-27-7109",
       bookingRef: "1815696864",
-      note: "✓ 已預訂確認（編號 1815696864）｜JR 函館站行約 4 分鐘、落樓即到函館朝市！頂樓 18F 設天然溫泉露天風呂「燈之湯」望函館灣（15:00–25:00 / 05:00–11:00）；多數客房設洗烘衣機＋微波爐，滑完雪啱晒中途洗衫！",
+      note: "✅ Agoda 已確認（Ref: 1815696864）｜Hollywood 雙床禁煙（淨房）· 免費取消｜¥16,000 ≈ HK$774（到店付，入湯稅另計）｜JR 函館站行約 4 分鐘、落樓即到函館朝市！頂樓 18F「燈之湯」天然溫泉望函館灣；多數客房設洗烘衣機＋微波爐！",
       officialUrl: "https://www.tokyustay.co.jp/en/hotel/hakodate-asaichi-hokkaido/",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyu+Stay+Hakodate+Asaichi+Akarinoyu"
     },
     {
       id: "ht-noboribetsu",
-      status: "recommended",
+      status: "confirmed",
       checkIn: "2027-01-17",
       checkOut: "2027-01-18",
       nightsLabel: "1月17日 – 1月18日（1 晚 · Day 7）",
@@ -154,8 +154,8 @@ window.DEFAULT_TRIP_DATA = {
       name: "登別溫泉 第一滝本館 (Dai-ichi Takimotokan)",
       address: "〒059-0551 北海道登別市登別温泉町 55番地 (55 Noboribetsuonsen-cho, Noboribetsu, Hokkaido)",
       phone: "+81-143-84-2111",
-      bookingRef: "",
-      note: "重點體驗（一泊二食約 HK$950–$1,250/人）｜由函館北上途中停一晚浸地獄谷雪見溫泉，18/1 朝早搭 JR 返札幌逛白色戀人公園並預留充足時間逛新千歲機場！",
+      bookingRef: "1815680912",
+      note: "✅ Agoda 已確認（Ref: 1815680912）｜高級日式房南館（包早晚自助餐）· 免費取消｜US$411.29 ≈ HK$3,223（1月10號扣款）＋到店稅 ¥800｜正對地獄谷雪景露天溫泉，18/1 朝早搭北斗 1 號返札幌逛白色戀人公園！",
       officialUrl: "https://takimotokan.co.jp/en/",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Dai-ichi+Takimotokan+Noboribetsu"
     },
@@ -170,7 +170,7 @@ window.DEFAULT_TRIP_DATA = {
       address: "〒144-0043 東京都大田區羽田 5-1-13 (5-1-13 Haneda, Ota-ku, Tokyo)",
       phone: "+81-3-6863-5539",
       bookingRef: "1815705362",
-      note: "✓ 已預訂確認（編號 1815705362）｜23:30 HD44 抵羽田 T2 後，搭京急空港線急行／普通（⚠️ 快特唔停穴守稻荷！）約 5 分鐘到「穴守稻荷站」行 4 分鐘即達；拖多喼可直接由 T2 搭的士約 10 分鐘（約 ¥2,000）最舒服！（酒店免費藍色接駁巴唔經 T2，深夜落機唔使等接駁巴）",
+      note: "⏳ Agoda 已訂（Ref: 1815705362 · 深夜入住等回覆）｜標準雙床禁煙 · 免費取消｜¥10,852 ≈ HK$525（1月15號扣款）｜23:30 HD44 抵羽田 T2 後搭京急急行／普通（⚠️ 快特唔停穴守稻荷！）5 分鐘行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）最舒服！",
       officialUrl: "https://iconia.co.jp/en-us/hotel-mystays-haneda-tokyo",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=HOTEL+MYSTAYS+Haneda"
     },
@@ -185,7 +185,7 @@ window.DEFAULT_TRIP_DATA = {
       address: "〒286-0033 千葉縣成田市花崎町 970 (970 Hanazakicho, Narita-shi, Chiba)",
       phone: "+81-476-24-6660",
       bookingRef: "1815707215",
-      note: "✓ 已預訂確認（編號 1815707215）｜京成成田站東口行 5 分鐘即達！⚠️ Skyliner 唔停京成成田，19/1 傍晚由京成上野站搭「京成本線特急／Eveningliner」直達（約 60–65 分鐘）！20/1 朝早有免費接駁巴去 T2（建議 06:10，⚠️ 必須 19/1 Check-in 時於前台即場預約，先到先得約 22 位）；後備行 5 分鐘搭京成線 7–10 分鐘直達 T2！",
+      note: "✅ Agoda 已確認（Ref: 1815707215）｜細雙床禁煙 · 免費取消｜¥12,673 ≈ HK$613（1月16號扣款）｜京成成田站東口行 5 分鐘（⚠️ Skyliner 唔停京成成田，搭京成本線特急／Eveningliner！）；Check-in 時預約 20/1 06:10 免費機場巴（後備搭京成線 7–10 分鐘直達 T2）！",
       officialUrl: "https://richmondhotel.jp/narita/",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita"
     }
@@ -194,12 +194,12 @@ window.DEFAULT_TRIP_DATA = {
   insurance: {
     Oldfield: {
       insuredName: "Oldfield",
-      provider: "",
-      policyNumber: "",
-      hotline24h: "",
+      provider: "藍十字 Blue Cross「智在遊」全年保障",
+      policyNumber: "TAN-26-NT020185(00)",
+      hotline24h: "(852) 2263 7303",
       emergencyContactName: "",
       emergencyContactPhone: "",
-      note: "投保提示：記得確認保單涵蓋「業餘滑雪／單板滑雪 (Snowboarding)」及冬季航班延誤保障。"
+      note: "2027年1月1日起生效（全年保障）｜出發前核對涵蓋業餘滑雪／冬季航班延誤條款。"
     },
     Lexie: {
       insuredName: "Lexie",
@@ -233,7 +233,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "航班",
           status: "confirmed",
           title: "國泰 CX450 香港起飛（經台北桃園 T1 轉機）",
-          desc: "07:45 到香港機場 T1 寄艙；11:45–12:50 經停台北桃園，預計日本時間 16:50 抵達東京成田機場第 2 客運大樓。",
+          desc: "訂位編號：5P3TZ4（2人共 52,000 Asia Miles + HK$3,022 · 座位未揀）。07:45 到香港機場 T1 寄艙；11:45–12:50 經停台北桃園，預計日本時間 16:50 抵東京成田 T2。",
           officialUrl: "https://www.cathaypacific.com/cx/zh_HK.html",
           officialLabel: "國泰航空官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2"
@@ -255,7 +255,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "住宿",
           status: "confirmed",
           title: "✓ 已預訂 Check-in：KOKO 酒店淺草駒形 (KOKO HOTEL Asakusa Komagata)",
-          desc: "預訂編號：1815659646｜地址：〒111-0043 東京都台東區駒形 2-7-5（電話 +81-3-6777-1188）｜💳 2027年1月8日扣款 · 1月10日前免費取消｜連住 2 晚（11–13/1），放低行李輕裝行約 10 分鐘去淺草ちんや食壽喜燒！",
+          desc: "Agoda Ref：1815659646（酒店 Ref：RYa0nwmzmu）｜雙床禁煙 · 免費取消｜US$133.07 ≈ HK$1,043（1月8號扣款）｜地址：〒111-0043 東京都台東區駒形 2-7-5（+81-3-6777-1188）｜放低行李輕裝行約 10 分鐘去淺草ちんや食壽喜燒！",
           officialUrl: "https://www.koko-hotels.com/asakusa_komagata/",
           officialLabel: "KOKO 酒店淺草駒形官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Asakusa+Komagata"
@@ -266,7 +266,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "confirmed",
           title: "✓ 已訂座晚餐：淺草 ちんや (Chinya) 百年壽喜燒老店",
-          desc: "TableCheck 確認編號：ZEXQGC｜20:00 餐桌席 (Table · 2位)｜[Sukiyaki] Kaede 楓套餐 ¥8,800 × 2 = ¥17,600（≈ HK$458/人）。地址：東京都台東區花川戶 2-16-1（由酒店行約 10 分鐘即達，電話 +81-3-3841-0010）。⚠️ 重要條款：如遲到超過 10 分鐘而未致電通知，餐廳有機會自動取消訂座！",
+          desc: "TableCheck Ref：ZEXQGC｜20:00 餐桌席 (Table · 2位)｜楓コース ¥19,360 ≈ HK$937（2人合計，到店付）。地址：東京都台東區花川戶 2-16-1（由酒店行約 10 分鐘，+81-3-3841-0010）。⚠️ 重要條款：遲到超過 10 分鐘未致電通知，餐廳有機會自動取消訂座！",
           photoSpot: {
             spot: "飯後漫步隅田川花川戶河畔 ／ 吾妻橋拍夜燈東京晴空塔",
             filmSim: "Nostalgic Neg.",
@@ -346,7 +346,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "confirmed",
           title: "✓ 已訂座晚餐：SUSHI TOKYO TEN Shibuya（澀谷 Omakase 廚師發辦）",
-          desc: "TableCheck 確認編號：LQLCL9｜19:30 吧檯席 (Counter seats · 2位)｜Evening Omakase ¥9,900 × 2 = ¥19,800。位於 Shibuya Stream 3F（由澀谷十字路口／宮下公園行 4–5 分鐘即達，電話 +81-3-6427-5076）。⚠️ 全無現金店 (Fully Cashless)，只收信用卡或電子支付；24小時內取消收 100% 費用，請準時入座。食完搭東京 Metro 銀座線由澀谷直達淺草返酒店執喼（約 34 分鐘），準備聽朝搭 05:03／05:16 直達羽田 T2 班次！",
+          desc: "TableCheck Ref：LQLCL9｜19:30 吧檯席 (Counter seats · 2位)｜Evening Omakase ¥19,800 ≈ HK$958（2人合計，到店付）。位於 Shibuya Stream 3F（+81-3-6427-5076）。⚠️ 全無現金店 (Fully Cashless)，只收信用卡或電子支付；24小時內取消收 100%。食完搭銀座線直達淺草返酒店執喼（約 34 分鐘），準備聽朝搭 05:03／05:16 直達羽田 T2 班次！",
           photoSpot: {
             spot: "吧檯席近距離拍師傅手握壽司（務必開靜音快門／關閃光燈）",
             filmSim: "ASTIA / REALA ACE",
@@ -422,7 +422,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "住宿",
           status: "confirmed",
           title: "✓ 已預訂 Check-in（連住 3 晚）：KOKO 酒店-札幌大通 (KOKO HOTEL Sapporo Odori)",
-          desc: "預訂編號：1815693845｜地址：〒060-0061 北海道札幌市中央區南1條西6丁目8-1（電話 +81-11-200-6720）｜地鐵大通站 1 號出口行約 4 分鐘（搭 1 個站即到 JR 札幌站）。放低 Outlet 戰利品同大喼，行出街就係大通公園同狸小路！",
+          desc: "Agoda Ref：1815693845｜高級雙床禁煙 · 免費取消｜¥56,273 ≈ HK$2,724（1月10號扣款）＋住宿稅 ¥1,800 到店付｜地址：〒060-0061 北海道札幌市中央區南1條西6丁目8-1（+81-11-200-6720）｜大通站 1 號出口行約 4 分鐘！",
           officialUrl: "https://www.koko-hotels.com/sapporo_odori/",
           officialLabel: "KOKO 札幌大通官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=KOKO+HOTEL+Sapporo+Odori"
@@ -491,8 +491,8 @@ window.DEFAULT_TRIP_DATA = {
           time: "09:00",
           category: "滑雪",
           status: "recommended",
-          title: "領取預約雪具 ＋ 全日北海道粉雪 Snowboarding！",
-          desc: "官網提前買雪票平 ¥1,000（網上 5 小時券 ¥6,300／全日券 ¥8,800）；Snowboard＋靴＋雪衣褲全套租借約 ¥13,500–¥16,500。中午喺雪場餐廳食咖喱豬扒飯望石狩灣海景！",
+          title: "手稻滑雪場 walk-up 買雪票＆租裝備 ＋ 全日北海道粉雪 Snowboarding！",
+          desc: "今日開始啟用已買 **JR 北海道 5 日 Pass（14–18/1，¥44,000/2人）**，搭 JR 札幌⇄手稻免再買票！雪票及 Snowboard 全套裝備未 book，計畫 walk-up 現場購買及租借（全套租借約 ¥13,500–¥16,500）。中午喺雪場餐廳食咖喱豬扒飯望石狩灣海景！",
           photoSpot: {
             spot: "手稻雪道遠眺札幌市區與石狩灣海景位",
             filmSim: "REALA ACE / Velvia",
@@ -519,7 +519,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "美食",
           status: "recommended",
           title: "晚餐：狸小路食北海道新鮮生蠔／鐵盒蒸蠔（カキ小屋 ルンゴカーニバル 狸小路店）",
-          desc: "位於狸小路 4 丁目（南3條西4丁目20-1，Donki 隔離），主打每日厚岸直送超抵生蠔同招牌「鐵盒蒸蠔 (牡蠣ガンガン蒸し)」！（後備選擇：厚岸蠔專門店「大厚岸」或時尚 Oyster Bar「牡蠣屋 Wine&Sake」，建議提前預約。）",
+          desc: "位於狸小路 4 丁目（南3條西4丁目20-1，Donki 隔離），主打每日厚岸直送超抵生蠔同招牌「鐵盒蒸蠔 (牡蠣ガンガン蒸し)」！（⏳ 未 book：入住札幌酒店後請前台協助致電預約；後備「大厚岸」或「牡蠣屋 Wine&Sake」。）",
           officialUrl: "https://www.hotpepper.jp/strJ001278149/",
           officialLabel: "Hot Pepper 預約／店舖頁",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=カキ小屋+ルンゴカーニバル+狸小路"
@@ -562,7 +562,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "交通",
           status: "recommended",
           title: "JR 快速 Airport 號：札幌站 ➔ 南小樽站（約 32 分鐘，海景雪岸）",
-          desc: "記住坐車頭右邊窗位睇石狩灣雪海！喺「南小樽站」落車順住微斜路向下行去堺町通最省力唔使行上斜。",
+          desc: "✓ 可用已買 **JR 北海道 5 日 Pass（14–18/1）** 直接入閘！記住坐車頭右邊窗位睇石狩灣雪海；喺「南小樽站」落車順住微斜路向下行去堺町通最省力唔使行上斜。",
           officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
           officialLabel: "JR 北海道繁中官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Minami-Otaru+Station"
@@ -650,11 +650,11 @@ window.DEFAULT_TRIP_DATA = {
       items: [
         {
           id: "d6-1",
-          time: "08:45",
+          time: "08:43",
           category: "交通",
-          status: "recommended",
-          title: "JR 特急北斗號：札幌站 ➔ 函館站（全車指定席，沿途海景雪岸）",
-          desc: "退房南下（小貼士：如果 Outlet 戰利品同大袋手信唔想拖落函館，可直接用酒店黑貓宅急便寄去 18–19/1 入住嘅東京／成田酒店，輕裝玩函館＋登別超輕鬆！）。",
+          status: "confirmed",
+          title: "✓ 已劃位：JR 特急北斗 6 號 札幌 (08:43) ➔ 函館 (12:33) · 4號車廂 14A/14B",
+          desc: "JR 北海道 5 日 Pass 劃位 ¥0（JR 官網「Your Reservations」查閱，無獨立 Ref，需提前換領實體車票）。（小貼士：如果 Outlet 戰利品唔想拖落函館，可直接用黑貓宅急便寄去 18–19/1 東京／成田酒店！）",
           officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
           officialLabel: "JR 北海道繁中官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Hakodate+Station"
@@ -665,7 +665,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "住宿",
           status: "confirmed",
           title: "✓ 已預訂寄放行李：東急STAY函館早市酒店 燈之湯 ＋ 函館站前輕便午餐",
-          desc: "預訂編號：1815696864｜JR 函館站行約 4 分鐘放低行李（電話 +81-138-27-7109），喺站前快食函館鹽味拉麵（如味彩 あじさい）或輕食即出發去熱帶植物園！",
+          desc: "Agoda Ref：1815696864｜Hollywood 雙床禁煙（淨房）· ¥16,000 ≈ HK$774（到店付，入湯稅另計）｜JR 函館站行約 4 分鐘放低行李（+81-138-27-7109），喺站前快食函館鹽味拉麵或輕食即出發去熱帶植物園！",
           officialUrl: "https://www.tokyustay.co.jp/en/hotel/hakodate-asaichi-hokkaido/",
           officialLabel: "東急STAY函館官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Tokyu+Stay+Hakodate+Asaichi+Akarinoyu"
@@ -747,11 +747,11 @@ window.DEFAULT_TRIP_DATA = {
         },
         {
           id: "d7-2",
-          time: "10:50",
+          time: "10:45",
           category: "交通",
-          status: "recommended",
-          title: "JR 特急北斗號：函館站 ➔ 登別站（全車指定席，約 2h35m）",
-          desc: "抵達 JR 登別站後轉道南巴士約 15 分鐘直達登別溫泉總站。",
+          status: "confirmed",
+          title: "✓ 已劃位：JR 特急北斗 9 號 函館 (10:45) ➔ 登別 (13:19) · 3號車廂 14A/14B",
+          desc: "JR 北海道 5 日 Pass 劃位 ¥0（JR 官網「Your Reservations」查閱）。抵達 JR 登別站後轉道南巴士約 15 分鐘直達登別溫泉總站。",
           officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
           officialLabel: "JR 北海道官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Noboribetsu+Onsen"
@@ -776,9 +776,9 @@ window.DEFAULT_TRIP_DATA = {
           id: "d7-4",
           time: "16:30",
           category: "住宿",
-          status: "recommended",
-          title: "入住推薦溫泉旅館：第一滝本館（雪見露天溫泉・一泊二食）",
-          desc: "換浴衣嘆北海道豐富晚餐，再浸正對住地獄谷雪景嘅 1,500 坪露天硫磺溫泉，洗走連日疲勞！",
+          status: "confirmed",
+          title: "✓ 已預訂入住：登別溫泉 第一滝本館（高級日式房南館・包早晚自助餐）",
+          desc: "Agoda Ref：1815680912｜高級日式房南館 · 免費取消｜US$411.29 ≈ HK$3,223（1月10號扣款）＋到店稅 ¥800（+81-143-84-2111）｜換浴衣嘆豐富自助餐，再浸正對住地獄谷雪景嘅 1,500 坪露天硫磺溫泉！",
           officialUrl: "https://takimotokan.co.jp/en/",
           officialLabel: "第一滝本館官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Dai-ichi+Takimotokan+Noboribetsu"
@@ -803,9 +803,9 @@ window.DEFAULT_TRIP_DATA = {
           id: "d8-1",
           time: "08:37",
           category: "交通",
-          status: "recommended",
-          title: "JR 特急北斗 1 號：登別 (08:37) ➔ 札幌站 (09:47)（大喼寄存札幌站 Coin Locker）",
-          desc: "抵達札幌站先將大喼鎖入 Coin Locker，再轉札幌市營地鐵東西線至終點「宮の沢駅」4 號出口，步行約 7 分鐘即到白色戀人公園！",
+          status: "confirmed",
+          title: "✓ 已劃位：JR 特急北斗 1 號 登別 (08:37) ➔ 札幌 (09:47) · 3號車廂 1A/1B",
+          desc: "JR 北海道 5 日 Pass（最後一日 18/1）劃位 ¥0！抵達札幌站先將大喼鎖入 Coin Locker，再轉地鐵東西線至終點「宮の沢駅」4 號出口行約 7 分鐘即到白色戀人公園！",
           officialUrl: "https://www.jrhokkaido.co.jp/global/chinese/index.html",
           officialLabel: "JR 北海道官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Sapporo+Station"
@@ -854,7 +854,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "航班",
           status: "confirmed",
           title: "✓ 已出票：AIR DO HD44 札幌新千歲 (21:45) ➔ 東京羽田 T2 (23:30)",
-          desc: "訂位編號：59SIHQ｜座位：Oldfield 11E、Lexie 11F｜各包 2 件寄艙行李 (2PC)。⚠️ 23:30 抵羽田 T2，攞完行李可搭京急空港線急行／普通（⚠️ 切勿搭快特，快特唔停穴守稻荷；尾班過 00:00）約 5 分鐘至「穴守稻荷站」行 4 分鐘，或直接搭的士約 10 分鐘（約 ¥2,000）直達已訂嘅 MYSTAYS 羽田酒店（1815705362）！",
+          desc: "訂位編號：59SIHQ｜座位：11E / 11F｜各包 2PC 寄艙。⚠️ 23:30 抵羽田 T2 後搭京急急行／普通（切勿搭快特！）5 分鐘至穴守稻荷站行 4 分鐘，或搭的士約 10 分鐘（約 ¥2,000）直達 MYSTAYS 羽田酒店（Ref: 1815705362，¥10,852 ≈ HK$525，⏳深夜入住等回覆）！",
           officialUrl: "https://www.airdo.jp/en/",
           officialLabel: "AIR DO 官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Haneda+Airport+Terminal+2"
@@ -908,7 +908,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "住宿",
           status: "confirmed",
           title: "✓ 已預訂 Check-in：成田里士滿酒店 (Richmond Hotel Narita)",
-          desc: "預訂編號：1815707215｜於京成上野站取回行李，搭「京成本線特急／Eveningliner（指定席）」約 60–65 分鐘直達「京成成田站」（⚠️ 切記 Skyliner 唔停京成成田！）。東口行 5 分鐘即到酒店（〒286-0033 千葉縣成田市花崎町 970，+81-476-24-6660）。⚠️ Check-in 時立即向前台預約聽朝 06:10 免費機場接駁巴（先到先得約 22 位，無得網上預訂）！",
+          desc: "Agoda Ref：1815707215｜細雙床禁煙 · ¥12,673 ≈ HK$613（1月16號扣款）｜由京成上野站搭「京成本線特急／Eveningliner」約 60–65 分鐘直達「京成成田站」（⚠️ Skyliner 唔停京成成田！）。東口行 5 分鐘即到酒店（+81-476-24-6660）。⚠️ Check-in 時立即向前台預約聽朝 06:10 免費機場接駁巴！",
           officialUrl: "https://richmondhotel.jp/narita/",
           officialLabel: "成田里士滿酒店官網",
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Richmond+Hotel+Narita"
@@ -946,7 +946,7 @@ window.DEFAULT_TRIP_DATA = {
           category: "航班",
           status: "confirmed",
           title: "國泰 CX509 東京成田直航返香港（預計 13:25 抵港）",
-          desc: "十天日本圓滿結束！返到香港開返【夾錢記帳】一鍵複製對帳明細，PayMe / FPS 輕鬆清數！",
+          desc: "Ref：5P3TZ4（座位未揀 · 2人共 52,000 Asia Miles + HK$3,022）。十天日本圓滿結束！返到香港開返【夾錢記帳】一鍵複製對帳明細，PayMe / FPS 輕鬆清數！",
           photoSpot: {
             spot: "CX509 右側靠窗 K 位（起飛後約 20–35 分鐘天晴可高空俯瞰冠雪富士山！）",
             filmSim: "REALA ACE",
@@ -965,10 +965,11 @@ window.DEFAULT_TRIP_DATA = {
   checklist: [
     { id: "ck-1", group: "證件與出發前必辦", text: "特區護照／BNO（確認有效期超過 6 個月）", done: false },
     { id: "ck-2", group: "證件與出發前必辦", text: "填妥 Visit Japan Web 入境及海關申報（截圖儲存 QR Code）", done: false },
-    { id: "ck-3", group: "證件與出發前必辦", text: "購買包含「業餘滑雪 Snowboarding」保障嘅旅遊保險（填落【報平安】專區）", done: false },
-    { id: "ck-4", group: "證件與出發前必辦", text: "預訂最後 1 晚住宿酒店（17–18/1 登別溫泉旅館）— 已訂妥 8/9 晚：淺草駒形 KOKO (1815659646)、札幌大通 KOKO (1815693845)、函館東急STAY燈之湯 (1815696864)、MYSTAYS羽田 (1815705362)、成田里士滿 (1815707215) 及兩程 AIR DO 內陸機 ✓", done: false },
-    { id: "ck-4b", group: "證件與出發前必辦", text: "💳 留意 2027年1月8日 KOKO 酒店淺草駒形自動扣款（1月10日前免費取消，預訂編號 1815659646）", done: false },
-    { id: "ck-5", group: "證件與出發前必辦", text: "於 Ekinet 預訂 JR 北海道指定席（札幌➔函館➔登別➔札幌 特急北斗號）；19/1 京成上野➔京成成田可現場買 Eveningliner／特急（Skyliner 唔停京成成田！）", done: false },
+    { id: "ck-3", group: "證件與出發前必辦", text: "旅遊保險：Oldfield 藍十字「智在遊」全年保障已填妥（TAN-26-NT020185(00)，2027/1/1 生效）— 記得確認 Lexie 保單及涵蓋滑雪條款", done: false },
+    { id: "ck-4", group: "證件與出發前必辦", text: "✓ 9/9 晚酒店全訂妥！待跟進：① MYSTAYS 羽田 (1815705362) 深夜入住回覆；② 國泰 CX450/CX509 (5P3TZ4) 揀位", done: false },
+    { id: "ck-4b", group: "證件與出發前必辦", text: "💳 Agoda 自動扣款日程：8/1 淺草 US$133.07｜10/1 札幌 ¥56,273＋登別 US$411.29｜15/1 羽田 ¥10,852｜16/1 成田 ¥12,673（到店付：函館 ¥16,000＋各地住宿／入湯稅）", done: false },
+    { id: "ck-5", group: "證件與出發前必辦", text: "✓ JR 北海道 5 日 Pass（14–18/1，¥44,000）及 3 程北斗指定席已劃妥（6/9/1 號）— 抵埗後憑 JR 官網「Your Reservations」領取實體車票", done: false },
+    { id: "ck-oyster", group: "證件與出發前必辦", text: "未 book：14/1 狸小路蠔小屋（入住札幌後請酒店前台幫忙打電話預約）", done: false },
     { id: "ck-6", group: "證件與出發前必辦", text: "日圓現金（手稻巴士／朝市小店備用）＋ 海外簽賬信用卡（12/1 澀谷 Omakase 全無現金！）＋ iPhone Apple Pay Suica", done: false },
 
     { id: "ck-xm5-1", group: "Fujifilm X-M5 攝影裝備 📷", text: "Fujifilm X-M5 機身＋鏡頭＋頸帶／手腕帶（東京 City Walk 街拍及雪地防滑手必備！）", done: false },
@@ -981,14 +982,14 @@ window.DEFAULT_TRIP_DATA = {
     { id: "ck-9", group: "1日 Snowboarding 滑雪裝備 🏂", text: "保暖護頸套 Neck Warmer / 面罩 ＋ 冷帽（防風雪刮面）", done: false },
     { id: "ck-10", group: "1日 Snowboarding 滑雪裝備 🏂", text: "防摔護臀墊（小烏龜／內穿防摔褲）＋ 護膝（新手單板護尾龍骨救星！）", done: false },
     { id: "ck-11", group: "1日 Snowboarding 滑雪裝備 🏂", text: "雪鏡 Goggles（自備或確認雪場租借）＋ 高倍數防曬及防曬潤唇膏（雪地紫外線反射極強）", done: false },
-    { id: "ck-12", group: "1日 Snowboarding 滑雪裝備 🏂", text: "於手稻滑雪場官網預先買早鳥雪票（平 ¥1,000）及填寫 Snowboard + 雪衣褲租借表", done: false },
+    { id: "ck-12", group: "1日 Snowboarding 滑雪裝備 🏂", text: "手稻滑雪票／裝備（未 book · 計畫 walk-up 現場購買及租借，記得提早出門口）", done: false },
 
     { id: "ck-13", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "防風防水羽絨／Gore-Tex 外套 ＋ 中層抓毛絨／羊毛衫（洋蔥式穿法應付室內強暖氣）", done: false },
     { id: "ck-14", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "防水防滑深坑紋雪靴 ＋ 簡易套鞋冰爪（函館八幡坂／小樽結冰斜路防滑必備！）", done: false },
-    { id: "ck-15", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "貼身暖包 ＋ 鞋墊暖包（上函館山夜景及等企鵝散步好有用）", done: false },
+    { id: "ck-15", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "貼身暖包 ＋ 鞋墊暖包（上函館山夜景及行熱帶植物園好有用）", done: false },
     { id: "ck-16", group: "1月北海道嚴冬穿搭 (-5°C 至 -12°C)", text: "高滋潤補濕面霜、Body Lotion、護手霜（日本冬天加暖氣極乾燥）", done: false },
 
-    { id: "ck-17", group: "電子產品與隨身藥品", text: "日本上網 eSIM / SIM 卡 ＋ 雙腳扁插叉電器", done: false },
+    { id: "ck-17", group: "電子產品與隨身藥品", text: "日本上網 eSIM（未買！）＋ 雙腳扁插叉電器", done: false },
     { id: "ck-18", group: "電子產品與隨身藥品", text: "外置充電器尿袋（⚠️ 必須手提上機；雪地低溫手機掉電快記得貼身放內袋保暖）", done: false },
     { id: "ck-19", group: "電子產品與隨身藥品", text: "個人平安藥（止痛退燒、傷風感冒、腸胃藥、鎮痛貼／肌肉舒緩膏滑雪後用）", done: false }
   ]

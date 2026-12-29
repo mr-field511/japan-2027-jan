@@ -350,15 +350,15 @@
   }
 
   function normalizeState(data, fallback) {
-    var isUpgradeToV16 = (!data.version || data.version < 16);
+    var isUpgradeToV17 = (!data.version || data.version < 17);
 
     var fbFlightMap = {};
     fallback.flights.forEach(function (ff) { fbFlightMap[ff.id] = ff; });
     var mergedFlights;
     if (!Array.isArray(data.flights) || !data.flights.length) {
       mergedFlights = fallback.flights;
-    } else if (isUpgradeToV16) {
-      // Upgrade domestic flights to confirmed AIR DO HD11 & HD44 while keeping any user PNR on CX flights & extra flights
+    } else if (isUpgradeToV17) {
+      // Upgrade all 4 flights to latest confirmed details (5P3TZ4 & 59SIHQ) while keeping any user-added custom flights
       mergedFlights = data.flights.map(function (f) {
         if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && fbFlightMap[f.id]) {
           return Object.assign(deepClone(fbFlightMap[f.id]), {
@@ -367,7 +367,7 @@
         }
         if ((f.id === 'fl-cx450' || f.id === 'fl-cx509') && fbFlightMap[f.id]) {
           return Object.assign(deepClone(fbFlightMap[f.id]), {
-            bookingRef: f.bookingRef || '',
+            bookingRef: f.bookingRef || fbFlightMap[f.id].bookingRef || '',
             status: f.status || 'confirmed'
           });
         }
@@ -378,18 +378,19 @@
     }
 
     var useNewHotels = !Array.isArray(data.hotels) || !data.hotels.length ||
-      (isUpgradeToV16 && data.hotels.every(function (h) { return !h.bookingRef; }));
+      (isUpgradeToV17 && data.hotels.every(function (h) { return !h.bookingRef; }));
 
     var fbHotelMap = {};
     fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
     var mergedHotels;
     if (useNewHotels) {
       mergedHotels = fallback.hotels;
-    } else if (isUpgradeToV16) {
+    } else if (isUpgradeToV17) {
       var confirmedRefs = {
         'ht-tokyo': '1815659646',
         'ht-sapporo': '1815693845',
         'ht-hakodate': '1815696864',
+        'ht-noboribetsu': '1815680912',
         'ht-tokyo-hnd': '1815705362',
         'ht-tokyo-nrt': '1815707215'
       };
@@ -402,10 +403,6 @@
           return;
         }
         if (confirmedRefs[h.id] && fbh && (!h.bookingRef || h.bookingRef === confirmedRefs[h.id])) {
-          mergedHotels.push(deepClone(fbh));
-          return;
-        }
-        if (h.id === 'ht-noboribetsu' && fbh && !h.bookingRef) {
           mergedHotels.push(deepClone(fbh));
           return;
         }
@@ -434,8 +431,8 @@
     var mergedDays;
     if (!Array.isArray(data.days) || !data.days.length) {
       mergedDays = fallback.days;
-    } else if (isUpgradeToV16) {
-      // Upgrade itinerary to v16 while preserving custom photos, custom itinerary items, and confirmed statuses
+    } else if (isUpgradeToV17) {
+      // Upgrade itinerary to v17 while preserving custom photos, custom itinerary items, and confirmed statuses
       mergedDays = fallback.days.map(function (fbDay) {
         var oldDay = data.days.find(function (od) { return od.dayNum === fbDay.dayNum; });
         var customPhotos = (oldDay && Array.isArray(oldDay.photos))
@@ -477,8 +474,9 @@
 
     var fbCkMap = {};
     fallback.checklist.forEach(function (fc) { fbCkMap[fc.id] = fc; });
+    var ckRefreshIds = { 'ck-3': true, 'ck-4': true, 'ck-4b': true, 'ck-5': true, 'ck-6': true, 'ck-12': true, 'ck-15': true, 'ck-17': true, 'ck-xm5-1': true };
     var mergedChecklist = Array.isArray(data.checklist) ? data.checklist.map(function (c) {
-      if (isUpgradeToV16 && (c.id === 'ck-4' || c.id === 'ck-4b' || c.id === 'ck-5' || c.id === 'ck-6' || c.id === 'ck-12' || c.id === 'ck-xm5-1') && fbCkMap[c.id]) {
+      if (isUpgradeToV17 && ckRefreshIds[c.id] && fbCkMap[c.id]) {
         return Object.assign({}, fbCkMap[c.id], { done: !!c.done });
       }
       return c;
@@ -493,14 +491,33 @@
       ? data.expenses.map(sanitizeExpense).filter(Boolean)
       : [];
 
+    var mergedMeta = Object.assign({}, fallback.meta, data.meta || {});
+    // Upgrade old default 5.2 rate to 4.84 when migrating to v17 (preserve any other user-chosen custom rate)
+    if (isUpgradeToV17 && data.meta && Number(data.meta.jpyRatePer100) === 5.2) {
+      mergedMeta.jpyRatePer100 = fallback.meta.jpyRatePer100;
+    }
+
+    var oldInsO = (data.insurance && data.insurance.Oldfield) || {};
+    var mergedInsOldfield = Object.assign({}, fallback.insurance.Oldfield, oldInsO);
+    if (isUpgradeToV17) {
+      ['provider', 'policyNumber', 'hotline24h'].forEach(function (k) {
+        if (!oldInsO[k] && fallback.insurance.Oldfield[k]) {
+          mergedInsOldfield[k] = fallback.insurance.Oldfield[k];
+        }
+      });
+      if ((!oldInsO.note || String(oldInsO.note).indexOf('投保提示：') === 0) && fallback.insurance.Oldfield.note) {
+        mergedInsOldfield.note = fallback.insurance.Oldfield.note;
+      }
+    }
+
     var merged = {
-      version: 16,
-      meta: Object.assign({}, fallback.meta, data.meta || {}),
+      version: 17,
+      meta: mergedMeta,
       budgetBreakdown: fallback.budgetBreakdown,
       flights: mergedFlights,
       hotels: mergedHotels,
       insurance: {
-        Oldfield: Object.assign({}, fallback.insurance.Oldfield, (data.insurance && data.insurance.Oldfield) || {}),
+        Oldfield: mergedInsOldfield,
         Lexie: Object.assign({}, fallback.insurance.Lexie, (data.insurance && data.insurance.Lexie) || {})
       },
       days: mergedDays,
@@ -509,7 +526,7 @@
       updatedAt: data.updatedAt || null
     };
     var rate = parseFloat(merged.meta.jpyRatePer100);
-    if (!isFinite(rate) || rate <= 0) merged.meta.jpyRatePer100 = 5.2;
+    if (!isFinite(rate) || rate <= 0) merged.meta.jpyRatePer100 = 4.84;
     var bMin = parseFloat(merged.meta.budgetMinPerPerson);
     var bMax = parseFloat(merged.meta.budgetMaxPerPerson);
     if (!isFinite(bMin) || bMin <= 0) merged.meta.budgetMinPerPerson = 15000;
@@ -1152,8 +1169,9 @@
       '    <input class="form-input tabular" id="modal-rate-input" type="number" step="0.01" min="1" max="15" required value="' + escHtml(cur) + '" />',
       '  </div>',
       '  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">',
+      '    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-rate-input\').value=\'4.84\'">4.84 算 (預設)</button>',
       '    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-rate-input\').value=\'5.00\'">5.0 算</button>',
-      '    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-rate-input\').value=\'5.20\'">5.2 算 (預設)</button>',
+      '    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-rate-input\').value=\'5.20\'">5.2 算</button>',
       '    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-rate-input\').value=\'5.35\'">5.35 算</button>',
       '    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-rate-input\').value=\'5.50\'">5.5 算</button>',
       '  </div>',
