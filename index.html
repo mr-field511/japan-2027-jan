@@ -20,7 +20,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=18" />
 </head>
 <body>
   <!-- ====================================================================
@@ -45,6 +45,7 @@
       </nav>
 
       <div class="header-actions">
+        <button class="rate-chip" id="header-cloud-btn" onclick="openCloudSyncModal()" title="Google Sheets 雲端同步設定">☁️ 雲端同步</button>
         <button class="rate-chip tabular" onclick="openRateModal()" title="點擊修改日圓匯率">
           <span>¥100 =</span>
           <strong id="header-rate-val">HK$4.84</strong>
@@ -224,7 +225,7 @@
         <div class="apple-card">
           <div class="card-header" style="margin-bottom:14px;">
             <div>
-              <div class="card-eyebrow">即時雙重儲存 <span id="exp-storage-pill" class="badge badge-confirmed badge-clickable" style="margin-left:6px; vertical-align:middle;" onclick="runStorageSelfTest()" title="點擊測試本機儲存是否正常">● 檢查中…</span></div>
+              <div class="card-eyebrow">即時雙重儲存 <span id="exp-storage-pill" class="badge badge-confirmed badge-clickable" style="margin-left:6px; vertical-align:middle;" onclick="runStorageSelfTest()" title="點擊測試本機儲存是否正常">● 檢查中…</span> <button type="button" class="badge badge-teal badge-clickable" id="exp-cloud-btn" style="margin-left:4px; vertical-align:middle; border:none;" onclick="openCloudSyncModal()" title="設定或立即 Google Sheets 雲端同步">☁️ 未連線</button></div>
               <h2 class="card-title" id="exp-form-title">新增一筆消費</h2>
             </div>
             <button class="btn btn-secondary btn-sm" id="exp-cancel-edit-btn" style="display:none;" onclick="resetExpenseForm()">取消修改</button>
@@ -527,6 +528,21 @@
 
           <div id="storage-health-box"></div>
 
+          <div style="background:var(--bg-subtle); border:1px solid var(--border-hairline); border-radius:14px; padding:13px 14px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong style="font-size:13.5px;">☁️ Google Sheets 雲端自動雙向同步</strong>
+              <span class="badge badge-recommended" id="cloud-sync-badge">未連線</span>
+            </div>
+            <div id="cloud-sync-status-box" style="font-size:12.5px; color:var(--text-secondary); line-height:1.5; margin-bottom:10px;">
+              用你自己嘅 Google Sheet 做免費私人雲端資料庫，Oldfield &amp; Lexie 兩部手機自動雙向同步記帳、保單、酒店同執喼進度！
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCloudSyncModal()">⚙️ 設定雲端同步</button>
+              <button type="button" class="btn btn-tinted btn-sm" onclick="cloudSyncNow(false)">☁️ 立即雙向同步</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyCloudPairingLink()">🔗 複製配對連結俾 Lexie</button>
+            </div>
+          </div>
+
           <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:14px;">
             <button class="btn btn-primary btn-sm" onclick="copySyncCode()">📲 複製 WhatsApp 同步碼</button>
             <button class="btn btn-tinted btn-sm" onclick="openImportSyncModal()">📥 貼上同步碼匯入</button>
@@ -624,7 +640,7 @@
   <!-- Toast Feedback -->
   <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=17"></script>
-  <script src="./app.js?v=17"></script>
+  <script src="./data.js?v=18"></script>
+  <script src="./app.js?v=18"></script>
 </body>
 </html>

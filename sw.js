@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ten-days-japan-2027-v18';
+const CACHE_NAME = 'ten-days-japan-2027-v19';
 const PHOTO_ASSETS = [
   './photos/sapporo-clock.jpg',
   './photos/sapporo-redbrick.jpg',
@@ -51,6 +51,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  // Never intercept cross-origin requests (e.g. Google Apps Script cloud sync API)
+  if (url.origin !== self.location.origin) return;
   const isPhotoOrIcon = url.pathname.includes('/photos/') || url.pathname.endsWith('.svg');
 
   if (isPhotoOrIcon) {

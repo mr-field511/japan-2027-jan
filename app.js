@@ -10,6 +10,7 @@
   var STORAGE_KEY = 'ten_days_japan_2027_oldfield_lexie_v1';
   var USER_VAULT_KEY = 'ten_days_japan_2027_user_vault_v1';
   var CORRUPT_BACKUP_KEY = 'ten_days_japan_2027_corrupt_backup_v1';
+  var CLOUD_CFG_KEY = 'ten_days_japan_2027_cloud_cfg_v1';
   var THEME_KEY = 'ten_days_japan_theme_v1';
   var IDB_NAME = 'TenDaysJapan2027DB';
   var IDB_VERSION = 1;
@@ -49,6 +50,15 @@
   var idbInstance = null;
   var insuranceSnapTimer = null;
   var currentSnapshotCount = 0;
+
+  var cloudRuntime = {
+    inFlight: false,
+    pushTimer: null,
+    lastPullAt: 0,
+    lastError: ''
+  };
+
+  var cloudCfg = loadCloudConfig();
 
   var CATEGORY_META = {
     '餐飲': { icon: '🍜', color: '#FF9500' },
@@ -192,6 +202,7 @@
         budgetMaxPerPerson: state.meta && state.meta.budgetMaxPerPerson
       },
       expenses: Array.isArray(state.expenses) ? state.expenses : [],
+      deletedExpenseIds: Array.isArray(state.deletedExpenseIds) ? state.deletedExpenseIds : [],
       insurance: state.insurance || {},
       checklistDone: checklistDone,
       customChecklist: customChecklist,
@@ -350,14 +361,14 @@
   }
 
   function normalizeState(data, fallback) {
-    var isUpgradeToV17 = (!data.version || data.version < 17);
+    var isUpgradeToV18 = (!data.version || data.version < 18);
 
     var fbFlightMap = {};
     fallback.flights.forEach(function (ff) { fbFlightMap[ff.id] = ff; });
     var mergedFlights;
     if (!Array.isArray(data.flights) || !data.flights.length) {
       mergedFlights = fallback.flights;
-    } else if (isUpgradeToV17) {
+    } else if (isUpgradeToV18) {
       // Upgrade all 4 flights to latest confirmed details (5P3TZ4 & 59SIHQ) while keeping any user-added custom flights
       mergedFlights = data.flights.map(function (f) {
         if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && fbFlightMap[f.id]) {
@@ -378,14 +389,14 @@
     }
 
     var useNewHotels = !Array.isArray(data.hotels) || !data.hotels.length ||
-      (isUpgradeToV17 && data.hotels.every(function (h) { return !h.bookingRef; }));
+      (isUpgradeToV18 && data.hotels.every(function (h) { return !h.bookingRef; }));
 
     var fbHotelMap = {};
     fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
     var mergedHotels;
     if (useNewHotels) {
       mergedHotels = fallback.hotels;
-    } else if (isUpgradeToV17) {
+    } else if (isUpgradeToV18) {
       var confirmedRefs = {
         'ht-tokyo': '1815659646',
         'ht-sapporo': '1815693845',
@@ -431,8 +442,8 @@
     var mergedDays;
     if (!Array.isArray(data.days) || !data.days.length) {
       mergedDays = fallback.days;
-    } else if (isUpgradeToV17) {
-      // Upgrade itinerary to v17 while preserving custom photos, custom itinerary items, and confirmed statuses
+    } else if (isUpgradeToV18) {
+      // Upgrade itinerary to v18 while preserving custom photos, custom itinerary items, and confirmed statuses
       mergedDays = fallback.days.map(function (fbDay) {
         var oldDay = data.days.find(function (od) { return od.dayNum === fbDay.dayNum; });
         var customPhotos = (oldDay && Array.isArray(oldDay.photos))
@@ -476,7 +487,7 @@
     fallback.checklist.forEach(function (fc) { fbCkMap[fc.id] = fc; });
     var ckRefreshIds = { 'ck-3': true, 'ck-4': true, 'ck-4b': true, 'ck-5': true, 'ck-6': true, 'ck-12': true, 'ck-15': true, 'ck-17': true, 'ck-xm5-1': true };
     var mergedChecklist = Array.isArray(data.checklist) ? data.checklist.map(function (c) {
-      if (isUpgradeToV17 && ckRefreshIds[c.id] && fbCkMap[c.id]) {
+      if (isUpgradeToV18 && ckRefreshIds[c.id] && fbCkMap[c.id]) {
         return Object.assign({}, fbCkMap[c.id], { done: !!c.done });
       }
       return c;
@@ -492,14 +503,14 @@
       : [];
 
     var mergedMeta = Object.assign({}, fallback.meta, data.meta || {});
-    // Upgrade old default 5.2 rate to 4.84 when migrating to v17 (preserve any other user-chosen custom rate)
-    if (isUpgradeToV17 && data.meta && Number(data.meta.jpyRatePer100) === 5.2) {
+    // Upgrade old default 5.2 rate to 4.84 when migrating to v18 (preserve any other user-chosen custom rate)
+    if (isUpgradeToV18 && data.meta && Number(data.meta.jpyRatePer100) === 5.2) {
       mergedMeta.jpyRatePer100 = fallback.meta.jpyRatePer100;
     }
 
     var oldInsO = (data.insurance && data.insurance.Oldfield) || {};
     var mergedInsOldfield = Object.assign({}, fallback.insurance.Oldfield, oldInsO);
-    if (isUpgradeToV17) {
+    if (isUpgradeToV18) {
       ['provider', 'policyNumber', 'hotline24h'].forEach(function (k) {
         if (!oldInsO[k] && fallback.insurance.Oldfield[k]) {
           mergedInsOldfield[k] = fallback.insurance.Oldfield[k];
@@ -511,7 +522,7 @@
     }
 
     var merged = {
-      version: 17,
+      version: 18,
       meta: mergedMeta,
       budgetBreakdown: fallback.budgetBreakdown,
       flights: mergedFlights,
@@ -522,6 +533,7 @@
       },
       days: mergedDays,
       expenses: sanitizedExpenses,
+      deletedExpenseIds: Array.isArray(data.deletedExpenseIds) ? data.deletedExpenseIds : [],
       checklist: mergedChecklist,
       updatedAt: data.updatedAt || null
     };
@@ -728,8 +740,24 @@
       idbPutState(appState, vault, reason || null);
     }
 
+    // Schedule debounced Google Sheets cloud sync on real user edits
+    var skipCloudReasons = {
+      'init': true,
+      'init-recover': true,
+      'cloud-pull': true,
+      'cloud-push': true,
+      'pagehide': true,
+      'expense-delete': true,
+      'expense-clear': true,
+      'reset-before': true
+    };
+    if (storageStatus.lastSaveOk && reason && !skipCloudReasons[reason]) {
+      scheduleCloudPush(reason);
+    }
+
     updateSavedIndicator();
     renderStorageDiagnostics();
+    renderCloudStatus();
     return storageStatus.lastSaveOk;
   }
 
@@ -1908,7 +1936,8 @@
       shareOldfield: shareOldfield,
       shareLexie: shareLexie,
       note: note,
-      createdAt: Date.now()
+      createdAt: Date.now(),
+      updatedAt: new Date().toISOString()
     };
 
     if (editId) {
@@ -1969,6 +1998,7 @@
     if (!exp) return;
     if (!window.confirm('確定刪除「' + exp.title + '」呢筆數？')) return;
     saveState(true, 'expense-delete');
+    recordDeletedExpenseIds([expId]);
     appState.expenses = appState.expenses.filter(function (x) { return x.id !== expId; });
     var savedOk = saveState(false, 'expense');
     renderAll();
@@ -2026,6 +2056,7 @@
     if (!appState.expenses.length) return;
     if (!window.confirm('確定清空目前所有記帳紀錄？')) return;
     saveState(true, 'expense-clear');
+    recordDeletedExpenseIds(appState.expenses.map(function (x) { return x.id; }));
     appState.expenses = [];
     var savedOk = saveState(false, 'expense');
     renderAll();
@@ -3246,6 +3277,459 @@
   })();
 
   /* ------------------------------------------------------------------------
+     Google Sheets 2-Way Cloud Sync Engine (Apps Script Web App)
+     ------------------------------------------------------------------------ */
+  var APPS_SCRIPT_TEMPLATE = "/**\n * 十天日本 為你準備 — Google Sheets 雙向雲端同步 Apps Script\n *\n * 使用步驟（只需做一次，約 60 秒）：\n * 1. 喺你嘅 Google Sheet 上方選單按「擴充功能 (Extensions)」➔「Apps Script」\n * 2. 刪除原有程式碼，貼上以下全部內容並按 Ctrl+S / Cmd+S 儲存\n * 3. 可按需要修改下方 SYNC_PASSCODE（預設 tdj2027，改完之後喺網站輸入同一個暗號即可）\n * 4. 右上角按「部署 (Deploy)」➔「新增部署 (New deployment)」：\n *    - 類型揀「網頁應用程式 (Web app)」\n *    - 執行身分 (Execute as)：「我 (Me)」\n *    - 誰可以存取 (Who has access)：「所有人 (Anyone)」\n *    - 按「部署」並授權，複製出嚟條 https://script.google.com/macros/s/.../exec 網址\n * 5. 貼返入網站右上角「☁️ 雲端同步」設定即完成！之後可一鍵複製配對連結俾 Lexie。\n *\n * ⚠️ 安全提示：呢份程式碼運行喺你自己嘅 Google 帳戶，唔需要將張 Google Sheet 設為公開！\n */\n\nvar SYNC_PASSCODE = 'tdj2027'; // 👈 可自行改做你鍾意嘅同步暗號\n\nvar LEDGER_SHEET_NAME = '夾錢明細';\nvar STATE_SHEET_NAME = '系統同步狀態';\nvar CHUNK_SIZE = 45000; // 低於 Google Sheets 單格 50,000 字元上限\n\nfunction doGet(e) {\n  try {\n    var params = (e && e.parameter) || {};\n    if (!checkToken_(params.token)) {\n      return jsonOut_({ ok: false, error: '同步暗號不正確 (unauthorized)' });\n    }\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var info = readCloudState_(ss);\n    return jsonOut_({\n      ok: true,\n      revision: info.revision,\n      updatedAt: info.updatedAt,\n      expenseCount: info.expenseCount,\n      state: info.state\n    });\n  } catch (err) {\n    return jsonOut_({ ok: false, error: String(err && err.message ? err.message : err) });\n  }\n}\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  var locked = false;\n  try {\n    locked = lock.tryLock(15000);\n    if (!locked) {\n      return jsonOut_({ ok: false, error: '系統繁忙（另一部裝置同步中），請幾秒後再試' });\n    }\n\n    var rawBody = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';\n    var payload = JSON.parse(rawBody);\n    if (!checkToken_(payload.token)) {\n      return jsonOut_({ ok: false, error: '同步暗號不正確 (unauthorized)' });\n    }\n\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    if (payload.action === 'pull') {\n      var pullInfo = readCloudState_(ss);\n      return jsonOut_({\n        ok: true,\n        revision: pullInfo.revision,\n        updatedAt: pullInfo.updatedAt,\n        expenseCount: pullInfo.expenseCount,\n        state: pullInfo.state\n      });\n    }\n\n    if (payload.action === 'push' && payload.state && typeof payload.state === 'object') {\n      var existing = readCloudState_(ss);\n      var nextState = (payload.merge !== false && existing.state)\n        ? mergeStates_(existing.state, payload.state)\n        : sanitizeCloudState_(payload.state);\n\n      var nowIso = new Date().toISOString();\n      nextState.updatedAt = nextState.updatedAt && nextState.updatedAt > nowIso ? nextState.updatedAt : nowIso;\n      var nextRev = (existing.revision || 0) + 1;\n\n      writeCloudState_(ss, nextState, nextRev);\n      writeLedgerSheet_(ss, nextState);\n\n      return jsonOut_({\n        ok: true,\n        revision: nextRev,\n        updatedAt: nextState.updatedAt,\n        expenseCount: Array.isArray(nextState.expenses) ? nextState.expenses.length : 0,\n        state: nextState\n      });\n    }\n\n    return jsonOut_({ ok: false, error: '無效請求動作 (invalid action)' });\n  } catch (err) {\n    return jsonOut_({ ok: false, error: String(err && err.message ? err.message : err) });\n  } finally {\n    if (locked) {\n      try { lock.releaseLock(); } catch (ignore) {}\n    }\n  }\n}\n\nfunction checkToken_(token) {\n  if (!SYNC_PASSCODE) return true;\n  return String(token || '') === String(SYNC_PASSCODE);\n}\n\nfunction jsonOut_(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction getOrCreateSheet_(ss, name) {\n  var sheet = ss.getSheetByName(name);\n  if (!sheet) {\n    sheet = ss.insertSheet(name);\n  }\n  return sheet;\n}\n\nfunction readCloudState_(ss) {\n  var sheet = getOrCreateSheet_(ss, STATE_SHEET_NAME);\n  var lastRow = sheet.getLastRow();\n  if (lastRow < 1) {\n    return { revision: 0, updatedAt: '', expenseCount: 0, state: null };\n  }\n  var values = sheet.getRange(1, 1, lastRow, 2).getValues();\n  var map = {};\n  for (var i = 0; i < values.length; i++) {\n    var k = String(values[i][0] || '').trim();\n    if (k) map[k] = values[i][1];\n  }\n  var rev = parseInt(map.revision, 10) || 0;\n  var updatedAt = String(map.updatedAt || '');\n  var expenseCount = parseInt(map.expenseCount, 10) || 0;\n  var chunkCount = parseInt(map.chunkCount, 10) || 0;\n\n  if (chunkCount <= 0) {\n    return { revision: rev, updatedAt: updatedAt, expenseCount: expenseCount, state: null };\n  }\n  var parts = [];\n  for (var c = 0; c < chunkCount; c++) {\n    parts.push(String(map['chunk_' + c] || ''));\n  }\n  var jsonStr = parts.join('');\n  if (!jsonStr) {\n    return { revision: rev, updatedAt: updatedAt, expenseCount: expenseCount, state: null };\n  }\n  try {\n    var state = JSON.parse(jsonStr);\n    return {\n      revision: rev,\n      updatedAt: updatedAt || state.updatedAt || '',\n      expenseCount: Array.isArray(state.expenses) ? state.expenses.length : expenseCount,\n      state: state\n    };\n  } catch (e) {\n    return { revision: rev, updatedAt: updatedAt, expenseCount: 0, state: null };\n  }\n}\n\nfunction writeCloudState_(ss, state, revision) {\n  var sheet = getOrCreateSheet_(ss, STATE_SHEET_NAME);\n  var clean = sanitizeCloudState_(state);\n  var jsonStr = JSON.stringify(clean);\n  var chunks = [];\n  for (var i = 0; i < jsonStr.length; i += CHUNK_SIZE) {\n    chunks.push(jsonStr.slice(i, i + CHUNK_SIZE));\n  }\n  var rows = [\n    ['updatedAt', clean.updatedAt || new Date().toISOString()],\n    ['revision', revision],\n    ['expenseCount', Array.isArray(clean.expenses) ? clean.expenses.length : 0],\n    ['chunkCount', chunks.length]\n  ];\n  for (var c = 0; c < chunks.length; c++) {\n    rows.push(['chunk_' + c, chunks[c]]);\n  }\n  sheet.clearContents();\n  sheet.getRange(1, 1, rows.length, 2).setValues(rows);\n}\n\nfunction writeLedgerSheet_(ss, state) {\n  var sheet = getOrCreateSheet_(ss, LEDGER_SHEET_NAME);\n  var headers = ['ID', '日期', '消費項目', '分類', '幣種', '原幣金額', '付款人', '分帳模式', 'Oldfield份額', 'Lexie份額', '備註', '更新時間'];\n  var expenses = Array.isArray(state.expenses) ? state.expenses : [];\n  var rows = [headers];\n  for (var i = 0; i < expenses.length; i++) {\n    var e = expenses[i] || {};\n    var modeTxt = e.splitMode === 'equal' ? '50/50平分'\n      : (e.splitMode === 'advance' ? '100%代墊'\n      : (e.splitMode === 'personal' ? '個人消費' : '自訂金額'));\n    rows.push([\n      e.id || '',\n      e.date || '',\n      e.title || '',\n      e.category || '',\n      e.currency || 'JPY',\n      Number(e.amount) || 0,\n      e.payer || '',\n      modeTxt,\n      Number(e.shareOldfield) || 0,\n      Number(e.shareLexie) || 0,\n      e.note || '',\n      e.updatedAt || (e.createdAt ? new Date(e.createdAt).toISOString() : '')\n    ]);\n  }\n  sheet.clearContents();\n  sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);\n}\n\nfunction sanitizeCloudState_(state) {\n  var copy = JSON.parse(JSON.stringify(state || {}));\n  // 過濾大型 base64 相片（保留喺各裝置本機 IndexedDB，避免超出儲存格容量）\n  if (Array.isArray(copy.days)) {\n    copy.days.forEach(function (d) {\n      if (Array.isArray(d.photos)) {\n        d.photos = d.photos.filter(function (p) {\n          return !(p && p.isCustom && typeof p.src === 'string' && p.src.indexOf('data:image/') === 0);\n        });\n      }\n    });\n  }\n  return copy;\n}\n\nfunction mergeStates_(cloud, incoming) {\n  var cClean = sanitizeCloudState_(cloud);\n  var iClean = sanitizeCloudState_(incoming);\n  var cTime = String(cClean.updatedAt || '');\n  var iTime = String(iClean.updatedAt || '');\n  var base = (iTime >= cTime) ? JSON.parse(JSON.stringify(iClean)) : JSON.parse(JSON.stringify(cClean));\n  var other = (iTime >= cTime) ? cClean : iClean;\n\n  // 1. Merge deletedExpenseIds tombstones (keep newest deletedAt per ID, prune >90 days)\n  var cutoff = Date.now() - (90 * 86400000);\n  var tombMap = {};\n  function addTombs(arr) {\n    if (!Array.isArray(arr)) return;\n    arr.forEach(function (t) {\n      if (!t || !t.id) return;\n      var ts = Number(t.deletedAt) || 0;\n      if (ts && ts < cutoff) return;\n      if (!tombMap[t.id] || ts > tombMap[t.id]) {\n        tombMap[t.id] = ts;\n      }\n    });\n  }\n  addTombs(cClean.deletedExpenseIds);\n  addTombs(iClean.deletedExpenseIds);\n\n  // 2. Smart merge expenses by ID (preserves concurrent offline entries from both devices!)\n  var expMap = {};\n  function addExpenses(arr) {\n    if (!Array.isArray(arr)) return;\n    arr.forEach(function (e) {\n      if (!e || !e.id) return;\n      var eTs = Number(e.createdAt) || Date.parse(e.updatedAt || '') || 0;\n      var dTs = tombMap[e.id] || 0;\n      if (dTs && eTs <= dTs) return; // Respect deletion tombstone\n      var existing = expMap[e.id];\n      if (!existing) {\n        expMap[e.id] = e;\n      } else {\n        var exTs = Number(existing.createdAt) || Date.parse(existing.updatedAt || '') || 0;\n        if (eTs >= exTs) expMap[e.id] = e;\n      }\n    });\n  }\n  addExpenses(cClean.expenses);\n  addExpenses(iClean.expenses);\n\n  var mergedExpenses = Object.keys(expMap).map(function (k) { return expMap[k]; });\n  mergedExpenses.sort(function (a, b) {\n    return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);\n  });\n\n  base.expenses = mergedExpenses;\n  base.deletedExpenseIds = Object.keys(tombMap).map(function (id) {\n    return { id: id, deletedAt: tombMap[id] };\n  });\n\n  // 3. Preserve non-empty insurance fields from either side\n  base.insurance = base.insurance || {};\n  ['Oldfield', 'Lexie'].forEach(function (p) {\n    var bIns = (base.insurance && base.insurance[p]) || {};\n    var oIns = (other.insurance && other.insurance[p]) || {};\n    ['insuredName', 'provider', 'policyNumber', 'hotline24h', 'emergencyContactName', 'emergencyContactPhone', 'note'].forEach(function (k) {\n      if ((!bIns[k] || bIns[k] === '') && oIns[k]) bIns[k] = oIns[k];\n    });\n    base.insurance[p] = bIns;\n  });\n\n  return base;\n}\n";
+
+  function loadCloudConfig() {
+    var def = {
+      enabled: false,
+      webAppUrl: '',
+      token: 'tdj2027',
+      autoSync: true,
+      lastSyncedAt: '',
+      lastRevision: 0,
+      pendingPush: false
+    };
+    try {
+      var raw = localStorage.getItem(CLOUD_CFG_KEY);
+      if (!raw) return def;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return def;
+      return Object.assign({}, def, parsed);
+    } catch (e) {
+      return def;
+    }
+  }
+
+  function saveCloudConfig() {
+    try {
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+    } catch (e) {}
+  }
+
+  function recordDeletedExpenseIds(ids) {
+    if (!Array.isArray(ids) || !ids.length) return;
+    if (!Array.isArray(appState.deletedExpenseIds)) appState.deletedExpenseIds = [];
+    var now = Date.now();
+    var cutoff = now - (90 * 86400000);
+    var map = {};
+    appState.deletedExpenseIds.forEach(function (t) {
+      if (t && t.id && (!t.deletedAt || t.deletedAt >= cutoff)) map[t.id] = Number(t.deletedAt) || now;
+    });
+    ids.forEach(function (id) { if (id) map[id] = now; });
+    appState.deletedExpenseIds = Object.keys(map).map(function (id) {
+      return { id: id, deletedAt: map[id] };
+    });
+  }
+
+  function mergeCloudAndLocalState(localState, cloudState) {
+    var fallback = deepClone(window.DEFAULT_TRIP_DATA);
+    var normLocal = normalizeState(deepClone(localState || {}), fallback);
+    var normCloud = normalizeState(deepClone(cloudState || {}), fallback);
+
+    // 1. Keep local custom base64 photos safe before picking newer base
+    var localCustomPhotos = {};
+    (normLocal.days || []).forEach(function (d) {
+      var customs = (d.photos || []).filter(function (p) { return p && p.isCustom; });
+      if (customs.length) localCustomPhotos[d.dayNum] = customs;
+    });
+
+    var lTime = String(normLocal.updatedAt || '');
+    var cTime = String(normCloud.updatedAt || '');
+    var base = (cTime > lTime) ? deepClone(normCloud) : deepClone(normLocal);
+    var other = (cTime > lTime) ? normLocal : normCloud;
+
+    // 2. Union deletion tombstones (keep newest deletedAt per ID)
+    var cutoff = Date.now() - (90 * 86400000);
+    var tombMap = {};
+    function addTombs(arr) {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (t) {
+        if (!t || !t.id) return;
+        var ts = Number(t.deletedAt) || 0;
+        if (ts && ts < cutoff) return;
+        if (!tombMap[t.id] || ts > tombMap[t.id]) tombMap[t.id] = ts;
+      });
+    }
+    addTombs(normLocal.deletedExpenseIds);
+    addTombs(normCloud.deletedExpenseIds);
+
+    // 3. Smart expense merge by ID (preserves concurrent offline edits from both Oldfield & Lexie)
+    var expMap = {};
+    function addExps(arr) {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (e) {
+        if (!e || !e.id) return;
+        var eTs = Number(e.createdAt) || Date.parse(e.updatedAt || '') || 0;
+        var dTs = tombMap[e.id] || 0;
+        if (dTs && eTs <= dTs) return;
+        var ex = expMap[e.id];
+        if (!ex) {
+          expMap[e.id] = e;
+        } else {
+          var exTs = Number(ex.createdAt) || Date.parse(ex.updatedAt || '') || 0;
+          if (eTs >= exTs) expMap[e.id] = e;
+        }
+      });
+    }
+    addExps(normCloud.expenses);
+    addExps(normLocal.expenses);
+
+    var mergedExps = Object.keys(expMap).map(function (k) { return expMap[k]; });
+    mergedExps.sort(function (a, b) {
+      return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+    });
+    base.expenses = mergedExps;
+    base.deletedExpenseIds = Object.keys(tombMap).map(function (id) {
+      return { id: id, deletedAt: tombMap[id] };
+    });
+
+    // 4. Preserve non-empty insurance fields from either device
+    base.insurance = base.insurance || {};
+    ['Oldfield', 'Lexie'].forEach(function (p) {
+      var bIns = base.insurance[p] || {};
+      var oIns = (other.insurance && other.insurance[p]) || {};
+      ['insuredName', 'provider', 'policyNumber', 'hotline24h', 'emergencyContactName', 'emergencyContactPhone', 'note'].forEach(function (k) {
+        if ((!bIns[k] || bIns[k] === '') && oIns[k]) bIns[k] = oIns[k];
+      });
+      base.insurance[p] = bIns;
+    });
+
+    // 5. Re-attach local custom base64 photos so cloud pulls never erase them
+    (base.days || []).forEach(function (d) {
+      var customs = localCustomPhotos[d.dayNum];
+      if (!customs || !customs.length) return;
+      if (!Array.isArray(d.photos)) d.photos = [];
+      var existing = {};
+      d.photos.forEach(function (p) { existing[p.id] = true; });
+      customs.forEach(function (cp) {
+        if (!existing[cp.id]) d.photos.push(cp);
+      });
+    });
+
+    return base;
+  }
+
+  function renderCloudStatus() {
+    var hdrBtn = document.getElementById('header-cloud-btn');
+    var expBtn = document.getElementById('exp-cloud-btn');
+    var badge = document.getElementById('cloud-sync-badge');
+    var box = document.getElementById('cloud-sync-status-box');
+
+    var isOn = !!(cloudCfg.enabled && cloudCfg.webAppUrl);
+    var syncTimeStr = '';
+    if (cloudCfg.lastSyncedAt) {
+      var dt = new Date(cloudCfg.lastSyncedAt);
+      syncTimeStr = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+    }
+
+    if (hdrBtn) {
+      hdrBtn.textContent = !isOn ? '☁️ 雲端同步'
+        : (cloudRuntime.inFlight ? '🔄 同步中…'
+        : (cloudRuntime.lastError ? '⚠️ 雲端待重試'
+        : (cloudCfg.pendingPush ? '☁️ 待上傳' : '☁️ 已同步' + (syncTimeStr ? ' ' + syncTimeStr : ''))));
+    }
+    if (expBtn) {
+      expBtn.textContent = !isOn ? '☁️ 未連線'
+        : (cloudRuntime.inFlight ? '🔄 同步中'
+        : (cloudRuntime.lastError ? '⚠️ 同步待試'
+        : (cloudCfg.pendingPush ? '☁️ 待上傳' : '☁️ 已同步 ' + (syncTimeStr || ''))));
+    }
+    if (badge) {
+      badge.className = isOn
+        ? (cloudRuntime.lastError ? 'badge badge-recommended' : 'badge badge-confirmed')
+        : 'badge badge-recommended';
+      badge.textContent = !isOn ? '未連線'
+        : (cloudRuntime.inFlight ? '同步中…'
+        : (cloudRuntime.lastError ? '連線待重試' : '已連線 · Rev ' + (cloudCfg.lastRevision || 0)));
+    }
+    if (box) {
+      if (!isOn) {
+        box.innerHTML = '用你自己嘅 Google Sheet 做免費私人雲端資料庫，Oldfield &amp; Lexie 兩部手機自動雙向同步記帳、保單、酒店同執喼進度！';
+      } else {
+        var line1 = '<strong>狀態：</strong>' + (cloudRuntime.lastError
+          ? '<span style="color:var(--accent-red);">' + escHtml(cloudRuntime.lastError) + '</span>'
+          : '<span style="color:var(--accent-green);">已連線至你嘅 Google Sheet' + (syncTimeStr ? '（最後同步 ' + escHtml(syncTimeStr) + '）' : '') + '</span>');
+        var line2 = '自動同步：<strong>' + (cloudCfg.autoSync ? '開啟' : '手動') + '</strong> · 雲端版本：Rev ' + (cloudCfg.lastRevision || 0) + (cloudCfg.pendingPush ? ' · <strong>有本機更新待上傳</strong>' : '');
+        box.innerHTML = line1 + '<br/>' + line2;
+      }
+    }
+  }
+
+  function scheduleCloudPush(reason) {
+    if (!cloudCfg.enabled || !cloudCfg.autoSync || !cloudCfg.webAppUrl) return;
+    cloudCfg.pendingPush = true;
+    saveCloudConfig();
+    renderCloudStatus();
+    clearTimeout(cloudRuntime.pushTimer);
+    cloudRuntime.pushTimer = setTimeout(function () {
+      cloudPush(reason, true);
+    }, 1800);
+  }
+
+  function cloudPull(silent, doneCb) {
+    if (!cloudCfg.enabled || !cloudCfg.webAppUrl) {
+      if (doneCb) doneCb(false);
+      return;
+    }
+    if (typeof fetch !== 'function') {
+      if (doneCb) doneCb(false);
+      return;
+    }
+    if (cloudRuntime.inFlight) {
+      if (doneCb) doneCb(false);
+      return;
+    }
+    cloudRuntime.inFlight = true;
+    cloudRuntime.lastError = '';
+    renderCloudStatus();
+
+    var sep = cloudCfg.webAppUrl.indexOf('?') === -1 ? '?' : '&';
+    var url = cloudCfg.webAppUrl + sep + 'token=' + encodeURIComponent(cloudCfg.token || '') + '&t=' + Date.now();
+
+    fetch(url, { method: 'GET', cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        cloudRuntime.inFlight = false;
+        cloudRuntime.lastPullAt = Date.now();
+        if (!json || !json.ok) {
+          cloudRuntime.lastError = (json && json.error) || '讀取雲端失敗';
+          renderCloudStatus();
+          if (!silent) showToast('⚠️ 雲端同步失敗：' + cloudRuntime.lastError);
+          if (doneCb) doneCb(false, cloudRuntime.lastError);
+          return;
+        }
+        cloudCfg.lastSyncedAt = new Date().toISOString();
+        cloudCfg.lastRevision = json.revision || cloudCfg.lastRevision || 0;
+        if (json.state && typeof json.state === 'object') {
+          appState = mergeCloudAndLocalState(appState, json.state);
+          storageStatus.loadedFromCorruptFallback = false;
+          saveState(true, 'cloud-pull');
+          renderAll();
+        } else if (Array.isArray(appState.expenses) && appState.expenses.length > 0) {
+          // Cloud is brand-new/empty while local has data -> push local up!
+          saveCloudConfig();
+          renderCloudStatus();
+          cloudPush('initial-seed', silent, doneCb);
+          return;
+        }
+        saveCloudConfig();
+        renderCloudStatus();
+        if (!silent) showToast('☁️ 已同步 Google Sheets 最新資料（記帳 ' + appState.expenses.length + ' 筆）');
+        if (doneCb) doneCb(true);
+      })
+      .catch(function (err) {
+        cloudRuntime.inFlight = false;
+        cloudRuntime.lastError = '暫時連唔到 Google Sheets（離線或網址未部署）';
+        renderCloudStatus();
+        if (!silent) showToast('⚠️ ' + cloudRuntime.lastError);
+        if (doneCb) doneCb(false, err && err.message);
+      });
+  }
+
+  function cloudPush(reason, silent, doneCb) {
+    if (!cloudCfg.enabled || !cloudCfg.webAppUrl) {
+      if (doneCb) doneCb(false);
+      return;
+    }
+    if (typeof fetch !== 'function') {
+      if (doneCb) doneCb(false);
+      return;
+    }
+    if (cloudRuntime.inFlight) {
+      cloudCfg.pendingPush = true;
+      saveCloudConfig();
+      if (doneCb) doneCb(false);
+      return;
+    }
+    cloudRuntime.inFlight = true;
+    cloudRuntime.lastError = '';
+    renderCloudStatus();
+
+    var payload = {
+      token: cloudCfg.token || '',
+      action: 'push',
+      merge: true,
+      reason: reason || 'manual',
+      state: stripCustomPhotosForLS(appState)
+    };
+
+    // IMPORTANT: Use text/plain to avoid CORS preflight OPTIONS failure with Google Apps Script
+    fetch(cloudCfg.webAppUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        cloudRuntime.inFlight = false;
+        if (!json || !json.ok) {
+          cloudCfg.pendingPush = true;
+          cloudRuntime.lastError = (json && json.error) || '上傳雲端失敗';
+          saveCloudConfig();
+          renderCloudStatus();
+          if (!silent) showToast('⚠️ 上傳失敗：' + cloudRuntime.lastError);
+          if (doneCb) doneCb(false, cloudRuntime.lastError);
+          return;
+        }
+        cloudCfg.pendingPush = false;
+        cloudCfg.lastSyncedAt = new Date().toISOString();
+        cloudCfg.lastRevision = json.revision || (cloudCfg.lastRevision || 0) + 1;
+        cloudRuntime.lastPullAt = Date.now();
+        if (json.state && typeof json.state === 'object') {
+          appState = mergeCloudAndLocalState(appState, json.state);
+          storageStatus.loadedFromCorruptFallback = false;
+          saveState(true, 'cloud-push');
+          renderAll();
+        }
+        saveCloudConfig();
+        renderCloudStatus();
+        if (!silent) showToast('✅ 已雙向同步到 Google Sheets（Rev ' + cloudCfg.lastRevision + '）！');
+        if (doneCb) doneCb(true);
+      })
+      .catch(function (err) {
+        cloudRuntime.inFlight = false;
+        cloudCfg.pendingPush = true;
+        cloudRuntime.lastError = '暫時離線，已排入佇列稍後自動補上傳';
+        saveCloudConfig();
+        renderCloudStatus();
+        if (!silent) showToast('⚠️ ' + cloudRuntime.lastError);
+        if (doneCb) doneCb(false, err && err.message);
+      });
+  }
+
+  window.cloudSyncNow = function (silent) {
+    if (!cloudCfg.enabled || !cloudCfg.webAppUrl) {
+      openCloudSyncModal();
+      return;
+    }
+    cloudPush('manual', silent);
+  };
+
+  function importCloudPairingFromHash() {
+    try {
+      if (typeof location === 'undefined' || !location.hash) return false;
+      var m = String(location.hash).match(/#cloud=([A-Za-z0-9+/=_-]+)/);
+      if (!m) return false;
+      var b64 = decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/');
+      var parsed = JSON.parse(decodeUTF8Base64(b64));
+      if (!parsed || !parsed.u || !/^https:\/\/script\.google\.com\//i.test(parsed.u)) return false;
+      cloudCfg.enabled = true;
+      cloudCfg.webAppUrl = String(parsed.u).trim();
+      cloudCfg.token = String(parsed.t || '').trim();
+      cloudCfg.autoSync = true;
+      cloudCfg.pendingPush = false;
+      saveCloudConfig();
+      if (typeof history !== 'undefined' && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  window.copyCloudPairingLink = function () {
+    if (!cloudCfg.enabled || !cloudCfg.webAppUrl) {
+      showToast('⚠️ 請先喺「設定雲端同步」貼上 Apps Script 網址並連線');
+      openCloudSyncModal();
+      return;
+    }
+    try {
+      var packed = encodeUTF8Base64(JSON.stringify({ u: cloudCfg.webAppUrl, t: cloudCfg.token || '' }));
+      var base = (typeof location !== 'undefined' && location.protocol !== 'file:')
+        ? (location.origin + location.pathname)
+        : 'https://mr-field511.github.io/japan-2027-jan/';
+      var link = base + '#cloud=' + packed;
+      copyToClipboard(link, '🔗 配對連結已複製！WhatsApp 傳俾 Lexie 一撳即自動連線同步！');
+    } catch (e) {
+      showToast('⚠️ 產生配對連結失敗');
+    }
+  };
+
+  window.copyAppsScriptCode = function () {
+    copyToClipboard(APPS_SCRIPT_TEMPLATE, '📋 已複製 Google Apps Script 程式碼！貼落你嘅 Google Sheet Apps Script 即可');
+  };
+
+  window.openCloudSyncModal = function () {
+    var statusTxt = (cloudCfg.enabled && cloudCfg.webAppUrl)
+      ? ('✅ 目前已連線（Rev ' + (cloudCfg.lastRevision || 0) + '）')
+      : '未連線 — 跟住下面 4 步只需約 60 秒即可完成免費私人雲端同步！';
+
+    openModal('☁️ Google Sheets 雲端雙向同步設定', [
+      '<p style="font-size:13px; color:var(--text-secondary); margin-top:0; line-height:1.55;">',
+      '  <strong>狀態：</strong>' + escHtml(statusTxt) + '<br/>',
+      '  所有資料直接存喺<strong>你自己嘅 Google Sheet</strong>（唔經任何第三方伺服器，GitHub 公開 repo 亦唔會存你條網址）。Oldfield &amp; Lexie 兩部手機自動合併記帳、唔會互相覆蓋！',
+      '</p>',
+      '<form onsubmit="saveCloudSyncForm(event)">',
+      '  <div class="form-group">',
+      '    <label class="form-label" for="m-cloud-url">Google Apps Script 網頁應用程式網址</label>',
+      '    <input class="form-input" id="m-cloud-url" type="url" required placeholder="https://script.google.com/macros/s/.../exec" value="' + escHtml(cloudCfg.webAppUrl || '') + '" />',
+      '  </div>',
+      '  <div class="form-row-2">',
+      '    <div class="form-group">',
+      '      <label class="form-label" for="m-cloud-token">同步暗號 (Passcode)</label>',
+      '      <input class="form-input" id="m-cloud-token" type="text" value="' + escHtml(cloudCfg.token || 'tdj2027') + '" placeholder="預設 tdj2027" />',
+      '    </div>',
+      '    <div class="form-group" style="display:flex; align-items:flex-end; padding-bottom:8px;">',
+      '      <label class="check-pill" style="width:100%; justify-content:center;"><input type="checkbox" id="m-cloud-auto" ' + (cloudCfg.autoSync !== false ? 'checked' : '') + ' /> 自動背景雙向同步</label>',
+      '    </div>',
+      '  </div>',
+      '  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">',
+      '    <button type="submit" class="btn btn-primary" style="flex:1;">🧪 測試並連線同步</button>',
+      '    <button type="button" class="btn btn-secondary" onclick="copyCloudPairingLink()">🔗 複製配對連結俾 Lexie</button>',
+      (cloudCfg.enabled ? '    <button type="button" class="btn btn-danger btn-sm" onclick="disconnectCloudSync()">中斷連線</button>' : ''),
+      '  </div>',
+      '</form>',
+      '<div style="background:var(--bg-subtle); border:1px solid var(--border-hairline); border-radius:14px; padding:12px 14px; font-size:12.5px; line-height:1.65;">',
+      '  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">',
+      '    <strong>📖 首次設定（只需 60 秒）</strong>',
+      '    <button type="button" class="btn btn-tinted btn-sm" onclick="copyAppsScriptCode()">📋 複製 Apps Script 程式碼</button>',
+      '  </div>',
+      '  1. 打開你嘅 Google Sheet ➔ 上方「擴充功能」➔「Apps Script」<br/>',
+      '  2. 清空原有內容，貼上啱啱複製嘅程式碼並按儲存（可自訂 <code>SYNC_PASSCODE</code>）<br/>',
+      '  3. 右上角「部署」➔「新增部署」➔ 類型揀「<strong>網頁應用程式</strong>」➔ 執行身分「<strong>我</strong>」➔ 存取權限「<strong>所有人</strong>」➔ 授權<br/>',
+      '  4. 複製條 <code>https://script.google.com/macros/s/.../exec</code> 網址貼入上面撳「測試並連線同步」，搞掂再撳「複製配對連結俾 Lexie」！',
+      '</div>'
+    ].join('\n'));
+  };
+
+  window.saveCloudSyncForm = function (e) {
+    e.preventDefault();
+    var url = document.getElementById('m-cloud-url').value.trim();
+    var token = document.getElementById('m-cloud-token').value.trim();
+    var auto = !!document.getElementById('m-cloud-auto').checked;
+    if (!/^https:\/\/script\.google\.com\//i.test(url)) {
+      showToast('⚠️ 請貼上有效嘅 https://script.google.com/.../exec 網址');
+      return;
+    }
+    cloudCfg.enabled = true;
+    cloudCfg.webAppUrl = url;
+    cloudCfg.token = token;
+    cloudCfg.autoSync = auto;
+    cloudCfg.pendingPush = false;
+    saveCloudConfig();
+    renderCloudStatus();
+    showToast('🔄 正在測試連線並雙向同步…');
+    cloudPush('connect-sync', false, function (ok) {
+      if (ok) closeModal();
+    });
+  };
+
+  window.disconnectCloudSync = function () {
+    if (!window.confirm('確定中斷 Google Sheets 雲端同步？（唔會刪除你本機或 Google Sheet 內嘅現有資料）')) return;
+    clearTimeout(cloudRuntime.pushTimer);
+    cloudCfg.enabled = false;
+    cloudCfg.pendingPush = false;
+    cloudRuntime.lastError = '';
+    saveCloudConfig();
+    renderCloudStatus();
+    closeModal();
+    showToast('已中斷雲端同步（本機資料仍完整保留）');
+  };
+
+  /* ------------------------------------------------------------------------
      Master Render & Boot
      ------------------------------------------------------------------------ */
   function renderAll() {
@@ -3255,9 +3739,13 @@
     renderExpensesView();
     renderFamilyEditors();
     renderChecklist();
+    renderCloudStatus();
   }
 
   function init() {
+    // Check for #cloud=<base64> 1-click pairing link before initial pull
+    var pairedNow = importCloudPairingFromHash();
+
     // Only write on init if we did NOT load from a corrupt-JSON fallback
     if (!storageStatus.loadedFromCorruptFallback) {
       saveState(true, 'init');
@@ -3271,14 +3759,26 @@
       }).catch(function () {});
     }
 
-    // Cross-tab synchronization: prevent two open tabs from overwriting each other
+    // Cross-tab synchronization & online cloud auto-sync
     if (typeof window !== 'undefined' && window.addEventListener) {
       window.addEventListener('storage', function (ev) {
-        if (!ev || (ev.key !== STORAGE_KEY && ev.key !== USER_VAULT_KEY)) return;
+        if (!ev) return;
+        if (ev.key === CLOUD_CFG_KEY) {
+          cloudCfg = loadCloudConfig();
+          renderCloudStatus();
+          return;
+        }
+        if (ev.key !== STORAGE_KEY && ev.key !== USER_VAULT_KEY) return;
         appState = loadState();
         renderAll();
         updateSavedIndicator();
         renderStorageDiagnostics();
+      });
+      window.addEventListener('online', function () {
+        if (cloudCfg.enabled && cloudCfg.webAppUrl) {
+          if (cloudCfg.pendingPush) cloudPush('online-flush', true);
+          else if (cloudCfg.autoSync) cloudPull(true);
+        }
       });
       window.addEventListener('pagehide', function () {
         if (storageStatus.dirtySinceSave && !storageStatus.loadedFromCorruptFallback) {
@@ -3290,6 +3790,10 @@
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden' && storageStatus.dirtySinceSave && !storageStatus.loadedFromCorruptFallback) {
           saveState(true, 'pagehide');
+        } else if (document.visibilityState === 'visible' && cloudCfg.enabled && cloudCfg.autoSync && cloudCfg.webAppUrl) {
+          if (Date.now() - cloudRuntime.lastPullAt > 20000) {
+            cloudPull(true);
+          }
         }
       });
     }
@@ -3333,6 +3837,18 @@
     setInterval(updateCountdown, 1000);
     updateSavedIndicator();
     renderStorageDiagnostics();
+
+    // Auto-sync with Google Sheets on open if configured
+    if (pairedNow) {
+      showToast('☁️ 已自動配對 Google Sheets 雲端同步！正在拉取最新資料…');
+      cloudPull(false);
+    } else if (cloudCfg.enabled && cloudCfg.webAppUrl) {
+      if (cloudCfg.pendingPush) {
+        cloudPush('init-flush', true);
+      } else if (cloudCfg.autoSync) {
+        cloudPull(true);
+      }
+    }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
