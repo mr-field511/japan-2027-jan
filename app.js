@@ -8,7 +8,47 @@
   'use strict';
 
   var STORAGE_KEY = 'ten_days_japan_2027_oldfield_lexie_v1';
+  var USER_VAULT_KEY = 'ten_days_japan_2027_user_vault_v1';
+  var CORRUPT_BACKUP_KEY = 'ten_days_japan_2027_corrupt_backup_v1';
   var THEME_KEY = 'ten_days_japan_theme_v1';
+  var IDB_NAME = 'TenDaysJapan2027DB';
+  var IDB_VERSION = 1;
+  var MAX_SNAPSHOTS = 15;
+  var SNAPSHOT_REASONS = {
+    'expense': '更新記帳',
+    'expense-delete': '刪除記帳',
+    'expense-clear': '清空記帳前備份',
+    'expense-sample': '載入範例記帳',
+    'insurance': '更新旅遊保險',
+    'hotel': '更新酒店資料',
+    'flight': '更新航班資料',
+    'itinerary': '更新行程',
+    'checklist': '更新執喼清單',
+    'photo': '更新自訂相片',
+    'rate': '更改匯率',
+    'budget': '更改預算',
+    'import': '匯入備份資料',
+    'reset-before': '重設全部前備份',
+    'restore': '還原快照'
+  };
+
+  var storageStatus = {
+    localStorageOk: true,
+    vaultOk: true,
+    idbReady: false,
+    idbOk: false,
+    persistentGranted: null,
+    lastSaveOk: true,
+    lastSaveTime: null,
+    lastError: '',
+    loadedFromCorruptFallback: false,
+    recoveredFrom: null,
+    strippedPhotosForQuota: false,
+    dirtySinceSave: false
+  };
+  var idbInstance = null;
+  var insuranceSnapTimer = null;
+  var currentSnapshotCount = 0;
 
   var CATEGORY_META = {
     '餐飲': { icon: '🍜', color: '#FF9500' },
@@ -62,32 +102,268 @@
     return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
   }
 
-  function loadState() {
-    var fallback = deepClone(window.DEFAULT_TRIP_DATA);
+  /* ------------------------------------------------------------------------
+     Multi-Layer Persistence Engine (LocalStorage + User Vault + IndexedDB)
+     ------------------------------------------------------------------------ */
+  function safeReadLS(key) {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return fallback;
-      var parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== 'object') return fallback;
-      return normalizeState(parsed, fallback);
+      return { ok: true, value: localStorage.getItem(key) };
     } catch (e) {
-      return fallback;
+      return { ok: false, value: null, error: e };
     }
   }
 
+  function safeWriteLS(key, str) {
+    try {
+      localStorage.setItem(key, str);
+      var verify = localStorage.getItem(key);
+      if (verify !== str) {
+        return { ok: false, error: new Error('Read-back verification mismatch') };
+      }
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e };
+    }
+  }
+
+  function isQuotaError(err) {
+    if (!err) return false;
+    return err.name === 'QuotaExceededError' ||
+      err.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      err.code === 22 ||
+      err.code === 1014;
+  }
+
+  function sanitizeExpense(e) {
+    if (!e || typeof e !== 'object') return null;
+    var amt = parseFloat(e.amount);
+    if (!isFinite(amt)) amt = 0;
+    var shO = parseFloat(e.shareOldfield);
+    var shL = parseFloat(e.shareLexie);
+    return Object.assign({}, e, {
+      id: e.id || uid('exp'),
+      title: String(e.title || ''),
+      amount: amt,
+      currency: e.currency === 'HKD' ? 'HKD' : 'JPY',
+      payer: e.payer === 'Lexie' ? 'Lexie' : 'Oldfield',
+      splitMode: e.splitMode || 'equal',
+      shareOldfield: isFinite(shO) ? shO : amt / 2,
+      shareLexie: isFinite(shL) ? shL : amt / 2
+    });
+  }
+
+  function extractUserVault(state) {
+    var fb = window.DEFAULT_TRIP_DATA || {};
+    var fbCkIds = {};
+    (fb.checklist || []).forEach(function (c) { fbCkIds[c.id] = true; });
+
+    var checklistDone = {};
+    var customChecklist = [];
+    (state.checklist || []).forEach(function (c) {
+      if (!c) return;
+      checklistDone[c.id] = !!c.done;
+      if (!fbCkIds[c.id]) customChecklist.push(c);
+    });
+
+    var customItineraryByDay = {};
+    var confirmedItemIds = {};
+    (state.days || []).forEach(function (day) {
+      var fbDay = (fb.days || []).find(function (fd) { return fd.dayNum === day.dayNum; });
+      var fbItemIds = {};
+      if (fbDay && Array.isArray(fbDay.items)) {
+        fbDay.items.forEach(function (fi) { fbItemIds[fi.id] = true; });
+      }
+      (day.items || []).forEach(function (it) {
+        if (!it) return;
+        if (it.status === 'confirmed') confirmedItemIds[it.id] = true;
+        if (!fbItemIds[it.id] && (it.isCustom || String(it.id || '').indexOf('it-') === 0)) {
+          if (!customItineraryByDay[day.dayNum]) customItineraryByDay[day.dayNum] = [];
+          customItineraryByDay[day.dayNum].push(it);
+        }
+      });
+    });
+
+    return {
+      schema: 1,
+      updatedAt: state.updatedAt || new Date().toISOString(),
+      meta: {
+        jpyRatePer100: state.meta && state.meta.jpyRatePer100,
+        budgetMinPerPerson: state.meta && state.meta.budgetMinPerPerson,
+        budgetMaxPerPerson: state.meta && state.meta.budgetMaxPerPerson
+      },
+      expenses: Array.isArray(state.expenses) ? state.expenses : [],
+      insurance: state.insurance || {},
+      checklistDone: checklistDone,
+      customChecklist: customChecklist,
+      customItineraryByDay: customItineraryByDay,
+      confirmedItemIds: confirmedItemIds,
+      flights: Array.isArray(state.flights) ? state.flights : [],
+      hotels: Array.isArray(state.hotels) ? state.hotels : []
+    };
+  }
+
+  function applyUserVault(state, vault) {
+    if (!vault || typeof vault !== 'object') return state;
+    if (Array.isArray(vault.expenses) && vault.expenses.length && (!state.expenses || !state.expenses.length)) {
+      state.expenses = vault.expenses.map(sanitizeExpense).filter(Boolean);
+    }
+    if (vault.insurance && typeof vault.insurance === 'object') {
+      ['Oldfield', 'Lexie'].forEach(function (p) {
+        if (!vault.insurance[p]) return;
+        var cur = state.insurance[p] || {};
+        var vIns = vault.insurance[p];
+        ['insuredName', 'provider', 'policyNumber', 'hotline24h', 'emergencyContactName', 'emergencyContactPhone', 'note'].forEach(function (k) {
+          if ((!cur[k] || cur[k] === '') && vIns[k]) cur[k] = vIns[k];
+        });
+        state.insurance[p] = cur;
+      });
+    }
+    if (vault.meta) {
+      if (isFinite(parseFloat(vault.meta.jpyRatePer100)) && parseFloat(vault.meta.jpyRatePer100) > 0) {
+        state.meta.jpyRatePer100 = parseFloat(vault.meta.jpyRatePer100);
+      }
+      if (isFinite(parseFloat(vault.meta.budgetMinPerPerson)) && parseFloat(vault.meta.budgetMinPerPerson) > 0) {
+        state.meta.budgetMinPerPerson = parseFloat(vault.meta.budgetMinPerPerson);
+      }
+      if (isFinite(parseFloat(vault.meta.budgetMaxPerPerson)) && parseFloat(vault.meta.budgetMaxPerPerson) >= state.meta.budgetMinPerPerson) {
+        state.meta.budgetMaxPerPerson = parseFloat(vault.meta.budgetMaxPerPerson);
+      }
+    }
+    if (vault.checklistDone && typeof vault.checklistDone === 'object') {
+      state.checklist.forEach(function (c) {
+        if (vault.checklistDone[c.id]) c.done = true;
+      });
+    }
+    if (Array.isArray(vault.customChecklist)) {
+      var existingCk = {};
+      state.checklist.forEach(function (c) { existingCk[c.id] = true; });
+      vault.customChecklist.forEach(function (cc) {
+        if (cc && cc.id && !existingCk[cc.id]) {
+          state.checklist.push(cc);
+          existingCk[cc.id] = true;
+        }
+      });
+    }
+    if (vault.customItineraryByDay && typeof vault.customItineraryByDay === 'object') {
+      state.days.forEach(function (day) {
+        var extras = vault.customItineraryByDay[day.dayNum];
+        if (!Array.isArray(extras) || !extras.length) return;
+        var existingIt = {};
+        day.items.forEach(function (it) { existingIt[it.id] = true; });
+        var added = false;
+        extras.forEach(function (ex) {
+          if (ex && ex.id && !existingIt[ex.id]) {
+            day.items.push(ex);
+            existingIt[ex.id] = true;
+            added = true;
+          }
+        });
+        if (added) {
+          day.items.sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); });
+        }
+      });
+    }
+    if (vault.confirmedItemIds && typeof vault.confirmedItemIds === 'object') {
+      state.days.forEach(function (day) {
+        day.items.forEach(function (it) {
+          if (vault.confirmedItemIds[it.id]) it.status = 'confirmed';
+        });
+      });
+    }
+    if (vault.updatedAt && (!state.updatedAt || vault.updatedAt > state.updatedAt)) {
+      state.updatedAt = vault.updatedAt;
+    }
+    return state;
+  }
+
+  function stripCustomPhotosForLS(state) {
+    var copy = deepClone(state);
+    (copy.days || []).forEach(function (d) {
+      if (Array.isArray(d.photos)) {
+        d.photos = d.photos.filter(function (p) {
+          return !(p && p.isCustom && typeof p.src === 'string' && p.src.indexOf('data:image/') === 0);
+        });
+      }
+    });
+    return copy;
+  }
+
+  function loadState() {
+    var fallback = deepClone(window.DEFAULT_TRIP_DATA);
+    storageStatus.loadedFromCorruptFallback = false;
+    storageStatus.recoveredFrom = null;
+
+    var mainRes = safeReadLS(STORAGE_KEY);
+    var vaultRes = safeReadLS(USER_VAULT_KEY);
+    var parsedMain = null;
+    var parsedVault = null;
+
+    if (!mainRes.ok && !vaultRes.ok) {
+      storageStatus.localStorageOk = false;
+      storageStatus.lastError = (mainRes.error && mainRes.error.message) || 'LocalStorage 無法讀取';
+      return fallback;
+    }
+    storageStatus.localStorageOk = true;
+
+    if (vaultRes.value) {
+      try {
+        var pv = JSON.parse(vaultRes.value);
+        if (pv && typeof pv === 'object') parsedVault = pv;
+      } catch (e) {}
+    }
+
+    if (mainRes.value) {
+      try {
+        var rawObj = JSON.parse(mainRes.value);
+        if (rawObj && typeof rawObj === 'object') {
+          parsedMain = normalizeState(rawObj, fallback);
+        } else {
+          throw new Error('Main state is not an object');
+        }
+      } catch (e) {
+        // NEVER discard unreadable raw localStorage data
+        try { localStorage.setItem(CORRUPT_BACKUP_KEY, mainRes.value); } catch (ignore) {}
+        storageStatus.loadedFromCorruptFallback = true;
+        storageStatus.lastError = '主儲存區格式異常，已保留原始資料於備份鍵';
+      }
+    }
+
+    if (parsedMain) {
+      if (parsedVault) {
+        var mainHasNoExp = !parsedMain.expenses || !parsedMain.expenses.length;
+        var vaultHasExp = Array.isArray(parsedVault.expenses) && parsedVault.expenses.length > 0;
+        if (mainHasNoExp && vaultHasExp) {
+          applyUserVault(parsedMain, parsedVault);
+          storageStatus.recoveredFrom = 'userVault';
+        }
+      }
+      return parsedMain;
+    }
+
+    if (parsedVault) {
+      var recovered = applyUserVault(fallback, parsedVault);
+      storageStatus.recoveredFrom = 'userVault';
+      return recovered;
+    }
+
+    return fallback;
+  }
+
   function normalizeState(data, fallback) {
-    var isUpgradeToV15 = (!data.version || data.version < 15);
+    var isUpgradeToV16 = (!data.version || data.version < 16);
 
     var fbFlightMap = {};
     fallback.flights.forEach(function (ff) { fbFlightMap[ff.id] = ff; });
     var mergedFlights;
     if (!Array.isArray(data.flights) || !data.flights.length) {
       mergedFlights = fallback.flights;
-    } else if (isUpgradeToV15) {
+    } else if (isUpgradeToV16) {
       // Upgrade domestic flights to confirmed AIR DO HD11 & HD44 while keeping any user PNR on CX flights & extra flights
       mergedFlights = data.flights.map(function (f) {
         if ((f.id === 'fl-dom-in' || f.id === 'fl-dom-out') && fbFlightMap[f.id]) {
-          return deepClone(fbFlightMap[f.id]);
+          return Object.assign(deepClone(fbFlightMap[f.id]), {
+            bookingRef: f.bookingRef || fbFlightMap[f.id].bookingRef
+          });
         }
         if ((f.id === 'fl-cx450' || f.id === 'fl-cx509') && fbFlightMap[f.id]) {
           return Object.assign(deepClone(fbFlightMap[f.id]), {
@@ -102,14 +378,14 @@
     }
 
     var useNewHotels = !Array.isArray(data.hotels) || !data.hotels.length ||
-      (isUpgradeToV15 && data.hotels.every(function (h) { return !h.bookingRef; }));
+      (isUpgradeToV16 && data.hotels.every(function (h) { return !h.bookingRef; }));
 
     var fbHotelMap = {};
     fallback.hotels.forEach(function (fh) { fbHotelMap[fh.id] = fh; });
     var mergedHotels;
     if (useNewHotels) {
       mergedHotels = fallback.hotels;
-    } else if (isUpgradeToV15) {
+    } else if (isUpgradeToV16) {
       var confirmedRefs = {
         'ht-tokyo': '1815659646',
         'ht-sapporo': '1815693845',
@@ -158,14 +434,40 @@
     var mergedDays;
     if (!Array.isArray(data.days) || !data.days.length) {
       mergedDays = fallback.days;
-    } else if (isUpgradeToV15) {
-      // Upgrade itinerary to v15 while preserving any user-uploaded custom photos
+    } else if (isUpgradeToV16) {
+      // Upgrade itinerary to v16 while preserving custom photos, custom itinerary items, and confirmed statuses
       mergedDays = fallback.days.map(function (fbDay) {
         var oldDay = data.days.find(function (od) { return od.dayNum === fbDay.dayNum; });
         var customPhotos = (oldDay && Array.isArray(oldDay.photos))
           ? oldDay.photos.filter(function (p) { return p && p.isCustom; })
           : [];
+        var fbItemIds = {};
+        var oldItemMap = {};
+        (fbDay.items || []).forEach(function (fi) { fbItemIds[fi.id] = true; });
+        if (oldDay && Array.isArray(oldDay.items)) {
+          oldDay.items.forEach(function (oi) { if (oi && oi.id) oldItemMap[oi.id] = oi; });
+        }
+        var nextItems = (fbDay.items || []).map(function (fi) {
+          var oi = oldItemMap[fi.id];
+          if (oi && oi.status === 'confirmed' && fi.status !== 'confirmed') {
+            return Object.assign({}, fi, { status: 'confirmed' });
+          }
+          return fi;
+        });
+        if (oldDay && Array.isArray(oldDay.items)) {
+          var addedCustom = false;
+          oldDay.items.forEach(function (oi) {
+            if (oi && oi.id && !fbItemIds[oi.id] && (oi.isCustom || String(oi.id).indexOf('it-') === 0)) {
+              nextItems.push(oi);
+              addedCustom = true;
+            }
+          });
+          if (addedCustom) {
+            nextItems.sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); });
+          }
+        }
         return Object.assign({}, fbDay, {
+          items: nextItems,
           photos: (fbDay.photos || []).concat(customPhotos)
         });
       });
@@ -176,7 +478,7 @@
     var fbCkMap = {};
     fallback.checklist.forEach(function (fc) { fbCkMap[fc.id] = fc; });
     var mergedChecklist = Array.isArray(data.checklist) ? data.checklist.map(function (c) {
-      if (isUpgradeToV15 && (c.id === 'ck-4' || c.id === 'ck-4b' || c.id === 'ck-5' || c.id === 'ck-6' || c.id === 'ck-12' || c.id === 'ck-xm5-1') && fbCkMap[c.id]) {
+      if (isUpgradeToV16 && (c.id === 'ck-4' || c.id === 'ck-4b' || c.id === 'ck-5' || c.id === 'ck-6' || c.id === 'ck-12' || c.id === 'ck-xm5-1') && fbCkMap[c.id]) {
         return Object.assign({}, fbCkMap[c.id], { done: !!c.done });
       }
       return c;
@@ -187,8 +489,12 @@
       if (!existingCkIds[fc.id]) mergedChecklist.push(fc);
     });
 
+    var sanitizedExpenses = Array.isArray(data.expenses)
+      ? data.expenses.map(sanitizeExpense).filter(Boolean)
+      : [];
+
     var merged = {
-      version: 15,
+      version: 16,
       meta: Object.assign({}, fallback.meta, data.meta || {}),
       budgetBreakdown: fallback.budgetBreakdown,
       flights: mergedFlights,
@@ -198,7 +504,7 @@
         Lexie: Object.assign({}, fallback.insurance.Lexie, (data.insurance && data.insurance.Lexie) || {})
       },
       days: mergedDays,
-      expenses: Array.isArray(data.expenses) ? data.expenses : [],
+      expenses: sanitizedExpenses,
       checklist: mergedChecklist,
       updatedAt: data.updatedAt || null
     };
@@ -211,28 +517,420 @@
     return merged;
   }
 
-  function saveState(silent) {
+  /* IndexedDB Mirror & Rolling Snapshots */
+  function openIDB(callback) {
+    if (typeof indexedDB === 'undefined') {
+      storageStatus.idbReady = false;
+      storageStatus.idbOk = false;
+      if (callback) callback(null);
+      return;
+    }
+    if (idbInstance) {
+      if (callback) callback(idbInstance);
+      return;
+    }
     try {
-      appState.updatedAt = new Date().toISOString();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      updateSavedIndicator();
+      var req = indexedDB.open(IDB_NAME, IDB_VERSION);
+      req.onupgradeneeded = function (ev) {
+        var db = ev.target.result;
+        if (!db.objectStoreNames.contains('kv')) {
+          db.createObjectStore('kv', { keyPath: 'key' });
+        }
+        if (!db.objectStoreNames.contains('snapshots')) {
+          db.createObjectStore('snapshots', { keyPath: 'id', autoIncrement: true });
+        }
+      };
+      req.onsuccess = function (ev) {
+        idbInstance = ev.target.result;
+        storageStatus.idbReady = true;
+        storageStatus.idbOk = true;
+        if (callback) callback(idbInstance);
+      };
+      req.onerror = function () {
+        storageStatus.idbReady = false;
+        storageStatus.idbOk = false;
+        if (callback) callback(null);
+      };
+    } catch (e) {
+      storageStatus.idbReady = false;
+      storageStatus.idbOk = false;
+      if (callback) callback(null);
+    }
+  }
+
+  function idbPutState(state, vault, reason) {
+    openIDB(function (db) {
+      if (!db) {
+        renderStorageDiagnostics();
+        return;
+      }
+      try {
+        var shouldSnap = reason && !!SNAPSHOT_REASONS[reason];
+        var stores = shouldSnap ? ['kv', 'snapshots'] : ['kv'];
+        var tx = db.transaction(stores, 'readwrite');
+        var kv = tx.objectStore('kv');
+        kv.put({ key: 'state', value: deepClone(state), updatedAt: state.updatedAt });
+        kv.put({ key: 'userVault', value: deepClone(vault), updatedAt: state.updatedAt });
+
+        if (shouldSnap) {
+          var snaps = tx.objectStore('snapshots');
+          snaps.add({
+            savedAt: state.updatedAt || new Date().toISOString(),
+            reason: SNAPSHOT_REASONS[reason] || reason,
+            expenseCount: Array.isArray(state.expenses) ? state.expenses.length : 0,
+            state: deepClone(state)
+          });
+          var keysReq = snaps.getAllKeys();
+          keysReq.onsuccess = function () {
+            var keys = keysReq.result || [];
+            currentSnapshotCount = keys.length;
+            if (keys.length > MAX_SNAPSHOTS) {
+              var toDelete = keys.slice(0, keys.length - MAX_SNAPSHOTS);
+              toDelete.forEach(function (k) { snaps.delete(k); });
+              currentSnapshotCount = MAX_SNAPSHOTS;
+            }
+          };
+        }
+        tx.oncomplete = function () {
+          storageStatus.idbOk = true;
+          updateSavedIndicator();
+          renderStorageDiagnostics();
+        };
+        tx.onerror = function () {
+          storageStatus.idbOk = false;
+          renderStorageDiagnostics();
+        };
+      } catch (e) {
+        storageStatus.idbOk = false;
+        renderStorageDiagnostics();
+      }
+    });
+  }
+
+  function idbReadKV(callback) {
+    openIDB(function (db) {
+      if (!db) { callback(null, null); return; }
+      try {
+        var tx = db.transaction(['kv', 'snapshots'], 'readonly');
+        var kv = tx.objectStore('kv');
+        var sReq = kv.get('state');
+        var vReq = kv.get('userVault');
+        var cReq = tx.objectStore('snapshots').count();
+        var sVal = null, vVal = null;
+        sReq.onsuccess = function () { sVal = sReq.result ? sReq.result.value : null; };
+        vReq.onsuccess = function () { vVal = vReq.result ? vReq.result.value : null; };
+        cReq.onsuccess = function () { currentSnapshotCount = cReq.result || 0; };
+        tx.oncomplete = function () { callback(sVal, vVal); };
+        tx.onerror = function () { callback(null, null); };
+      } catch (e) {
+        callback(null, null);
+      }
+    });
+  }
+
+  function mergeCustomPhotosFromIDB(targetState, idbState) {
+    if (!idbState || !Array.isArray(idbState.days)) return false;
+    var restoredAny = false;
+    targetState.days.forEach(function (day) {
+      var idbDay = idbState.days.find(function (d) { return d.dayNum === day.dayNum; });
+      if (!idbDay || !Array.isArray(idbDay.photos)) return;
+      var existing = {};
+      (day.photos || []).forEach(function (p) { existing[p.id] = true; });
+      idbDay.photos.forEach(function (p) {
+        if (p && p.isCustom && !existing[p.id]) {
+          day.photos.push(p);
+          existing[p.id] = true;
+          restoredAny = true;
+        }
+      });
+    });
+    return restoredAny;
+  }
+
+  function saveState(silent, reason) {
+    // Protect unreadable raw localStorage from being wiped during initial boot
+    if (storageStatus.loadedFromCorruptFallback && reason === 'init') {
+      renderStorageDiagnostics();
+      return false;
+    }
+    var nowIso = new Date().toISOString();
+    appState.updatedAt = nowIso;
+    storageStatus.dirtySinceSave = false;
+    storageStatus.strippedPhotosForQuota = false;
+
+    var vault = extractUserVault(appState);
+    var vaultStr = '';
+    var mainStr = '';
+    var vaultWrite = { ok: false };
+    var mainWrite = { ok: false };
+
+    try {
+      vaultStr = JSON.stringify(vault);
+      vaultWrite = safeWriteLS(USER_VAULT_KEY, vaultStr);
+      storageStatus.vaultOk = vaultWrite.ok;
+    } catch (e) {
+      storageStatus.vaultOk = false;
+      vaultWrite = { ok: false, error: e };
+    }
+
+    try {
+      mainStr = JSON.stringify(appState);
+      mainWrite = safeWriteLS(STORAGE_KEY, mainStr);
+      if (!mainWrite.ok && isQuotaError(mainWrite.error)) {
+        // Fallback: keep all expenses/insurance/itinerary/checklist in localStorage; keep heavy base64 photos in IndexedDB
+        var liteStr = JSON.stringify(stripCustomPhotosForLS(appState));
+        mainWrite = safeWriteLS(STORAGE_KEY, liteStr);
+        if (mainWrite.ok) {
+          storageStatus.strippedPhotosForQuota = true;
+        }
+      }
+    } catch (e) {
+      mainWrite = { ok: false, error: e };
+    }
+
+    storageStatus.localStorageOk = mainWrite.ok || vaultWrite.ok;
+    storageStatus.lastSaveOk = mainWrite.ok || vaultWrite.ok;
+    storageStatus.lastSaveTime = nowIso;
+
+    if (!storageStatus.lastSaveOk) {
+      var errObj = mainWrite.error || vaultWrite.error;
+      storageStatus.lastError = (errObj && errObj.message) || '瀏覽器拒絕寫入本機儲存';
+      showToast('⚠️ 無法寫入本機儲存！可能處於無痕模式或空間不足，請即下載 JSON 備份');
+    } else {
+      storageStatus.lastError = '';
+      if (storageStatus.strippedPhotosForQuota && !silent) {
+        showToast('ℹ️ 自訂相片較大，記帳同所有資料已安全存入本機，相片已轉存 IndexedDB');
+      }
       if (!silent) {
         updateHeaderRate();
       }
-    } catch (e) {
-      showToast('⚠️ 瀏覽器儲存空間不足或受限');
     }
+
+    // Mirror full state (including custom base64 photos) into IndexedDB
+    if (reason !== 'pagehide') {
+      idbPutState(appState, vault, reason || null);
+    }
+
+    updateSavedIndicator();
+    renderStorageDiagnostics();
+    return storageStatus.lastSaveOk;
   }
 
   function updateSavedIndicator() {
     var el = document.getElementById('last-saved-indicator');
-    if (!el) return;
-    var now = new Date();
+    var expPill = document.getElementById('exp-storage-pill');
+    var now = storageStatus.lastSaveTime ? new Date(storageStatus.lastSaveTime) : new Date();
     var hh = String(now.getHours()).padStart(2, '0');
     var mm = String(now.getMinutes()).padStart(2, '0');
     var ss = String(now.getSeconds()).padStart(2, '0');
-    el.textContent = '● 已自動儲存於本機 LocalStorage（最後更新 ' + hh + ':' + mm + ':' + ss + '）';
+    var tStr = hh + ':' + mm + ':' + ss;
+
+    if (el) {
+      if (!storageStatus.lastSaveOk) {
+        el.style.color = 'var(--accent-red)';
+        el.textContent = '⚠️ 儲存異常：' + (storageStatus.lastError || '無法寫入本機儲存') + ' — 請立即下載 JSON 備份！';
+      } else {
+        el.style.color = 'var(--accent-green)';
+        var idbLabel = storageStatus.idbOk ? ' ＋ IndexedDB 雙重備份' : '';
+        el.textContent = '● 已自動儲存於本機 LocalStorage' + idbLabel + '（最後驗證 ' + tStr + '）';
+      }
+    }
+    if (expPill) {
+      if (!storageStatus.lastSaveOk) {
+        expPill.className = 'badge badge-clickable';
+        expPill.style.background = 'rgba(255,59,48,0.14)';
+        expPill.style.color = 'var(--accent-red)';
+        expPill.textContent = '⚠️ 儲存受限 · 點擊檢查';
+      } else {
+        expPill.className = 'badge badge-confirmed badge-clickable';
+        expPill.style.background = '';
+        expPill.style.color = '';
+        expPill.textContent = storageStatus.idbOk
+          ? '● 雙重備份正常 (' + tStr + ')'
+          : '● 本機已存 (' + tStr + ')';
+      }
+    }
   }
+
+  function renderStorageDiagnostics() {
+    var banner = document.getElementById('storage-warning-banner');
+    if (banner) {
+      var warnings = [];
+      if (!storageStatus.lastSaveOk) {
+        warnings.push('⚠️ <strong>瀏覽器拒絕儲存資料</strong>（常見於無痕／私密瀏覽模式或空間爆滿）：你輸入嘅記帳重開後將會消失！請轉用正常 Chrome／Safari 或立即去【執喼・備份】下載 JSON。');
+      } else if (storageStatus.loadedFromCorruptFallback) {
+        warnings.push('⚠️ <strong>偵測到舊儲存資料異常</strong>：我哋已保留原始字串避免覆蓋，請去【執喼・備份】檢查「本機還原點」或匯入備份。');
+      }
+      if (typeof location !== 'undefined' && location.protocol === 'file:') {
+        warnings.push('ℹ️ 你現正以<strong>本機檔案 (<code>file://</code>)</strong> 開啟：呢度嘅記帳唔會同線上網址 <code>mr-field511.github.io/japan-2027-jan/</code> 共用！如你之前係喺另一邊入數，請開返同一個網址或檔案匯出 JSON 同步。');
+      }
+      if (warnings.length) {
+        banner.style.display = 'block';
+        banner.innerHTML = '<div style="background:rgba(255,149,0,0.12); border:1px solid rgba(255,149,0,0.4); border-radius:14px; padding:12px 15px; font-size:13px; line-height:1.55; color:var(--text-primary);">' +
+          warnings.join('<br/>') + '</div>';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    var box = document.getElementById('storage-health-box');
+    if (!box) return;
+    var lsBytes = 0;
+    try {
+      var s1 = localStorage.getItem(STORAGE_KEY) || '';
+      var s2 = localStorage.getItem(USER_VAULT_KEY) || '';
+      lsBytes = s1.length + s2.length;
+    } catch (e) {}
+    var kb = (lsBytes / 1024).toFixed(1);
+    var insCount = ['Oldfield', 'Lexie'].filter(function (p) {
+      var i = appState.insurance && appState.insurance[p];
+      return i && (i.provider || i.policyNumber || i.hotline24h);
+    }).length;
+    var ckDone = (appState.checklist || []).filter(function (c) { return c.done; }).length;
+    var customPhotosCount = 0;
+    (appState.days || []).forEach(function (d) {
+      (d.photos || []).forEach(function (p) { if (p && p.isCustom) customPhotosCount++; });
+    });
+    var originLabel = (typeof location !== 'undefined' && location.protocol === 'file:')
+      ? '本機檔案 (file://)'
+      : (typeof location !== 'undefined' ? location.host : '未知');
+    var persistLabel = storageStatus.persistentGranted === true ? '✓ 已鎖定永久保留'
+      : (storageStatus.persistentGranted === false ? '瀏覽器一般管理（建議定期備份 JSON）' : '偵測中 / 未支援');
+
+    box.innerHTML = [
+      '<div style="background:var(--bg-subtle); border:1px solid var(--border-hairline); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.65; margin-bottom:12px;">',
+      '  <div><strong>目前網址來源：</strong><code>' + escHtml(originLabel) + '</code>（唔同瀏覽器／無痕／WhatsApp 內置視窗各自獨立儲存）</div>',
+      '  <div><strong>三層保護狀態：</strong>LocalStorage ' + (storageStatus.localStorageOk ? '✅' : '❌') + ' (' + kb + ' KB) · User Vault ' + (storageStatus.vaultOk ? '✅' : '❌') + ' · IndexedDB ' + (storageStatus.idbOk ? '✅' : '⚠️ 未啟用') + '</div>',
+      '  <div><strong>儲存持久性：</strong>' + escHtml(persistLabel) + ' · <strong>自動還原點：</strong>' + currentSnapshotCount + ' 個</div>',
+      '  <div class="tabular"><strong>已儲存內容：</strong>記帳 <strong>' + appState.expenses.length + '</strong> 筆 · 已填保單 <strong>' + insCount + '/2</strong> 份 · 執喼已剔 <strong>' + ckDone + '</strong> 項 · 自訂相片 <strong>' + customPhotosCount + '</strong> 張</div>',
+      '</div>'
+    ].join('\n');
+  }
+
+  window.runStorageSelfTest = function () {
+    var testKey = '__tdj_storage_selftest__';
+    var token = 'ok-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+    var lsPass = false;
+    var lsMsg = '';
+    try {
+      localStorage.setItem(testKey, token);
+      var readBack = localStorage.getItem(testKey);
+      localStorage.removeItem(testKey);
+      lsPass = (readBack === token);
+      lsMsg = lsPass ? '✅ LocalStorage 讀寫驗證成功' : '❌ LocalStorage 讀回內容唔符';
+    } catch (e) {
+      lsMsg = '❌ LocalStorage 寫入失敗：' + (e.message || e.name);
+    }
+
+    openIDB(function (db) {
+      var idbPass = false;
+      var idbMsg = '⚠️ 瀏覽器不支援 IndexedDB';
+      function showResult() {
+        var extra = (typeof location !== 'undefined' && location.protocol === 'file:')
+          ? '<p style="font-size:12.5px; color:var(--accent-amber);">ℹ️ 注意：目前為 <code>file://</code> 本機模式，資料與線上 GitHub Pages 網址分開儲存。</p>'
+          : '';
+        openModal('🧪 本機儲存健康檢查報告', [
+          '<div style="font-size:14px; line-height:1.8;">',
+          '  <div>' + escHtml(lsMsg) + '</div>',
+          '  <div>' + escHtml(idbMsg) + '</div>',
+          '  <div>💾 <strong>目前記帳筆數：</strong>' + appState.expenses.length + ' 筆（已同時寫入 User Vault）</div>',
+          '  <div>🕒 <strong>自動還原點數量：</strong>' + currentSnapshotCount + ' 個</div>',
+          '</div>',
+          extra,
+          '<p style="font-size:12.5px; color:var(--text-secondary); line-height:1.55; margin-top:12px;">',
+          '  💡 小貼士：Safari / Chrome 無痕模式、WhatsApp 內置瀏覽器或清除瀏覽紀錄都會清空本機儲存。建議每次大額入數後順手撳「💾 下載 JSON 備份檔」或「📲 複製 WhatsApp 同步碼」留多份底！',
+          '</p>',
+          '<button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal()">明白</button>'
+        ].join('\n'));
+      }
+      if (!db) { showResult(); return; }
+      try {
+        var tx = db.transaction(['kv'], 'readwrite');
+        var kv = tx.objectStore('kv');
+        kv.put({ key: testKey, value: token });
+        var gReq = kv.get(testKey);
+        gReq.onsuccess = function () {
+          idbPass = !!(gReq.result && gReq.result.value === token);
+          kv.delete(testKey);
+        };
+        tx.oncomplete = function () {
+          idbMsg = idbPass ? '✅ IndexedDB 雙重備份讀寫驗證成功' : '❌ IndexedDB 讀回內容唔符';
+          showResult();
+        };
+        tx.onerror = function () {
+          idbMsg = '❌ IndexedDB 寫入失敗';
+          showResult();
+        };
+      } catch (e) {
+        idbMsg = '❌ IndexedDB 錯誤：' + (e.message || e.name);
+        showResult();
+      }
+    });
+  };
+
+  window.openSnapshotsModal = function () {
+    openIDB(function (db) {
+      if (!db) {
+        showToast('⚠️ 目前瀏覽器未啟用 IndexedDB 自動還原點');
+        return;
+      }
+      try {
+        var tx = db.transaction(['snapshots'], 'readonly');
+        var req = tx.objectStore('snapshots').getAll();
+        req.onsuccess = function () {
+          var list = (req.result || []).slice().reverse();
+          currentSnapshotCount = list.length;
+          if (!list.length) {
+            openModal('🕒 本機自動還原點', '<p style="font-size:13.5px; color:var(--text-secondary);">暫時未有自動還原點。下次修改記帳、保險、酒店或執喼清單時會自動建立（最多保留最新 15 個）。</p>');
+            return;
+          }
+          var rows = list.map(function (s) {
+            var dt = new Date(s.savedAt);
+            var label = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0') + ' ' +
+              String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0') + ':' + String(dt.getSeconds()).padStart(2, '0');
+            return [
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border-hairline); flex-wrap:wrap;">',
+              '  <div style="font-size:13px;">',
+              '    <strong class="tabular">' + escHtml(label) + '</strong> · ' + escHtml(s.reason || '自動備份') + '<br/>',
+              '    <span style="color:var(--text-secondary);">記帳 ' + (s.expenseCount || 0) + ' 筆</span>',
+              '  </div>',
+              '  <button type="button" class="btn btn-tinted btn-sm" onclick="restoreSnapshotById(' + Number(s.id) + ')">還原此版本</button>',
+              '</div>'
+            ].join('\n');
+          }).join('');
+          openModal('🕒 本機自動還原點（最新 ' + list.length + ' 個）', '<p style="font-size:12.5px; color:var(--text-secondary); margin-top:0;">唔小心刪除或清空咗記帳？可以一鍵還原到改動前嘅本機快照！</p>' + rows);
+        };
+      } catch (e) {
+        showToast('⚠️ 讀取自動還原點失敗');
+      }
+    });
+  };
+
+  window.restoreSnapshotById = function (snapId) {
+    openIDB(function (db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction(['snapshots'], 'readonly');
+        var req = tx.objectStore('snapshots').get(Number(snapId));
+        req.onsuccess = function () {
+          var snap = req.result;
+          if (!snap || !snap.state) {
+            showToast('⚠️ 搵唔到該還原點');
+            return;
+          }
+          if (!window.confirm('確定還原到呢個時間點？（記帳 ' + (snap.expenseCount || 0) + ' 筆）')) return;
+          appState = normalizeState(snap.state, deepClone(window.DEFAULT_TRIP_DATA));
+          storageStatus.loadedFromCorruptFallback = false;
+          var ok = saveState(false, 'restore');
+          closeModal();
+          renderAll();
+          showToast(ok ? '♻️ 已成功還原該版本資料！' : '⚠️ 已載入記憶體，但本機寫入失敗');
+        };
+      } catch (e) {
+        showToast('⚠️ 還原失敗');
+      }
+    });
+  };
 
   function showToast(msg) {
     var toast = document.getElementById('app-toast');
@@ -431,10 +1129,10 @@
     }
     appState.meta.budgetMinPerPerson = Math.round(bMin);
     appState.meta.budgetMaxPerPerson = Math.round(bMax);
-    saveState();
+    var savedOk = saveState(false, 'budget');
     closeModal();
     renderAll();
-    showToast('✅ 每人預算已更新為 HK$' + appState.meta.budgetMinPerPerson.toLocaleString('en-US') + ' – $' + appState.meta.budgetMaxPerPerson.toLocaleString('en-US'));
+    if (savedOk) showToast('✅ 每人預算已更新為 HK$' + appState.meta.budgetMinPerPerson.toLocaleString('en-US') + ' – $' + appState.meta.budgetMaxPerPerson.toLocaleString('en-US'));
   };
 
   window.toggleBudgetGuide = function () {
@@ -469,10 +1167,10 @@
     var val = parseFloat(document.getElementById('modal-rate-input').value);
     if (!isFinite(val) || val <= 0) return;
     appState.meta.jpyRatePer100 = Math.round(val * 1000) / 1000;
-    saveState();
+    var savedOk = saveState(false, 'rate');
     closeModal();
     renderAll();
-    showToast('✅ 匯率已更新為 ' + appState.meta.jpyRatePer100 + ' 算');
+    if (savedOk) showToast('✅ 匯率已更新為 ' + appState.meta.jpyRatePer100 + ' 算');
   };
 
   /* ------------------------------------------------------------------------
@@ -982,21 +1680,26 @@
       officialUrl: document.getElementById('m-it-url').value.trim(),
       officialLabel: document.getElementById('m-it-urllabel').value.trim() || '官方網站',
       mapUrl: mapUrl,
-      photoSpot: spotVal ? { spot: spotVal, filmSim: filmVal, tip: spotTipVal } : null
+      photoSpot: spotVal ? { spot: spotVal, filmSim: filmVal, tip: spotTipVal } : null,
+      isCustom: itemId ? undefined : true
     };
 
     if (itemId) {
       var idx = day.items.findIndex(function (i) { return i.id === itemId; });
-      if (idx >= 0) day.items[idx] = payload;
+      if (idx >= 0) {
+        if (day.items[idx].isCustom) payload.isCustom = true;
+        else delete payload.isCustom;
+        day.items[idx] = payload;
+      }
     } else {
       day.items.push(payload);
       day.items.sort(function (a, b) { return String(a.time).localeCompare(String(b.time)); });
     }
 
-    saveState();
+    var savedOk = saveState(false, 'itinerary');
     closeModal();
     renderAll();
-    showToast('✅ 行程已儲存');
+    if (savedOk) showToast('✅ 行程已儲存');
   };
 
   /* ------------------------------------------------------------------------
@@ -1197,10 +1900,12 @@
       appState.expenses.unshift(record);
     }
 
-    saveState();
+    var savedOk = saveState(false, 'expense');
     resetExpenseForm();
     renderAll();
-    showToast(editId ? '✅ 已更新消費紀錄' : '✅ 已記低呢筆數！');
+    if (savedOk) {
+      showToast(editId ? '✅ 已更新並儲存消費紀錄' : '✅ 已記低並驗證儲存！');
+    }
   };
 
   function resetExpenseForm() {
@@ -1245,10 +1950,11 @@
     var exp = appState.expenses.find(function (x) { return x.id === expId; });
     if (!exp) return;
     if (!window.confirm('確定刪除「' + exp.title + '」呢筆數？')) return;
+    saveState(true, 'expense-delete');
     appState.expenses = appState.expenses.filter(function (x) { return x.id !== expId; });
-    saveState();
+    var savedOk = saveState(false, 'expense');
     renderAll();
-    showToast('🗑️ 已刪除消費紀錄');
+    if (savedOk) showToast('🗑️ 已刪除消費紀錄（如需還原可到備份頁開還原點）');
   };
 
   window.loadSampleExpenses = function () {
@@ -1293,18 +1999,19 @@
         note: '自訂各自買手信份額'
       }
     ];
-    saveState();
+    var savedOk = saveState(false, 'expense-sample');
     renderAll();
-    showToast('✨ 已載入 3 筆範例記帳，試完可逐筆或一鍵清除');
+    if (savedOk) showToast('✨ 已載入 3 筆範例記帳，試完可逐筆或一鍵清除');
   };
 
   window.clearAllExpenses = function () {
     if (!appState.expenses.length) return;
     if (!window.confirm('確定清空目前所有記帳紀錄？')) return;
+    saveState(true, 'expense-clear');
     appState.expenses = [];
-    saveState();
+    var savedOk = saveState(false, 'expense');
     renderAll();
-    showToast('🧹 已清空所有記帳紀錄');
+    if (savedOk) showToast('🧹 已清空所有記帳紀錄（可到【執喼・備份】還原點救回）');
   };
 
   window.copyExpenseSummary = function () {
@@ -1625,7 +2332,12 @@
 
   window.onInsuranceFieldInput = function (person, field, val) {
     appState.insurance[person][field] = val;
+    storageStatus.dirtySinceSave = true;
     saveState(true);
+    clearTimeout(insuranceSnapTimer);
+    insuranceSnapTimer = setTimeout(function () {
+      saveState(true, 'insurance');
+    }, 1200);
     renderFamilyPreview();
   };
 
@@ -1800,10 +2512,10 @@
     } else {
       appState.flights.push(payload);
     }
-    saveState();
+    var savedOk = saveState(false, 'flight');
     closeModal();
     renderAll();
-    showToast('✅ 航班資料已更新');
+    if (savedOk) showToast('✅ 航班資料已更新');
   };
 
   window.toggleHotelStatus = function (htId) {
@@ -1917,10 +2629,10 @@
     } else {
       appState.hotels.push(payload);
     }
-    saveState();
+    var savedOk = saveState(false, 'hotel');
     closeModal();
     renderAll();
-    showToast('✅ 酒店資料已更新');
+    if (savedOk) showToast('✅ 酒店資料已更新');
   };
 
   window.setFamilyTarget = function (target) {
@@ -2133,7 +2845,7 @@
     var item = appState.checklist.find(function (c) { return c.id === ckId; });
     if (!item) return;
     item.done = !item.done;
-    saveState();
+    saveState(false, 'checklist');
     renderAll();
   };
 
@@ -2180,10 +2892,10 @@
     var group = document.getElementById('m-ck-group').value;
     if (!text) return;
     appState.checklist.push({ id: uid('ck'), group: group, text: text, done: false });
-    saveState();
+    var savedOk = saveState(false, 'checklist');
     closeModal();
     renderAll();
-    showToast('✅ 已加入執喼清單');
+    if (savedOk) showToast('✅ 已加入執喼清單');
   };
 
   /* UTF-8 Safe Base64 Sync Code & JSON Export/Import */
@@ -2237,10 +2949,11 @@
       var jsonStr = decodeUTF8Base64(clean);
       var parsed = JSON.parse(jsonStr);
       appState = normalizeState(parsed, deepClone(window.DEFAULT_TRIP_DATA));
-      saveState();
+      storageStatus.loadedFromCorruptFallback = false;
+      var savedOk = saveState(false, 'import');
       closeModal();
       renderAll();
-      showToast('🎉 成功匯入同步資料！');
+      if (savedOk) showToast('🎉 成功匯入同步資料！');
     } catch (err) {
       showToast('⚠️ 同步碼格式不正確，請確認有完整複製');
     }
@@ -2268,9 +2981,10 @@
       try {
         var parsed = JSON.parse(ev.target.result);
         appState = normalizeState(parsed, deepClone(window.DEFAULT_TRIP_DATA));
-        saveState();
+        storageStatus.loadedFromCorruptFallback = false;
+        var savedOk = saveState(false, 'import');
         renderAll();
-        showToast('🎉 成功讀取 JSON 備份檔並更新資料！');
+        if (savedOk) showToast('🎉 成功讀取 JSON 備份檔並更新資料！');
       } catch (err) {
         showToast('⚠️ JSON 檔案格式無效');
       }
@@ -2280,12 +2994,13 @@
   };
 
   window.resetAllToDefault = function () {
-    if (!window.confirm('⚠️ 確定重設所有資料回到預設推薦行程？（你輸入過嘅記帳同保單資料會被清空，建議先下載 JSON 備份）')) return;
-    localStorage.removeItem(STORAGE_KEY);
+    if (!window.confirm('⚠️ 確定重設所有資料回到預設推薦行程？（你輸入過嘅記帳同保單資料會被清空，系統會先存一個自動還原點）')) return;
+    saveState(true, 'reset-before');
     appState = deepClone(window.DEFAULT_TRIP_DATA);
-    saveState();
+    storageStatus.loadedFromCorruptFallback = false;
+    var savedOk = saveState(false, 'reset');
     renderAll();
-    showToast('🔄 已還原至預設資料');
+    if (savedOk) showToast('🔄 已還原至預設資料（如需救回請開「本機還原點」）');
   };
 
   /* ------------------------------------------------------------------------
@@ -2461,10 +3176,10 @@
       isCustom: true
     });
     uiState.pendingUploadDataUrl = '';
-    saveState();
+    var savedOk = saveState(false, 'photo');
     closeModal();
     renderAll();
-    showToast('📸 相片已加入 Day ' + dayNum + ' 相簿！');
+    if (savedOk) showToast('📸 相片已加入 Day ' + dayNum + ' 相簿！');
   };
 
   /* ------------------------------------------------------------------------
@@ -2525,7 +3240,72 @@
   }
 
   function init() {
-    saveState(true);
+    // Only write on init if we did NOT load from a corrupt-JSON fallback
+    if (!storageStatus.loadedFromCorruptFallback) {
+      saveState(true, 'init');
+    }
+
+    // Request persistent storage (reduces chance of Safari/Chrome auto-evicting data)
+    if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().then(function (granted) {
+        storageStatus.persistentGranted = !!granted;
+        renderStorageDiagnostics();
+      }).catch(function () {});
+    }
+
+    // Cross-tab synchronization: prevent two open tabs from overwriting each other
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('storage', function (ev) {
+        if (!ev || (ev.key !== STORAGE_KEY && ev.key !== USER_VAULT_KEY)) return;
+        appState = loadState();
+        renderAll();
+        updateSavedIndicator();
+        renderStorageDiagnostics();
+      });
+      window.addEventListener('pagehide', function () {
+        if (storageStatus.dirtySinceSave && !storageStatus.loadedFromCorruptFallback) {
+          saveState(true, 'pagehide');
+        }
+      });
+    }
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && storageStatus.dirtySinceSave && !storageStatus.loadedFromCorruptFallback) {
+          saveState(true, 'pagehide');
+        }
+      });
+    }
+
+    // Auto-recover from IndexedDB mirror if localStorage was cleared or photos were offloaded
+    idbReadKV(function (idbState, idbVault) {
+      var recovered = false;
+      var lsEmptyExp = !appState.expenses || !appState.expenses.length;
+      var idbHasExp = idbState && Array.isArray(idbState.expenses) && idbState.expenses.length > 0;
+      var idbVaultHasExp = idbVault && Array.isArray(idbVault.expenses) && idbVault.expenses.length > 0;
+
+      if ((lsEmptyExp && (idbHasExp || idbVaultHasExp)) || (storageStatus.loadedFromCorruptFallback && idbState)) {
+        var sourceState = idbState || applyUserVault(deepClone(window.DEFAULT_TRIP_DATA), idbVault);
+        appState = normalizeState(sourceState, deepClone(window.DEFAULT_TRIP_DATA));
+        storageStatus.loadedFromCorruptFallback = false;
+        storageStatus.recoveredFrom = 'indexedDB';
+        recovered = true;
+      } else if (idbState) {
+        if (mergeCustomPhotosFromIDB(appState, idbState)) {
+          recovered = true;
+        }
+      }
+
+      if (recovered) {
+        saveState(true, 'init-recover');
+        renderAll();
+        showToast('♻️ 已自動由本機雙重備份 (IndexedDB) 還原你的資料！');
+      } else if (idbInstance) {
+        idbPutState(appState, extractUserVault(appState), null);
+      }
+      updateSavedIndicator();
+      renderStorageDiagnostics();
+    });
+
     applyTheme();
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
@@ -2534,6 +3314,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
     updateSavedIndicator();
+    renderStorageDiagnostics();
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});

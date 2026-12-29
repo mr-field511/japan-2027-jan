@@ -20,7 +20,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=16" />
 </head>
 <body>
   <!-- ====================================================================
@@ -60,6 +60,7 @@
        Main Application Content
        ==================================================================== -->
   <main class="app-container">
+    <div id="storage-warning-banner" style="display:none; margin-bottom:16px;"></div>
 
     <!-- 1. OVERVIEW TAB (總覽) -->
     <section id="view-overview" class="view-section active" aria-label="旅程總覽">
@@ -202,7 +203,7 @@
             <strong>🔋 防起霧保護 ＆ NP-W126S 電量管理</strong><br />
             • <strong>無防塵防滴 (No WR)：</strong>戶外落雪入暖氣餐廳／JR 車廂前，<strong>先掃走雪粒並放入密實袋封好回溫 15 分鐘</strong>，防止鏡頭同 Sensor 結露起霧！<br />
             • <strong>電池保暖：</strong>X-M5 用細電 <code>NP-W126S</code>，<code>-10°C</code> 下掉電快一倍，後備電貼身放羽絨內袋。<br />
-            • <strong>AI 對焦：</strong>影企鵝散步記得開 X-Processor 5 <code>主體偵測：鳥類 + AF-C</code>！
+            • <strong>AI 對焦：</strong>影熱帶植物園馬騮浸溫泉記得開 X-Processor 5 <code>主體偵測：動物 + AF-C</code>！
           </div>
         </div>
       </div>
@@ -223,7 +224,7 @@
         <div class="apple-card">
           <div class="card-header" style="margin-bottom:14px;">
             <div>
-              <div class="card-eyebrow">即時儲入本機</div>
+              <div class="card-eyebrow">即時雙重儲存 <span id="exp-storage-pill" class="badge badge-confirmed badge-clickable" style="margin-left:6px; vertical-align:middle;" onclick="runStorageSelfTest()" title="點擊測試本機儲存是否正常">● 檢查中…</span></div>
               <h2 class="card-title" id="exp-form-title">新增一筆消費</h2>
             </div>
             <button class="btn btn-secondary btn-sm" id="exp-cancel-edit-btn" style="display:none;" onclick="resetExpenseForm()">取消修改</button>
@@ -262,11 +263,11 @@
                   <option value="2027-01-12">1月12日 (Day 2 東京/Omakase)</option>
                   <option value="2027-01-13">1月13日 (Day 3 三井Outlet/札幌)</option>
                   <option value="2027-01-14">1月14日 (Day 4 手稻滑雪)</option>
-                  <option value="2027-01-15">1月15日 (Day 5 旭山企鵝)</option>
-                  <option value="2027-01-16">1月16日 (Day 6 函館)</option>
+                  <option value="2027-01-15">1月15日 (Day 5 小樽/Chiikawa/芭菲)</option>
+                  <option value="2027-01-16">1月16日 (Day 6 函館/植物園/夜景)</option>
                   <option value="2027-01-17">1月17日 (Day 7 登別溫泉)</option>
-                  <option value="2027-01-18">1月18日 (Day 8 小樽/飛返東京)</option>
-                  <option value="2027-01-19">1月19日 (Day 9 東京全日)</option>
+                  <option value="2027-01-18">1月18日 (Day 8 白色戀人/新千歲/羽田)</option>
+                  <option value="2027-01-19">1月19日 (Day 9 東京全日/成田里士滿)</option>
                   <option value="2027-01-20">1月20日 (Day 10 回港)</option>
                 </select>
               </div>
@@ -520,9 +521,11 @@
             所有資料已自動儲存在本瀏覽器（重新整理或熄機重開都唔會消失）。想將手機入好嘅數傳去電腦或傳俾 Lexie？用下面「複製同步碼」貼去 WhatsApp，或者匯出 JSON 備份檔即可！
           </p>
 
-          <div style="font-size:12px; color:var(--accent-green); font-weight:600; margin-bottom:14px;" id="last-saved-indicator">
+          <div style="font-size:12px; color:var(--accent-green); font-weight:600; margin-bottom:10px;" id="last-saved-indicator">
             ● 本機自動儲存運作正常
           </div>
+
+          <div id="storage-health-box"></div>
 
           <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:14px;">
             <button class="btn btn-primary btn-sm" onclick="copySyncCode()">📲 複製 WhatsApp 同步碼</button>
@@ -532,6 +535,8 @@
               📂 讀取 JSON 檔
               <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSONFile(event)" />
             </label>
+            <button class="btn btn-secondary btn-sm" onclick="runStorageSelfTest()">🧪 測試本機儲存</button>
+            <button class="btn btn-secondary btn-sm" onclick="openSnapshotsModal()">🕒 本機還原點</button>
           </div>
 
           <div style="border-top:1px solid var(--border-hairline); padding-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -619,7 +624,7 @@
   <!-- Toast Feedback -->
   <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=15"></script>
-  <script src="./app.js?v=15"></script>
+  <script src="./data.js?v=16"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>
